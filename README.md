@@ -33,13 +33,13 @@ Surface pumping unit gearbox load and kinematic analysis tool (`v3.0.0`).
 
 - **Full Analysis**: Imports `.dat` and `.dyn` dynamometer card files (auto-detected), maps pumping unit geometry and stroke, and computes 360° gearbox torque, current vs. optimized gearbox loading, Cyclic Load Factor (CLF), polished-rod/motor power, interactive **Load vs. Position** and **Net Torque vs. Crank Angle** charts, and exact counterweight movement needed to balance the unit.
 - **Quick CBE Estimator**: Estimates Effective Counterbalance Effect (CBE), equivalent moment, and counterweight movement using only PPRL, MPRL, unit size, and stroke length—no dynamometer file required.
-- **Engineering PDF Report**: Exports a dedicated light-theme report for both **Full Analysis** (including high-DPI print-palette charts and the four-bar linkage diagram `GbtSrc/four-bar-linkage.png`) and **Quick CBE Estimator**.
+- **Engineering PDF Report**: Exports a dedicated light-theme report for both **Full Analysis** (including high-DPI print-palette charts and the four-bar linkage diagram `gbtorque/assets/four-bar-linkage.png`) and **Quick CBE Estimator**.
 - **Server-Side Calculations**: Torque and counterbalance equations execute via the configured Cloudflare Worker endpoint.
 
 ### 3. RodBook (`rodbook.html`)
 Always-free mobile-friendly field handbook and calculator suite (`v1.1.0`).
 
-- **Reference Guides** (JSON-driven from `RbkSrc/`): Sucker Rods (Norris D78 & N97), Tubing (2-7/8" & 3-1/2" N80 EUE 8RD), Surface Unit, Tubing Anchor Catcher (TAC), Seating Nipple, Fishing Tools, and Pump Setting Depth, with technical diagrams in `RbkSrc/images/`.
+- **Reference Guides** (JSON-driven from `rodbook/data/`): Sucker Rods (Norris D78 & N97), Tubing (2-7/8" & 3-1/2" N80 EUE 8RD), Surface Unit, Tubing Anchor Catcher (TAC), Seating Nipple, Fishing Tools, and Pump Setting Depth, with technical diagrams in `rodbook/assets/images/`.
 - **Field Calculators**:
   - **Unseat DH Pump**: Max allowable overpull without rod damage.
   - **Unseat TAC**: Net force at the TAC and tension required for release.
@@ -61,9 +61,16 @@ GRod-Suite-main/
 ├── shared/
 │   ├── common.css      # Shared suite styles (light/dark themes, header, cards, lock screen)
 │   └── license.js      # Offline/online ECDSA P-256 license verification module (GLicense)
-├── GRSrc/              # GRod assets & per-client/default rod & unit JSON files
-├── GbtSrc/             # GBTorque assets, unit JSON files, company logos & sub-readme
-└── RbkSrc/             # RodBook JSON reference datasets, diagrams & legacy PWA assets
+├── company-logos/      # Shared client logos (<PREFIX>-logo.png / .jpg) shown across all pages
+├── grod/
+│   ├── assets/         # GRod icons & header image
+│   └── data/           # GRod per-client & default rod/unit JSON files
+├── gbtorque/
+│   ├── assets/         # GBTorque icons, header logo & four-bar linkage diagram
+│   └── data/           # GBTorque per-client & default unit JSON files
+└── rodbook/
+    ├── assets/         # RodBook icon & technical reference diagrams (images/)
+    └── data/           # RodBook JSON reference datasets
 ```
 
 ---
@@ -73,9 +80,9 @@ GRod-Suite-main/
 - **Activation**: Open **Help & Activation** (`index.html#help`) to activate a license key. A single key unlocks all tools covered by that license; **RodBook** is always free.
 - **Offline Verification**: `shared/license.js` (`GLicense`) verifies `ES256` (ECDSA P-256) tokens locally via Web Crypto so activated tools work offline (with periodic background refresh when online and a 30-day offline check window). GBTorque also uses the license key when calling its calculation worker.
 - **Per-Client Overrides**: License keys with a prefix before the first hyphen (e.g., `CLIENT-...`) automatically look up client-specific files when served over HTTP/HTTPS:
-  - **All Pages**: `GbtSrc/<PREFIX>-logo.png` is displayed in the header when available (and hidden when no prefix or matching logo exists).
-  - **GRod**: `GRSrc/<PREFIX>-units.json` and `GRSrc/<PREFIX>-rod-data.json` (falling back to `GRSrc/data.json` / built-in defaults).
-  - **GBTorque**: `GbtSrc/<PREFIX>-units.json` (isolated from default units; falling back to `GbtSrc/units_pro.json`).
+  - **All Pages**: `company-logos/<PREFIX>-logo.png` (or `.jpg`) is displayed in the header when available (and hidden when no prefix or matching logo exists).
+  - **GRod**: `grod/data/<PREFIX>-units.json` and `grod/data/<PREFIX>-rod-data.json` (falling back to `grod/data/data.json` / built-in defaults).
+  - **GBTorque**: `gbtorque/data/<PREFIX>-units.json` (isolated from default units; falling back to `gbtorque/data/units_pro.json`).
 
 ---
 

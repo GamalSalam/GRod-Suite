@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>GRod — Sucker Rod Engineering</title>
-<link rel="icon" type="image/png" href="GRSrc/icon.png">
-<link rel="apple-touch-icon" href="GRSrc/icon.png">
+<link rel="icon" type="image/png" href="grod/assets/icon.png">
+<link rel="apple-touch-icon" href="grod/assets/icon.png">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0f2a4d">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -95,7 +95,7 @@ table.tt{white-space:normal;font-size:11.5px;table-layout:auto}table.tt th,table
 .me a{display:inline-flex;align-items:center;gap:6px;color:var(--ac);text-decoration:none;font-weight:600;word-break:break-all}.me a:hover{text-decoration:underline}.me svg{width:20px;height:20px;flex:none;fill:#25D366}
 </style></head><body>
 <div id="top" class="top"><div class="topin">
-<div class="hdr"><div class="ht"><h1>GRod — Sucker Rod Engineering</h1><div class="tg">Design. Analyze. Optimize.</div><div class="sub">Evaluate rod loading, compare tapers, and design sucker rod strings with confidence.</div></div><img class="hp clogo" id="companyLogo" alt="Company logo" style="display:none"><img class="hp" id="hlogo" src="GRSrc/title.jpg" alt="GRod" onerror="this.style.display='none'" onload="hdrMeasure()"></div>
+<div class="hdr"><div class="ht"><h1>GRod — Sucker Rod Engineering</h1><div class="tg">Design. Analyze. Optimize.</div><div class="sub">Evaluate rod loading, compare tapers, and design sucker rod strings with confidence.</div></div><img class="hp clogo" id="companyLogo" alt="Company logo" style="display:none"><img class="hp" id="hlogo" src="grod/assets/title.jpg" alt="GRod" onerror="this.style.display='none'" onload="hdrMeasure()"></div>
 <div class="tabs"><button id="m2" class="on" onclick="tab(2)">New Design</button><button id="m1" onclick="tab(1)">Design Search</button><button id="m3" onclick="tab(4)">Help</button><button id="mh" onclick="location.href='index.html'" aria-label="Home" title="Home"><img src="icon.png" alt="" style="width:28px;height:28px;border-radius:22%;display:block;margin:0 auto"><span style="display:block;font-size:10px;font-weight:700;line-height:1;margin-top:3px">Home</span></button></div>
 <div class="tabs sub" id="hsub" style="display:none"><button id="hs3" onclick="tab(3)">Test</button><button id="hs4" class="on" onclick="tab(4)">Info</button><button id="hs5" onclick="tab(5)">About</button><button id="hs6" onclick="tab(6)">Settings</button></div>
 </div></div>
@@ -214,11 +214,11 @@ table.tt{white-space:normal;font-size:11.5px;table-layout:auto}table.tt th,table
 </div>
 <div id="p5" style="display:none"><div class="c ab"><h2 style="display:inline-block">About</h2><div class="s">Developed by</div><div class="nm">Gamal Salama</div><div class="rl">GRod — Sucker Rod Engineering (API RP 11L, wave-equation calibrated)</div><a href="mailto:gamal.salama86@gmail.com"><span>Email</span>gamal.salama86@gmail.com</a><a href="https://wa.me/201289630938" target="_blank" rel="noopener"><span>WhatsApp</span>+201289630938</a></div></div>
 <div id="p6" style="display:none"><details class="c"><summary><b>Unit data (JSON)</b> <span class="s">C-456, C-640, C-912 loaded; paste or load your own</span></summary>
-<p class="s">Format: a list of units, each with name, torque_k (thousand in-lb), pprl_lb (structure rating, lb) and strokes (a list of {stroke_in, tf_in}, the manufacturer peak torque factor per stroke). Without strokes, give max_stroke_in; torque then uses S/2. When the page opens it also loads GRSrc/&lt;PREFIX&gt;-units.json for your license key, if that file exists.</p>
+<p class="s">Format: a list of units, each with name, torque_k (thousand in-lb), pprl_lb (structure rating, lb) and strokes (a list of {stroke_in, tf_in}, the manufacturer peak torque factor per stroke). Without strokes, give max_stroke_in; torque then uses S/2. When the page opens it also loads grod/data/&lt;PREFIX&gt;-units.json for your license key, if that file exists.</p>
 <textarea id="uj" rows="6" style="width:100%;font:11px monospace;background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:6px"></textarea>
 <div class="g" style="margin-top:6px"><button onclick="applyUnits()">Apply</button><input id="uf" type="file" accept=".json,application/json" onchange="readUnits(this)"></div><div id="um" class="s"></div></details>
 <details class="c"><summary><b>Rod data (JSON)</b> <span class="s">all rod data used by the calculations (data.json)</span></summary>
-<p class="s">Rod sizes (area, weight, modulus factor), sinker bars, rod grades and allowable stress, service factors by environment, and the API rod strings (rod number, plunger, average weight, Er, Fc and percent of each size). Edit the values, then press Apply. The 7 rod sizes keep their order (1 1/4 down to 1/2); each API string lists its 7 percentages in that same order. Keep a copy with Download. When the page opens it loads GRSrc/&lt;PREFIX&gt;-rod-data.json for your license key (the prefix is the text before the first hyphen of the key, in capitals), or GRSrc/data.json if there is no client file.</p>
+<p class="s">Rod sizes (area, weight, modulus factor), sinker bars, rod grades and allowable stress, service factors by environment, and the API rod strings (rod number, plunger, average weight, Er, Fc and percent of each size). Edit the values, then press Apply. The 7 rod sizes keep their order (1 1/4 down to 1/2); each API string lists its 7 percentages in that same order. Keep a copy with Download. When the page opens it loads grod/data/&lt;PREFIX&gt;-rod-data.json for your license key (the prefix is the text before the first hyphen of the key, in capitals), or grod/data/data.json if there is no client file.</p>
 <textarea id="rj" rows="14" style="width:100%;font:11px monospace;background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:6px;white-space:pre"></textarea>
 <div class="g" style="margin-top:6px"><button onclick="applyRods()">Apply</button><button onclick="dlRods()" style="background:var(--card);color:var(--fg);border:1px solid var(--bd)">Download data.json</button><button onclick="resetRods()" style="background:var(--card);color:var(--fg);border:1px solid var(--bd)">Reset to defaults</button><input id="rf" type="file" accept=".json,application/json" onchange="readRods(this)"></div><div id="rm" class="s"></div></details></div>
 <div class="c me" id="meCard"><div class="n">Gamal Salama</div><a href="mailto:Gamal.Salama86@Gmail.Com">Gamal.Salama86@Gmail.Com</a><a href="https://wa.me/201289630938" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>+201289630938</a></div>
@@ -459,17 +459,17 @@ function dlRods(){const b=new Blob([$('rj').value],{type:'application/json'}),a=
 function readRods(el){const f=el.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('rj').value=r.result;applyRods()};r.readAsText(f)}
 popRods();
 /* Client data files, chosen by the license key prefix (the text before the first "-", upper case):
-   GRSrc/<PREFIX>-units.json and GRSrc/<PREFIX>-rod-data.json replace the default units / rod data.
-   No client file: default units, and GRSrc/data.json for rod data if it exists. Runs after the license gate. */
+   grod/data/<PREFIX>-units.json and grod/data/<PREFIX>-rod-data.json replace the default units / rod data.
+   No client file: default units, and grod/data/data.json for rod data if it exists. Runs after the license gate. */
 function keyPrefix(k){if(!k||k.indexOf('-')<0)return null;const p=k.split('-')[0].trim();return p?p.toUpperCase():null}
 async function getTxt(f){try{const r=await fetch(f,{cache:'no-cache'});return r.ok?await r.text():null}catch(e){return null}}
 async function loadClientData(key){
  if(!location.protocol.startsWith('http'))return;
  const pf=keyPrefix(key);
- if(pf){const u=await getTxt('GRSrc/'+pf+'-units.json');
-  if(u){const keep=$('uj').value;$('uj').value=u;applyUnits();if(/^Not applied/.test($('um').textContent))$('uj').value=keep;else $('um').textContent='Loaded GRSrc/'+pf+'-units.json. '+$('um').textContent}}
- let rf='',rt=pf?await getTxt('GRSrc/'+pf+'-rod-data.json'):null;
- if(rt)rf='GRSrc/'+pf+'-rod-data.json';else{rt=await getTxt('GRSrc/data.json');if(rt)rf='GRSrc/data.json'}
+ if(pf){const u=await getTxt('grod/data/'+pf+'-units.json');
+  if(u){const keep=$('uj').value;$('uj').value=u;applyUnits();if(/^Not applied/.test($('um').textContent))$('uj').value=keep;else $('um').textContent='Loaded grod/data/'+pf+'-units.json. '+$('um').textContent}}
+ let rf='',rt=pf?await getTxt('grod/data/'+pf+'-rod-data.json'):null;
+ if(rt)rf='grod/data/'+pf+'-rod-data.json';else{rt=await getTxt('grod/data/data.json');if(rt)rf='grod/data/data.json'}
  if(rt){const keep=$('rj').value;$('rj').value=rt;applyRods();if(/^Not applied/.test($('rm').textContent))$('rj').value=keep;else $('rm').textContent='Loaded '+rf+'. '+$('rm').textContent}
 }
 let HFULL=0,HP=-1;

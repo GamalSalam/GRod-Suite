@@ -8,8 +8,8 @@
 <meta name="apple-mobile-web-app-title" content="RodBook">
 <meta name="theme-color" content="#1E3A5F">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="RbkSrc/icon.png">
-<link rel="apple-touch-icon" href="RbkSrc/icon.png">
+<link rel="icon" href="rodbook/assets/icon.png">
+<link rel="apple-touch-icon" href="rodbook/assets/icon.png">
 <title>Rod Pump Field Handbook</title>
 <style>
   :root{
@@ -757,11 +757,11 @@
   var APP_VERSION = '1.1.0';
 
   var REFERENCE_PAGES = [
-    { id: 'surface-unit',   label: 'Surface Unit',          icon: '&#9881;',   sub: 'Geometry & types', json: 'RbkSrc/surface-unit.json' },
-    { id: 'tac',            label: 'Tubing Anchor Catcher', icon: '&#9875;',   sub: 'Anchor catcher',   json: 'RbkSrc/tac.json' },
-    { id: 'seating-nipple', label: 'Seating Nipple',        icon: '&#9679;',   sub: 'Profiles',         json: 'RbkSrc/seating-nipple.json' },
-    { id: 'fishing-tools',  label: 'Fishing Tools',         icon: '&#127907;', sub: 'Types & use',      json: 'RbkSrc/fishing-tools.json' },
-    { id: 'pumpSetting-depth',  label: 'Pump Depth',         icon: '&#127907;', sub: 'Types & info',      json: 'RbkSrc/pumpSetting-depth.json' }
+    { id: 'surface-unit',   label: 'Surface Unit',          icon: '&#9881;',   sub: 'Geometry & types', json: 'rodbook/data/surface-unit.json' },
+    { id: 'tac',            label: 'Tubing Anchor Catcher', icon: '&#9875;',   sub: 'Anchor catcher',   json: 'rodbook/data/tac.json' },
+    { id: 'seating-nipple', label: 'Seating Nipple',        icon: '&#9679;',   sub: 'Profiles',         json: 'rodbook/data/seating-nipple.json' },
+    { id: 'fishing-tools',  label: 'Fishing Tools',         icon: '&#127907;', sub: 'Types & use',      json: 'rodbook/data/fishing-tools.json' },
+    { id: 'pumpSetting-depth',  label: 'Pump Depth',         icon: '&#127907;', sub: 'Types & info',      json: 'rodbook/data/pumpSetting-depth.json' }
   ];
 
   // Builds the drawer link + page section (with content/stub containers)
@@ -1007,7 +1007,7 @@
   }
 
   // Auto-fetch both files on load, no user action required.
-  fetch('RbkSrc/rods.json', {cache: 'no-store'}).then(function(r){
+  fetch('rodbook/data/rods.json', {cache: 'no-store'}).then(function(r){
     if(!r.ok) throw new Error('HTTP ' + r.status);
     return r.json();
   }).then(function(data){
@@ -1016,10 +1016,10 @@
     setStatus('rodsStatus', true, 'Loaded ' + (data._meta && data._meta.last_updated ? '(' + data._meta.last_updated + ')' : ''));
     maybeInitCalculators();
   }).catch(function(err){
-    setStatus('rodsStatus', false, 'Could not load rods.json — make sure it is deployed in the RbkSrc folder.');
+    setStatus('rodsStatus', false, 'Could not load rods.json — make sure it is deployed in the rodbook/data folder.');
   });
 
-  fetch('RbkSrc/tubing.json', {cache: 'no-store'}).then(function(r){
+  fetch('rodbook/data/tubing.json', {cache: 'no-store'}).then(function(r){
     if(!r.ok) throw new Error('HTTP ' + r.status);
     return r.json();
   }).then(function(data){
@@ -1028,7 +1028,7 @@
     setStatus('tubingStatus', true, 'Loaded ' + (data._meta && data._meta.last_updated ? '(' + data._meta.last_updated + ')' : ''));
     maybeInitCalculators();
   }).catch(function(err){
-    setStatus('tubingStatus', false, 'Could not load tubing.json — make sure it is deployed in the RbkSrc folder.');
+    setStatus('tubingStatus', false, 'Could not load tubing.json — make sure it is deployed in the rodbook/data folder.');
   });
 
   /* ---------------------------------------------------------------
@@ -2004,8 +2004,8 @@
   // missing file shouldn't break the page or look broken.
   function buildImage(src, alt){
     var img = el('img', {class: 'ref-image'});
-    // Images live in RbkSrc/images/ (JSON may say "images/x.png" or just "x.png").
-    img.src = /^(https?:|data:|\/|RbkSrc\/)/.test(src) ? src : 'RbkSrc/' + (/^images\//.test(src) ? src : 'images/' + src);
+    // Images live in rodbook/assets/images/ (JSON may say "images/x.png" or just "x.png").
+    img.src = /^(https?:|data:|\/|rodbook\/)/.test(src) ? src : 'rodbook/assets/' + (/^images\//.test(src) ? src : 'images/' + src);
     img.alt = alt || '';
     img.loading = 'lazy';
     img.onerror = function(){ this.style.display = 'none'; };

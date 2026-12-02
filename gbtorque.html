@@ -9,7 +9,7 @@
                          inputs and results (unit, stroke, rotation, counterweights,
                          step results, charts, debug table) -- every file starts clean.
                          (2) Per-license databases are now ISOLATED: a key whose prefix
-                         has GbtSrc/<PREFIX>-units.json uses ONLY that client's units
+                         has gbtorque/data/<PREFIX>-units.json uses ONLY that client's units
                          (default units are cleared, not merged). Keys with no client file
                          get the default database back. Fixes two licenses' unit lists
                          piling up in the same dropdown.
@@ -37,11 +37,11 @@
     <title>Gearbox Torque Analyzer</title>
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#00d4ff">
-    <link rel="apple-touch-icon" href="GbtSrc/icon.png">
+    <link rel="apple-touch-icon" href="gbtorque/assets/icon.png">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="GB Torque">
-    <link rel="icon" type="image/png" href="GbtSrc/favicon.png?v=1">
+    <link rel="icon" type="image/png" href="gbtorque/assets/favicon.png?v=1">
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
@@ -705,7 +705,7 @@
             ontouchcancel="handleTitleTouchEnd(event)">
             <div class="app-header-spacer" aria-hidden="true"></div>
             <div class="app-header-center">
-                <img src="GbtSrc/header-logo.png?v=1" alt="Gearbox Torque Analyzer" class="app-logo">
+                <img src="gbtorque/assets/header-logo.png?v=1" alt="Gearbox Torque Analyzer" class="app-logo">
                 <span class="app-title-text"> GS<span class="app-version-badge">v3.0</span></span>
             </div>
             <div class="app-header-right">
@@ -869,7 +869,7 @@
             <h2><span class="step-badge">STEP 0</span> Database File</h2>
             <p style="color:#888; font-size:0.85rem; margin-bottom:10px;">
                 The app has a <b>built-in database</b> and works immediately with no files needed.
-                To use updated data: place <b>units_pro.json</b> in the <b>GbtSrc</b> folder, or select a database JSON file manually below.
+                To use updated data: place <b>units_pro.json</b> in the <b>gbtorque/data</b> folder, or select a database JSON file manually below.
             </p>
             <div id="dbMsg" class="status info">⏳ Loading database...</div>
 
@@ -1178,10 +1178,10 @@
                     </div>
                 </div>
 
-                <!-- RIGHT: four-bar linkage guide image (external file — see GbtSrc/four-bar-linkage.png) -->
+                <!-- RIGHT: four-bar linkage guide image (external file — see gbtorque/assets/four-bar-linkage.png) -->
                 <div style="position:sticky; top:20px; background:#0a0a1a; border:1px solid #0f3460; border-radius:8px; padding:14px;">
                     <img id="dashLinkageImg"
-                         src="GbtSrc/four-bar-linkage.png?v=1"
+                         src="gbtorque/assets/four-bar-linkage.png?v=1"
                          alt="Four-bar linkage diagram of beam pumping unit"
                          style="width:100%; border-radius:6px; background:#fff; padding:6px;">
                     <div style="color:#666; font-size:0.75rem; text-align:center; margin-top:8px; line-height:1.5;">
@@ -1476,7 +1476,7 @@
             } catch (e) { }
         }
 
-        // Company logo by license key prefix: GbtSrc/<PREFIX>-logo.png (e.g. KPC-logo.png),
+        // Company logo by license key prefix: company-logos/<PREFIX>-logo.png (or .jpg),
         // hidden when there is no prefix or no matching client logo.
         function applyCompanyLogo(key) {
             const img = document.querySelector('.app-company-logo');
@@ -1504,19 +1504,28 @@
             img.dataset.pf = pf;
             delete img.dataset.logoOk;
             img.style.display = 'none';
-            img.onload = function () {
-                img.dataset.logoOk = '1';
-                img.style.display = '';
-                sync();
-            };
-            img.onerror = function () {
-                img.onload = null;
-                img.onerror = null;
-                img.dataset.logoOk = '0';
-                img.style.display = 'none';
-                sync();
-            };
-            img.src = 'GbtSrc/' + pf + '-logo.png';
+            const exts = ['png', 'jpg'];
+            function tryExt(idx) {
+                if (img.dataset.pf !== pf) return;
+                if (idx >= exts.length) {
+                    img.onload = null;
+                    img.onerror = null;
+                    img.dataset.logoOk = '0';
+                    img.style.display = 'none';
+                    img.removeAttribute('src');
+                    sync();
+                    return;
+                }
+                img.onload = function () {
+                    if (img.dataset.pf !== pf) return;
+                    img.dataset.logoOk = '1';
+                    img.style.display = '';
+                    sync();
+                };
+                img.onerror = function () { tryExt(idx + 1); };
+                img.src = 'company-logos/' + pf + '-logo.' + exts[idx];
+            }
+            tryExt(0);
         }
 
         function loadSavedLicenseKey() {
@@ -1962,7 +1971,7 @@
                 document.getElementById('printReport').innerHTML = `
                  <div class="rpt-hdr">
                   <div class="rpt-hdr-left">
-                   <img src="GbtSrc/header-logo.png?v=1" alt="GBTorque">
+                   <img src="gbtorque/assets/header-logo.png?v=1" alt="GBTorque">
                    <div>
                     <div class="rpt-title">GBTorque &mdash; Quick Counterbalance Estimator Report</div>
                     <div class="rpt-sub">Effective CBE Approximation (90&deg; Crank-Angle Reference)</div>
@@ -2040,7 +2049,7 @@
             document.getElementById('printReport').innerHTML = `
              <div class="rpt-hdr">
               <div class="rpt-hdr-left">
-               <img src="GbtSrc/header-logo.png?v=1" alt="GBTorque">
+               <img src="gbtorque/assets/header-logo.png?v=1" alt="GBTorque">
                <div>
                 <div class="rpt-title">GBTorque &mdash; Gearbox Torque &amp; Counterbalance Analysis Report</div>
                 <div class="rpt-sub">360&deg; Four-Bar Kinematics, Dynamometer Card &amp; Counterweight Balance</div>
@@ -2110,7 +2119,7 @@
                 ['Beam Weight / Crank Type', u.beamWeight + ' lb/ft / ' + escHtml(u.crankType || '—')]
                ])}
                <div style="text-align:center;border:1px solid #cbd5e1;border-radius:5px;padding:6px;background:#fff">
-                <img src="GbtSrc/four-bar-linkage.png?v=1" alt="Four-bar linkage diagram" style="max-width:100%;max-height:135px;object-fit:contain">
+                <img src="gbtorque/assets/four-bar-linkage.png?v=1" alt="Four-bar linkage diagram" style="max-width:100%;max-height:135px;object-fit:contain">
                </div>
               </div>
              </div>
@@ -2349,12 +2358,12 @@
             }
         }
 
-        // Tries GbtSrc/units_pro.json first (preferred location), then
-        // database.json at the app root (older/alternate location, kept for
+        // Tries gbtorque/data/units_pro.json first (preferred location), then
+        // gbtorque/data/database.json (alternate location, kept for
         // backward compatibility), before falling back to the manual file picker.
         async function autoLoadAllDBs() {
-            const foundInAssets = await autoLoadDB('GbtSrc/units_pro.json');
-            const foundAtRoot = await autoLoadDB('GbtSrc/database.json');
+            const foundInAssets = await autoLoadDB('gbtorque/data/units_pro.json');
+            const foundAtRoot = await autoLoadDB('gbtorque/data/database.json');
             if (!foundInAssets && !foundAtRoot) {
                 document.getElementById('fallbackLoader').classList.remove('hidden');
             }
@@ -2363,7 +2372,7 @@
         // ===== PER-CLIENT DATABASE (by license-key prefix) =====
         // A license key like "CMS-engAliKey" carries a shared prefix (the
         // part before the first "-") identifying which client/company it
-        // belongs to. If GbtSrc/<PREFIX>-units.json exists, it's loaded on
+        // belongs to. If gbtorque/data/<PREFIX>-units.json exists, it's loaded on
         // top of the default database, so one deployment can serve several
         // clients' unit databases from the same codebase. Keys with no
         // hyphen, or whose file doesn't exist, just keep the default
@@ -2453,7 +2462,7 @@
             const prefix = getKeyPrefix(key);
             let clientJson = null;
             if (prefix) {
-                const res = await fetchDbJson(`GbtSrc/${prefix}-units.json`);
+                const res = await fetchDbJson(`gbtorque/data/${prefix}-units.json`);
                 if (res.status === 'error') return; // offline/network issue: keep current DB
                 if (res.status === 'ok' && res.json && Array.isArray(res.json.units) && res.json.units.length) {
                     clientJson = res.json;
@@ -2558,7 +2567,7 @@
             msg.className = 'status success';
             msg.textContent = '✅ Built-in database loaded. You can load database.json to override.';
 
-            // Step 2: try fetching GbtSrc/units_pro.json (or database.json) to override
+            // Step 2: try fetching gbtorque/data/units_pro.json (or database.json) to override
             defaultDbReady = autoLoadAllDBs().then(() => {
                 takeDefaultSnapshot();
             });

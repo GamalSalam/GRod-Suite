@@ -214,7 +214,7 @@
         // Company prefix before the first "-" in a license key (uppercased), or null.
         prefix: keyPrefix,
 
-        // Loads GbtSrc/<PREFIX>-logo.png into `img`, hiding `img` if there is no prefix or no matching logo.
+        // Loads company-logos/<PREFIX>-logo.png (or .jpg) into `img`, hiding `img` if there is no prefix or no matching logo.
         applyCompanyLogo: applyCompanyLogo,
 
         clear: function () { store().remove(STORE_KEY); packCache = null; },
@@ -253,19 +253,28 @@
         img.dataset.pf = pf;
         delete img.dataset.logoOk;
         img.style.display = 'none';
-        img.onload = function () {
-            img.dataset.logoOk = '1';
-            img.style.display = '';
-            if (typeof onDone === 'function') onDone();
-        };
-        img.onerror = function () {
-            img.onload = null;
-            img.onerror = null;
-            img.dataset.logoOk = '0';
-            img.style.display = 'none';
-            if (typeof onDone === 'function') onDone();
-        };
-        img.src = 'GbtSrc/' + pf + '-logo.png';
+        var exts = ['png', 'jpg'];
+        function tryExt(idx) {
+            if (img.dataset.pf !== pf) return;
+            if (idx >= exts.length) {
+                img.onload = null;
+                img.onerror = null;
+                img.dataset.logoOk = '0';
+                img.style.display = 'none';
+                img.removeAttribute('src');
+                if (typeof onDone === 'function') onDone();
+                return;
+            }
+            img.onload = function () {
+                if (img.dataset.pf !== pf) return;
+                img.dataset.logoOk = '1';
+                img.style.display = '';
+                if (typeof onDone === 'function') onDone();
+            };
+            img.onerror = function () { tryExt(idx + 1); };
+            img.src = 'company-logos/' + pf + '-logo.' + exts[idx];
+        }
+        tryExt(0);
     }
 
     var LOCK_TEXT = {

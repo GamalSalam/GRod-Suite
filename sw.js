@@ -1,21 +1,22 @@
 /* GRod Suite service worker: network-first for pages, cache-first for assets.
- * Bump CACHE_VERSION on every deploy. Add the other tools' files to PRECACHE
- * when they join (grod.html, gbtorque.html, rodbook.html, their GRSrc / GbtSrc / RbkSrc files). */
-const CACHE_VERSION = 'grod-suite-v1.6.2';
+ * Bump CACHE_VERSION on every deploy. */
+const CACHE_VERSION = 'grod-suite-v2.0.0';
 const PRECACHE = [
     // main app (root)
     './', 'index.html', 'grod.html', 'gbtorque.html', 'rodbook.html', 'manifest.json',
     'shared/common.css', 'shared/license.js',
     'icon.png', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'favicon.png',
+    // company logos
+    'company-logos/KPC-logo.png', 'company-logos/CMS-logo.png', 'company-logos/PV-logo.jpg',
     // GRod
-    'GRSrc/icon.png', 'GRSrc/title.jpg', 'GRSrc/data.json',
+    'grod/assets/icon.png', 'grod/assets/title.jpg', 'grod/data/data.json',
     // GBTorque
-    'GbtSrc/icon.png', 'GbtSrc/favicon.png', 'GbtSrc/header-logo.png',
-    'GbtSrc/KPC-logo.png', 'GbtSrc/CMS-logo.png',
-    'GbtSrc/four-bar-linkage.png', 'GbtSrc/units_pro.json',
+    'gbtorque/assets/icon.png', 'gbtorque/assets/favicon.png', 'gbtorque/assets/header-logo.png',
+    'gbtorque/assets/four-bar-linkage.png', 'gbtorque/data/units_pro.json',
     // RodBook
-    'RbkSrc/icon.png', 'RbkSrc/rods.json', 'RbkSrc/tubing.json', 'RbkSrc/surface-unit.json', 'RbkSrc/tac.json',
-    'RbkSrc/seating-nipple.json', 'RbkSrc/fishing-tools.json', 'RbkSrc/pumpSetting-depth.json'
+    'rodbook/assets/icon.png', 'rodbook/data/rods.json', 'rodbook/data/tubing.json',
+    'rodbook/data/surface-unit.json', 'rodbook/data/tac.json',
+    'rodbook/data/seating-nipple.json', 'rodbook/data/fishing-tools.json', 'rodbook/data/pumpSetting-depth.json'
 ];
 
 self.addEventListener('install', function (e) {
