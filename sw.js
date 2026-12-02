@@ -1,7 +1,7 @@
 /* GRod Suite service worker: network-first for pages, cache-first for assets.
  * Bump CACHE_VERSION on every deploy. Add the other tools' files to PRECACHE
  * when they join (grod.html, gbtorque.html, rodbook.html, their GRSrc / GbtSrc / RbkSrc files). */
-const CACHE_VERSION = 'grod-suite-v1.5.1';
+const CACHE_VERSION = 'grod-suite-v1.6.2';
 const PRECACHE = [
     // main app (root)
     './', 'index.html', 'grod.html', 'gbtorque.html', 'rodbook.html', 'manifest.json',
@@ -10,7 +10,8 @@ const PRECACHE = [
     // GRod
     'GRSrc/icon.png', 'GRSrc/title.jpg', 'GRSrc/data.json',
     // GBTorque
-    'GbtSrc/icon.png', 'GbtSrc/favicon.png', 'GbtSrc/header-logo.png', 'GbtSrc/company-logo.png',
+    'GbtSrc/icon.png', 'GbtSrc/favicon.png', 'GbtSrc/header-logo.png',
+    'GbtSrc/KPC-logo.png', 'GbtSrc/CMS-logo.png',
     'GbtSrc/four-bar-linkage.png', 'GbtSrc/units_pro.json',
     // RodBook
     'RbkSrc/icon.png', 'RbkSrc/rods.json', 'RbkSrc/tubing.json', 'RbkSrc/surface-unit.json', 'RbkSrc/tac.json',

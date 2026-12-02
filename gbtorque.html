@@ -163,42 +163,48 @@
         .print-btn:active { transform: translateY(1px); }
 
         /* ===== PRINT STYLESHEET =====
-           Plain "print the whole page" -- triggered by printPage() (a
-           direct window.print(), no section curation or tab-forcing).
-           Only non-printable UI chrome that nobody would ever want on
-           paper is hidden (buttons, the install banner, nav tabs, the
-           raw file-upload control); everything else prints exactly as
-           shown on screen. Colors are remapped to a light, ink-friendly
-           print palette so the dark theme is still legible on paper. */
+           Dedicated structured engineering report (#printReport) replaces
+           raw screenshot printing. Hidden on screen; shown on print. */
+        #printReport { display: none; color: #111827; font: 10pt/1.35 system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+        .rpt-hdr { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 2px solid #0d2f5e; padding-bottom: 8px; margin-bottom: 10px; }
+        .rpt-hdr-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+        .rpt-hdr-left img { height: 42px; width: auto; object-fit: contain; }
+        .rpt-title { font-size: 13pt; font-weight: 800; color: #0d2f5e; line-height: 1.2; }
+        .rpt-sub { font-size: 8.5pt; color: #475569; margin-top: 2px; }
+        .rpt-hdr-right { display: flex; align-items: center; gap: 10px; flex: none; }
+        .rpt-hdr-right img { height: 42px; width: auto; max-width: 130px; object-fit: contain; }
+        .rpt-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 18px; border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 6px; padding: 7px 10px; margin-bottom: 10px; font-size: 9pt; }
+        .rpt-meta-row { display: flex; gap: 6px; min-width: 0; }
+        .rpt-meta-row b { color: #334155; min-width: 104px; font-size: 8pt; text-transform: uppercase; letter-spacing: .4px; }
+        .rpt-meta-row span { font-weight: 600; color: #0f172a; word-break: break-word; }
+        .rpt-kpis { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-bottom: 10px; }
+        .rpt-kpis.cols-4 { grid-template-columns: repeat(4, 1fr); }
+        .rpt-kpi { border: 1px solid #cbd5e1; border-top: 3px solid #1d5fbf; border-radius: 5px; padding: 5px 7px; background: #fff; }
+        .rpt-kpi small { display: block; font-size: 7.3pt; color: #64748b; text-transform: uppercase; letter-spacing: .3px; }
+        .rpt-kpi strong { display: block; font-size: 10.5pt; color: #0f172a; margin-top: 1px; }
+        .rpt-sec { margin-bottom: 10px; break-inside: avoid; }
+        .rpt-sec-h { font-size: 9pt; font-weight: 800; text-transform: uppercase; letter-spacing: .6px; color: #0d2f5e; background: #f1f5f9; border-left: 4px solid #1d5fbf; padding: 4px 8px; margin-bottom: 6px; }
+        .rpt-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 10px; }
+        .rpt-kv { width: 100%; border-collapse: collapse; font-size: 8.8pt; }
+        .rpt-kv td { padding: 3px 5px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+        .rpt-kv td:first-child { color: #475569; width: 56%; }
+        .rpt-kv td:last-child { font-weight: 600; color: #0f172a; text-align: right; }
+        .rpt-tbl { width: 100%; border-collapse: collapse; font-size: 8.6pt; margin-bottom: 4px; }
+        .rpt-tbl th, .rpt-tbl td { border: 1px solid #cbd5e1; padding: 4px 6px; text-align: left; }
+        .rpt-tbl th { background: #eef2f7; color: #0d2f5e; font-weight: 700; }
+        .rpt-chart-img { width: 100%; height: auto; border: 1px solid #cbd5e1; border-radius: 5px; background: #fff; display: block; }
+        .rpt-warn { border: 1px solid #f59e0b; background: #fffbeb; color: #92400e; border-radius: 5px; padding: 6px 9px; font-size: 8.5pt; margin-bottom: 10px; break-inside: avoid; }
+        .rpt-foot { border-top: 1px solid #cbd5e1; padding-top: 6px; margin-top: 10px; display: flex; justify-content: space-between; gap: 10px; font-size: 7.8pt; color: #64748b; }
+        .rpt-ok { color: #15803d; font-weight: 700; } .rpt-wn { color: #b45309; font-weight: 700; } .rpt-bad { color: #c62828; font-weight: 700; }
+        .rpt-info-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; padding: 10px 12px; background: rgba(255,255,255,0.03); border: 1px solid #0f3460; border-radius: 8px; }
+        .rpt-info-bar label { display: block; color: #888; font-size: 0.72rem; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 4px; }
+        .rpt-info-bar input { width: 100%; padding: 6px 9px; border-radius: 5px; border: 1px solid #0f3460; background: #0d1628; color: #eee; font-size: 0.85rem; }
+        @media (max-width: 640px) { .rpt-info-bar { grid-template-columns: 1fr; } }
         @media print {
-            @page { margin: 15mm; }
-            html, body { background: #fff !important; color: #222 !important; padding: 0 !important; }
-            #installBanner, .tab-nav, .print-btn, #status, #datFile, button {
-                display: none !important;
-            }
-            .app-header {
-                position: static !important;
-                box-shadow: none !important;
-                background: #fff !important;
-            }
-            .app-header-flow-spacer { display: none !important; }
-            .app-version-badge { display: none !important; }
-            h2, h3, .app-title-text, .section-title { color: #111 !important; }
-            .card {
-                background: #fff !important;
-                border: 1px solid #ccc !important;
-                box-shadow: none !important;
-                break-inside: avoid;
-            }
-            .parsed-data { background: #f7f7f7 !important; }
-            .parsed-data .label, label { color: #555 !important; }
-            .parsed-data .value { color: #111 !important; }
-            input, select { background: #fff !important; color: #111 !important; border: 1px solid #ccc !important; }
-            [style*="background:#0a0a1a"] { background: #f7f7f7 !important; border-color: #ccc !important; }
-            [style*="color:#00d4ff"] { color: #0077b6 !important; }
-            [style*="color:#ffd700"] { color: #946f00 !important; }
-            [style*="color:#00ff88"] { color: #0a8f4a !important; }
-            canvas { background: #fff; }
+            @page { size: A4; margin: 10mm 11mm; }
+            html, body { background: #fff !important; color: #111827 !important; padding: 0 !important; margin: 0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .container, #appFooterBar { display: none !important; }
+            #printReport { display: block !important; }
         }
         .app-header.is-scrolled {
             padding: 8px 20px;
@@ -703,8 +709,8 @@
                 <span class="app-title-text"> GS<span class="app-version-badge">v3.0</span></span>
             </div>
             <div class="app-header-right">
-                <a class="suite-home" href="index.html" title="GRod Suite Home" aria-label="Back to GRod Suite Home" onclick="event.stopPropagation()" ontouchstart="event.stopPropagation()" ontouchend="event.stopPropagation()"><img src="icon.png" alt=""><span>Home</span></a>
-                <img src="GbtSrc/company-logo.png?v=1" alt="Company logo" class="app-company-logo">
+                <a class="suite-home" href="index.html" title="GRod Suite Home" aria-label="Back to GRod Suite Home" onclick="event.stopPropagation()" ontouchstart="event.stopPropagation()" ontouchcancel="event.stopPropagation()" ontouchend="event.stopPropagation()"><img src="icon.png" alt=""><span>Home</span></a>
+                <img alt="Company logo" class="app-company-logo" style="display:none">
             </div>
         </h1>
         <div id="appHeaderFlowSpacer" class="app-header-flow-spacer"></div>
@@ -1117,7 +1123,13 @@
 
         <!-- BOTTOM DASHBOARD: KEY RESULTS SUMMARY -->
         <div class="card hidden" id="dashboardCard">
-            <h2>📋 Results Dashboard <button class="print-btn" onclick="printPage()">🖨️ Print</button></h2>
+            <h2>📋 Results Dashboard <button class="print-btn" onclick="exportGbPdf('main')">📄 Export PDF</button></h2>
+
+            <div class="rpt-info-bar">
+                <div><label>Well Name (Report)</label><input type="text" id="rptWellName" placeholder="e.g. Well-01" oninput="syncReportInfo('well', this.value)"></div>
+                <div><label>Analyst</label><input type="text" id="rptAnalyst" placeholder="Engineer name" oninput="syncReportInfo('analyst', this.value)"></div>
+                <div><label>Company</label><input type="text" id="rptCompany" placeholder="Company name" oninput="syncReportInfo('company', this.value)"></div>
+            </div>
 
             <div style="display:grid; grid-template-columns: 1fr 1fr; gap:24px; align-items:start;">
 
@@ -1288,7 +1300,12 @@
             </div>
 
             <div class="card">
-                <h2><span class="step-badge">3</span> Result</h2>
+                <h2><span class="step-badge">3</span> Result <button class="print-btn" onclick="exportGbPdf('quickCbe')">📄 Export PDF</button></h2>
+                <div class="rpt-info-bar">
+                    <div><label>Well Name (Report)</label><input type="text" id="qbWellName" placeholder="e.g. Well-01" oninput="syncReportInfo('well', this.value)"></div>
+                    <div><label>Analyst</label><input type="text" id="qbAnalyst" placeholder="Engineer name" oninput="syncReportInfo('analyst', this.value)"></div>
+                    <div><label>Company</label><input type="text" id="qbCompany" placeholder="Company name" oninput="syncReportInfo('company', this.value)"></div>
+                </div>
                 <div class="result-box">
                     <div class="result-row">
                         <span class="result-label">Effective CBE</span>
@@ -1386,6 +1403,7 @@
         <span id="licenseStatus">Enter your license key in the ℹ️ Help tab to begin.</span>
         <div id="licenseLockNotice" class="status error hidden"></div>
     </div>
+    <div id="printReport" aria-hidden="true"></div>
 
     <script>
         // ===== DATABASES =====
@@ -1413,6 +1431,7 @@
 
         // ===== INTERACTIVE CHART STATE (for resize redraw + hover/touch tooltips) =====
         let lastAnalysisResults = null, lastStructLoad = null, lastGbRating = null;
+        let lastFileName = '', lastAnalysisSummary = null, lastCwcRes = null, lastQuickCbe = null;
         let chart1State = null; // set at the end of drawChartLoadPos()
         let chart2State = null; // set at the end of drawChartTorqueAngle()
 
@@ -1457,17 +1476,46 @@
             } catch (e) { }
         }
 
-        // Company logo by license key prefix: GbtSrc/<PREFIX>-logo.png (e.g. ASMS-logo.png),
-        // falling back to GbtSrc/company-logo.png when the client has none.
+        // Company logo by license key prefix: GbtSrc/<PREFIX>-logo.png (e.g. KPC-logo.png),
+        // hidden when there is no prefix or no matching client logo.
         function applyCompanyLogo(key) {
             const img = document.querySelector('.app-company-logo');
             if (!img) return;
-            const def = 'GbtSrc/company-logo.png?v=1';
+            const sync = () => window.dispatchEvent(new Event('resize'));
             const pf = getKeyPrefix(key);
-            if (!pf) { if (img.dataset.pf) { delete img.dataset.pf; img.onerror = null; img.src = def; } return; }
-            if (img.dataset.pf === pf) return;
+            if (!pf) {
+                delete img.dataset.pf;
+                delete img.dataset.logoOk;
+                img.onload = null;
+                img.onerror = null;
+                img.style.display = 'none';
+                img.removeAttribute('src');
+                sync();
+                return;
+            }
+            if (img.dataset.pf === pf && img.dataset.logoOk === '1') {
+                img.style.display = '';
+                return;
+            }
+            if (img.dataset.pf === pf && img.dataset.logoOk === '0') {
+                img.style.display = 'none';
+                return;
+            }
             img.dataset.pf = pf;
-            img.onerror = function () { img.onerror = null; img.src = def; };
+            delete img.dataset.logoOk;
+            img.style.display = 'none';
+            img.onload = function () {
+                img.dataset.logoOk = '1';
+                img.style.display = '';
+                sync();
+            };
+            img.onerror = function () {
+                img.onload = null;
+                img.onerror = null;
+                img.dataset.logoOk = '0';
+                img.style.display = 'none';
+                sync();
+            };
             img.src = 'GbtSrc/' + pf + '-logo.png';
         }
 
@@ -1672,45 +1720,424 @@
             });
         }
 
-        // ===== PRINT PAGE =====
-        // Plain browser print-to-PDF of the whole page as currently shown --
-        // no tab-switching, no section hiding/curation (the @media print
-        // stylesheet above only suppresses non-printable UI chrome like
-        // buttons and nav). Un-shrinks the header first so it prints at
-        // full size rather than mid-shrink from scrolling, then restores
-        // the on-screen state afterwards.
-        //
-        // The two chart canvases are hand-drawn (not Chart.js), sized from
-        // their container's getBoundingClientRect() and normally redrawn by
-        // the ResizeObserver below whenever their container resizes. Print
-        // changes layout (page width, @page margins) too, which resizes
-        // those containers -- but Chrome and Firefox differ in whether that
-        // ResizeObserver callback is guaranteed to run before the print
-        // image is captured. Firefox does not reliably run it in time, so
-        // the canvas can print blank there even though it looks fine on
-        // screen (Chrome happens to work either way). The fix is to force a
-        // synchronous redraw on the standard 'beforeprint' event, which both
-        // browsers fire right before rendering the print output -- this
-        // doesn't depend on ResizeObserver timing in either browser.
-        window.addEventListener('beforeprint', function () {
-            if (!lastAnalysisResults) return;
-            drawChartLoadPos(lastAnalysisResults, lastStructLoad);
-            drawChartTorqueAngle(lastAnalysisResults, lastGbRating);
-        });
-
-        function printPage() {
-            const header = document.getElementById('pageTitle');
-            const wasScrolled = header && header.classList.contains('is-scrolled');
-            if (header) header.classList.remove('is-scrolled');
-
-            function restore() {
-                if (header && wasScrolled) header.classList.add('is-scrolled');
-                window.removeEventListener('afterprint', restore);
-            }
-            window.addEventListener('afterprint', restore);
-
-            setTimeout(() => window.print(), 50);
+        function syncReportInfo(field, val) {
+            const pairs = {
+                well: ['rptWellName', 'qbWellName'],
+                analyst: ['rptAnalyst', 'qbAnalyst'],
+                company: ['rptCompany', 'qbCompany']
+            };
+            (pairs[field] || []).forEach(id => {
+                const el = document.getElementById(id);
+                if (el && el.value !== val) el.value = val;
+            });
         }
+
+        function escHtml(s) {
+            return String(s == null ? '' : s)
+                .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        function renderPrintChartLoadPos(results, structLoad) {
+            const w = 760, h = 340, dpr = 2;
+            const canvas = document.createElement('canvas');
+            canvas.width = w * dpr; canvas.height = h * dpr;
+            const ctx = canvas.getContext('2d');
+            ctx.scale(dpr, dpr);
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, w, h);
+
+            const m = { top: 24, right: 112, bottom: 40, left: 66 };
+            const cw = w - m.left - m.right, ch = h - m.top - m.bottom;
+            const positions = parsedData.positionValues || [], loads = parsedData.loadValues || [];
+            if (!positions.length || !loads.length) return '';
+
+            const minX = Math.min(...positions), maxX = Math.max(...positions);
+            const rawMinY = Math.min(...loads), rawMaxY = Math.max(...loads);
+            const bucketW = 0.5;
+            function buildBoundary(rows) {
+                const buckets = new Map();
+                rows.forEach(r => {
+                    if (structLoad && Math.abs(r.permLoad) > structLoad * 1.5) return;
+                    const b = Math.round(r.prPos / bucketW);
+                    const cur = buckets.get(b);
+                    if (cur === undefined || r.permLoad < cur) buckets.set(b, r.permLoad);
+                });
+                return Array.from(buckets.entries()).map(([b, val]) => ({ pos: b * bucketW, val })).sort((a, b) => a.pos - b.pos);
+            }
+            const upBoundary = results ? buildBoundary(results.filter(r => r.isUp)) : [];
+            const dnBoundary = results ? buildBoundary(results.filter(r => !r.isUp)) : [];
+            const boundaryVals = [...upBoundary, ...dnBoundary].map(p => p.val);
+            const combinedMax = Math.max(rawMaxY, ...(boundaryVals.length ? boundaryVals : [rawMaxY]));
+            const padY = (combinedMax - Math.min(0, rawMinY)) * 0.08;
+            const capMax = structLoad ? structLoad * 1.5 : Infinity;
+            const minY = 0, maxY = Math.min(capMax, combinedMax + padY);
+            const toX = pos => m.left + ((pos - minX) / (maxX - minX || 1)) * cw;
+            const toY = val => m.top + ch - ((val - minY) / (maxY - minY || 1)) * ch;
+
+            ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1;
+            for (let i = 0; i <= 5; i++) {
+                const y = m.top + ch * i / 5;
+                ctx.beginPath(); ctx.moveTo(m.left, y); ctx.lineTo(m.left + cw, y); ctx.stroke();
+                const x = m.left + cw * i / 5;
+                ctx.beginPath(); ctx.moveTo(x, m.top); ctx.lineTo(x, m.top + ch); ctx.stroke();
+            }
+            ctx.strokeStyle = '#334155'; ctx.lineWidth = 1.4;
+            ctx.beginPath(); ctx.moveTo(m.left, m.top); ctx.lineTo(m.left, m.top + ch); ctx.lineTo(m.left + cw, m.top + ch); ctx.stroke();
+
+            ctx.fillStyle = '#334155'; ctx.font = '11px system-ui, sans-serif'; ctx.textAlign = 'right';
+            for (let i = 0; i <= 5; i++) {
+                const val = minY + (maxY - minY) * (1 - i / 5);
+                ctx.fillText(val.toFixed(0), m.left - 6, m.top + ch * i / 5 + 4);
+            }
+            ctx.textAlign = 'center';
+            for (let i = 0; i <= 5; i++) {
+                const val = minX + (maxX - minX) * i / 5;
+                ctx.fillText(val.toFixed(1), m.left + cw * i / 5, m.top + ch + 18);
+            }
+            ctx.fillStyle = '#0f172a'; ctx.font = 'bold 11px system-ui, sans-serif';
+            ctx.fillText('Position (in)', m.left + cw / 2, h - 6);
+            ctx.save(); ctx.translate(15, m.top + ch / 2); ctx.rotate(-Math.PI / 2);
+            ctx.fillText('Load (lb)', 0, 0); ctx.restore();
+
+            const upPts = (parsedData.upstroke || []).slice().sort((a, b) => a.position - b.position);
+            if (upPts.length) {
+                ctx.strokeStyle = '#15803d'; ctx.lineWidth = 2.4; ctx.setLineDash([]);
+                ctx.beginPath();
+                upPts.forEach((p, i) => { const x = toX(p.position), y = toY(p.load); i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); });
+                ctx.stroke();
+            }
+            const dnPts = (parsedData.downstroke || []).slice().sort((a, b) => b.position - a.position);
+            if (dnPts.length) {
+                ctx.strokeStyle = '#1d5fbf'; ctx.lineWidth = 2.4; ctx.setLineDash([]);
+                ctx.beginPath();
+                dnPts.forEach((p, i) => { const x = toX(p.position), y = toY(p.load); i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); });
+                ctx.stroke();
+            }
+            const lx = m.left + cw + 10;
+            let ly = m.top + 14;
+            ctx.font = '11px system-ui, sans-serif'; ctx.textAlign = 'left';
+            const leg = (col, dash, lbl) => {
+                ctx.strokeStyle = col; ctx.lineWidth = 2.2; ctx.setLineDash(dash);
+                ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(lx + 18, ly); ctx.stroke();
+                ctx.setLineDash([]); ctx.fillStyle = '#0f172a'; ctx.fillText(lbl, lx + 23, ly + 4);
+                ly += 18;
+            };
+            leg('#15803d', [], 'Upstroke');
+            leg('#1d5fbf', [], 'Downstroke');
+
+            if (results) {
+                function drawSmoothCurve(pts) {
+                    if (pts.length < 2) return;
+                    ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y);
+                    for (let i = 0; i < pts.length - 1; i++) {
+                        const p0 = pts[i === 0 ? 0 : i - 1], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2 < pts.length ? i + 2 : i + 1];
+                        ctx.bezierCurveTo(p1.x + (p2.x - p0.x) / 6, p1.y + (p2.y - p0.y) / 6, p2.x - (p3.x - p1.x) / 6, p2.y - (p3.y - p1.y) / 6, p2.x, p2.y);
+                    }
+                    ctx.stroke();
+                }
+                const upBP = upBoundary.map(p => ({ x: toX(p.pos), y: toY(Math.max(minY, Math.min(p.val, maxY))) }));
+                const dnBP = dnBoundary.map(p => ({ x: toX(p.pos), y: toY(Math.max(minY, Math.min(p.val, maxY))) }));
+                ctx.save(); ctx.beginPath(); ctx.rect(m.left, m.top, cw, ch); ctx.clip();
+                ctx.strokeStyle = '#c2410c'; ctx.lineWidth = 2; ctx.setLineDash([6, 4]); drawSmoothCurve(upBP);
+                ctx.strokeStyle = '#b45309'; ctx.lineWidth = 2; ctx.setLineDash([2, 4]); drawSmoothCurve(dnBP);
+                ctx.setLineDash([]); ctx.restore();
+                leg('#c2410c', [6, 4], 'Perm-Up');
+                leg('#b45309', [2, 4], 'Perm-Dn');
+            }
+            return canvas.toDataURL('image/png');
+        }
+
+        function renderPrintChartTorqueAngle(results, gbRating) {
+            if (!results || !results.length) return '';
+            const w = 760, h = 340, dpr = 2;
+            const canvas = document.createElement('canvas');
+            canvas.width = w * dpr; canvas.height = h * dpr;
+            const ctx = canvas.getContext('2d');
+            ctx.scale(dpr, dpr);
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, w, h);
+
+            const m = { top: 38, right: 28, bottom: 40, left: 70 };
+            const cw = w - m.left - m.right, ch = h - m.top - m.bottom;
+            const allT = [
+                ...results.map(r => r.gbCurrentTorque),
+                ...results.map(r => r.gbOptTorque),
+                ...results.map(r => r.cbeExistTorque),
+                ...results.map(r => r.wellLoadTorque)
+            ];
+            const minT = Math.min(...allT), maxT = Math.max(...allT);
+            const padT = (maxT - minT) * 0.1 || 1000;
+            const yMin = minT - padT, yMax = maxT + padT;
+            const toX = deg => m.left + (deg / 360) * cw;
+            const toY = val => m.top + ch - ((val - yMin) / (yMax - yMin || 1)) * ch;
+
+            ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1;
+            for (let i = 0; i <= 5; i++) {
+                const y = m.top + ch * i / 5;
+                ctx.beginPath(); ctx.moveTo(m.left, y); ctx.lineTo(m.left + cw, y); ctx.stroke();
+            }
+            for (let i = 0; i <= 6; i++) {
+                const x = m.left + cw * i / 6;
+                ctx.beginPath(); ctx.moveTo(x, m.top); ctx.lineTo(x, m.top + ch); ctx.stroke();
+            }
+            const zeroY = toY(0);
+            if (zeroY >= m.top && zeroY <= m.top + ch) {
+                ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1; ctx.setLineDash([5, 4]);
+                ctx.beginPath(); ctx.moveTo(m.left, zeroY); ctx.lineTo(m.left + cw, zeroY); ctx.stroke();
+                ctx.setLineDash([]);
+            }
+            ctx.strokeStyle = '#334155'; ctx.lineWidth = 1.4;
+            ctx.beginPath(); ctx.moveTo(m.left, m.top); ctx.lineTo(m.left, m.top + ch); ctx.lineTo(m.left + cw, m.top + ch); ctx.stroke();
+
+            ctx.fillStyle = '#334155'; ctx.font = '11px system-ui, sans-serif'; ctx.textAlign = 'right';
+            for (let i = 0; i <= 5; i++) {
+                const val = yMin + (yMax - yMin) * (1 - i / 5);
+                ctx.fillText((val / 1000).toFixed(0) + 'k', m.left - 8, m.top + ch * i / 5 + 4);
+            }
+            ctx.textAlign = 'center';
+            for (let i = 0; i <= 6; i++) {
+                ctx.fillText(Math.round(360 * i / 6) + '°', m.left + cw * i / 6, m.top + ch + 18);
+            }
+            ctx.fillStyle = '#0f172a'; ctx.font = 'bold 11px system-ui, sans-serif';
+            ctx.fillText('Crank Angle (deg)', m.left + cw / 2, h - 6);
+            ctx.save(); ctx.translate(16, m.top + ch / 2); ctx.rotate(-Math.PI / 2);
+            ctx.fillText('Net Torque (in-lb)', 0, 0); ctx.restore();
+
+            if (gbRating) {
+                const gbY = toY(gbRating);
+                if (gbY > m.top && gbY < m.top + ch) {
+                    ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 1.4; ctx.setLineDash([4, 3]);
+                    ctx.beginPath(); ctx.moveTo(m.left, gbY); ctx.lineTo(m.left + cw, gbY); ctx.stroke();
+                    ctx.setLineDash([]);
+                    ctx.fillStyle = '#dc2626'; ctx.font = 'bold 10px system-ui, sans-serif'; ctx.textAlign = 'right';
+                    ctx.fillText('GB Rating', m.left + cw - 4, gbY - 4);
+                }
+            }
+            const drawSeries = (key, col, width, dash) => {
+                ctx.strokeStyle = col; ctx.lineWidth = width; ctx.setLineDash(dash);
+                ctx.beginPath();
+                results.forEach((r, i) => {
+                    const x = toX(r.deg), y = toY(r[key]);
+                    i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+                });
+                ctx.stroke(); ctx.setLineDash([]);
+            };
+            drawSeries('cbeExistTorque', '#94a3b8', 1.3, [3, 4]);
+            drawSeries('wellLoadTorque', '#cbd5e1', 1.3, [8, 3]);
+            drawSeries('gbCurrentTorque', '#15803d', 2.4, []);
+            drawSeries('gbOptTorque', '#0284c7', 2.4, [6, 3]);
+
+            ctx.font = '11px system-ui, sans-serif'; ctx.textAlign = 'left';
+            const leg = (x, y, col, dash, w2, lbl) => {
+                ctx.strokeStyle = col; ctx.lineWidth = w2; ctx.setLineDash(dash);
+                ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 18, y); ctx.stroke();
+                ctx.setLineDash([]); ctx.fillStyle = '#0f172a'; ctx.fillText(lbl, x + 23, y + 4);
+            };
+            leg(m.left + 6, 14, '#15803d', [], 2.4, 'GB Current');
+            leg(m.left + 120, 14, '#0284c7', [6, 3], 2.4, 'GB Optimized');
+            leg(m.left + 250, 14, '#94a3b8', [3, 4], 1.5, 'CBE-Existing');
+            leg(m.left + 370, 14, '#cbd5e1', [8, 3], 1.5, 'Well Load');
+            return canvas.toDataURL('image/png');
+        }
+
+        let GB_RPT_BUILT = false;
+        function buildGbReport(mode) {
+            const activeTab = !document.getElementById('tabQuickCbe').classList.contains('hidden') ? 'quickCbe' : 'main';
+            const useMode = mode || activeTab;
+            const wellIn = (document.getElementById(useMode === 'quickCbe' ? 'qbWellName' : 'rptWellName')?.value || '').trim();
+            const analyst = (document.getElementById(useMode === 'quickCbe' ? 'qbAnalyst' : 'rptAnalyst')?.value || '').trim() || '—';
+            const company = (document.getElementById(useMode === 'quickCbe' ? 'qbCompany' : 'rptCompany')?.value || '').trim() || '—';
+            const compImg = document.querySelector('.app-company-logo');
+            const hasComp = compImg && compImg.dataset.logoOk === '1' && compImg.getAttribute('src');
+            const dtStr = new Date().toLocaleString();
+            const kv = rows => `<table class="rpt-kv">` + rows.map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join('') + `</table>`;
+            const pctCls = p => p > 0.8 ? 'rpt-bad' : p > 0.6 ? 'rpt-wn' : 'rpt-ok';
+
+            if (useMode === 'quickCbe') {
+                if (!lastQuickCbe) return false;
+                const q = lastQuickCbe, u = q.unit, cw = q.cwMovement;
+                const wellName = wellIn || '—';
+                const warns = q.warnings && q.warnings.length ? `<div class="rpt-warn"><b>Warnings:</b> ${q.warnings.map(escHtml).join(' ')}</div>` : '';
+                document.getElementById('printReport').innerHTML = `
+                 <div class="rpt-hdr">
+                  <div class="rpt-hdr-left">
+                   <img src="GbtSrc/header-logo.png?v=1" alt="GBTorque">
+                   <div>
+                    <div class="rpt-title">GBTorque &mdash; Quick Counterbalance Estimator Report</div>
+                    <div class="rpt-sub">Effective CBE Approximation (90&deg; Crank-Angle Reference)</div>
+                   </div>
+                  </div>
+                  <div class="rpt-hdr-right">${hasComp ? `<img src="${escHtml(compImg.getAttribute('src'))}" alt="Company logo">` : ''}</div>
+                 </div>
+                 <div class="rpt-meta">
+                  <div class="rpt-meta-row"><b>Well Name</b><span>: ${escHtml(wellName)}</span></div>
+                  <div class="rpt-meta-row"><b>Report Date</b><span>: ${escHtml(dtStr)}</span></div>
+                  <div class="rpt-meta-row"><b>Analyst</b><span>: ${escHtml(analyst)}</span></div>
+                  <div class="rpt-meta-row"><b>Mode</b><span>: Quick CBE Estimator</span></div>
+                  <div class="rpt-meta-row"><b>Company</b><span>: ${escHtml(company)}</span></div>
+                  <div class="rpt-meta-row"><b>Unit Model</b><span>: ${escHtml(u.unitDesc || u.unitKey || '—')}</span></div>
+                 </div>
+                 <div class="rpt-kpis cols-4">
+                  <div class="rpt-kpi"><small>Effective CBE</small><strong>${q.effCBE.toLocaleString(undefined, {maximumFractionDigits:0})} lb</strong></div>
+                  <div class="rpt-kpi"><small>Equivalent Moment (M_ic)</small><strong>${q.mIc.toLocaleString(undefined, {maximumFractionDigits:0})} in-lb</strong></div>
+                  <div class="rpt-kpi"><small>Peak Load (PPRL)</small><strong>${q.pprl.toLocaleString()} lb</strong></div>
+                  <div class="rpt-kpi"><small>Min Load (MPRL)</small><strong>${q.mprl.toLocaleString()} lb</strong></div>
+                 </div>
+                 <div class="rpt-cols">
+                  <div class="rpt-sec" style="margin-bottom:0">
+                   <div class="rpt-sec-h">Unit &amp; Stroke Parameters</div>
+                   ${kv([
+                    ['Unit Description', escHtml(u.unitDesc || u.unitKey || '—')],
+                    ['Stroke Length', q.stroke.sl + ' in.'],
+                    ['Crank Radius (R)', q.stroke.r + ' in.'],
+                    ['Gearbox Rating', Number(u.gbRating).toLocaleString() + ' in-lb'],
+                    ['Structure Rating', Number(u.structLoad).toLocaleString() + ' lb'],
+                    ['Crank Effect / Length', Number(u.crankEffect).toLocaleString() + ' in-lb / ' + u.crankLength + ' in.']
+                   ])}
+                  </div>
+                  <div class="rpt-sec" style="margin-bottom:0">
+                   <div class="rpt-sec-h">Polished Rod Loads &amp; CBE Result</div>
+                   ${kv([
+                    ['Peak Polished Rod Load (PPRL)', q.pprl.toLocaleString() + ' lb (' + ((q.pprl / u.structLoad) * 100).toFixed(1) + '% struct.)'],
+                    ['Min Polished Rod Load (MPRL)', q.mprl.toLocaleString() + ' lb'],
+                    ['Effective CBE', q.effCBE.toLocaleString(undefined, {maximumFractionDigits:0}) + ' lb'],
+                    ['Equivalent Moment (M_ic)', q.mIc.toLocaleString(undefined, {maximumFractionDigits:0}) + ' in-lb'],
+                    ['Side 1 Manual Override', q.manualMv1 !== null ? q.manualMv1 + ' in.' : 'Auto-split']
+                   ])}
+                  </div>
+                 </div>
+                 <div class="rpt-sec">
+                  <div class="rpt-sec-h">Counterweight Movement to Balance Unit</div>
+                  <table class="rpt-tbl">
+                   <tr><th>Crank Side</th><th>Counterweight Type</th><th>Movement Needed</th><th>Basis / Notes</th></tr>
+                   <tr><td>Side 1</td><td>${escHtml(q.type1 || 'Not selected')}</td><td class="${cw.mv1 !== null && cw.mv1 < 0 ? 'rpt-bad' : 'rpt-ok'}">${cw.mv1 !== null ? cw.mv1.toFixed(2) + ' in.' : '—'}</td><td>${cw.mv1 !== null ? (cw.manualOverride ? 'Manual entry' : (cw.side2active ? 'Delta / 2' : 'Full Delta (no Side 2)')) : '—'}</td></tr>
+                   <tr><td>Side 2</td><td>${escHtml(q.type2 || 'None')}</td><td class="${cw.mv2 !== null && cw.mv2 < 0 ? 'rpt-bad' : 'rpt-ok'}">${cw.mv2 !== null ? cw.mv2.toFixed(2) + ' in.' : '—'}</td><td>${cw.mv2 !== null ? (cw.manualOverride ? 'Delta − Side 1 actual moment' : 'Delta / 2') : 'Not used'}</td></tr>
+                  </table>
+                 </div>
+                 ${warns}
+                 <div class="rpt-foot">
+                  <span>GBTorque &mdash; Pumping Unit Gearbox &amp; Counterbalance Analysis &middot; Developed by Gamal Salama</span>
+                  <span>Generated ${escHtml(dtStr)}</span>
+                 </div>`;
+                return true;
+            }
+
+            if (!lastAnalysisResults || !lastAnalysisSummary || !selectedUnit || !selectedStroke) return false;
+            const s = lastAnalysisSummary, u = selectedUnit;
+            const wellName = wellIn || parsedData.wellName || '—';
+            const peakLoad = parsedData.loadValues.length ? Math.max(...parsedData.loadValues) : 0;
+            const minLoad = parsedData.loadValues.length ? Math.min(...parsedData.loadValues) : 0;
+            const cw1T = document.getElementById('cbType1')?.value || 'None';
+            const cw1M = document.getElementById('cbMove1')?.value || '0';
+            const cw2T = document.getElementById('cbType2')?.value || 'None';
+            const cw2M = document.getElementById('cbMove2')?.value || '0';
+            const cwc = lastCwcRes || { type1: '', type2: '', mv1: null, mv2: null, warnings: [] };
+            const img1 = renderPrintChartLoadPos(lastAnalysisResults, lastStructLoad);
+            const img2 = renderPrintChartTorqueAngle(lastAnalysisResults, lastGbRating);
+            const warns = cwc.warnings && cwc.warnings.length ? `<div class="rpt-warn"><b>Warnings:</b> ${cwc.warnings.map(escHtml).join(' ')}</div>` : '';
+
+            document.getElementById('printReport').innerHTML = `
+             <div class="rpt-hdr">
+              <div class="rpt-hdr-left">
+               <img src="GbtSrc/header-logo.png?v=1" alt="GBTorque">
+               <div>
+                <div class="rpt-title">GBTorque &mdash; Gearbox Torque &amp; Counterbalance Analysis Report</div>
+                <div class="rpt-sub">360&deg; Four-Bar Kinematics, Dynamometer Card &amp; Counterweight Balance</div>
+               </div>
+              </div>
+              <div class="rpt-hdr-right">${hasComp ? `<img src="${escHtml(compImg.getAttribute('src'))}" alt="Company logo">` : ''}</div>
+             </div>
+             <div class="rpt-meta">
+              <div class="rpt-meta-row"><b>Well Name</b><span>: ${escHtml(wellName)}</span></div>
+              <div class="rpt-meta-row"><b>Report Date</b><span>: ${escHtml(dtStr)}</span></div>
+              <div class="rpt-meta-row"><b>Analyst</b><span>: ${escHtml(analyst)}</span></div>
+              <div class="rpt-meta-row"><b>Card Date</b><span>: ${escHtml(parsedData.date || '—')}</span></div>
+              <div class="rpt-meta-row"><b>Company</b><span>: ${escHtml(company)}</span></div>
+              <div class="rpt-meta-row"><b>Dyno File</b><span>: ${escHtml(lastFileName || '—')}</span></div>
+              <div class="rpt-meta-row"><b>SPM / Points</b><span>: ${s.spm.toFixed(2)} SPM (${parsedData.numPoints} pts: ${parsedData.upstroke.length} up / ${parsedData.downstroke.length} dn)</span></div>
+              <div class="rpt-meta-row"><b>File Stroke</b><span>: ${parsedData.strokeLength} in.</span></div>
+             </div>
+             <div class="rpt-kpis">
+              <div class="rpt-kpi"><small>GB Loading (Curr.)</small><strong class="${pctCls(s.gbLoading)}">${(s.gbLoading * 100).toFixed(1)}%</strong></div>
+              <div class="rpt-kpi"><small>GB Loading (Opt.)</small><strong class="${pctCls(s.gbLoadingOpt)}">${(s.gbLoadingOpt * 100).toFixed(1)}%</strong></div>
+              <div class="rpt-kpi"><small>Peak Load (PPRL)</small><strong>${peakLoad.toFixed(0)} lb</strong></div>
+              <div class="rpt-kpi"><small>Min Load (MPRL)</small><strong>${minLoad.toFixed(0)} lb</strong></div>
+              <div class="rpt-kpi"><small>Cyclic Load Factor</small><strong>${s.clf.toFixed(2)}</strong></div>
+              <div class="rpt-kpi"><small>Motor Power (Est.)</small><strong>${s.motorPowerHp.toFixed(1)} hp</strong></div>
+             </div>
+             <div class="rpt-cols">
+              <div class="rpt-sec" style="margin-bottom:0">
+               <div class="rpt-sec-h">Pumping Unit &amp; Existing Counterbalance</div>
+               ${kv([
+                ['Unit Model / Desc', escHtml(u.unitDesc || document.getElementById('unitSize').value)],
+                ['Selected Stroke / Crank R', selectedStroke.sl + ' in. / ' + selectedStroke.r + ' in.'],
+                ['Crank Rotation', s.rotation === 1 ? 'CW (+1)' : 'CCW (-1)'],
+                ['Existing CW Side 1', escHtml(cw1T) + ' @ ' + cw1M + ' in.'],
+                ['Existing CW Side 2', escHtml(cw2T) + ' @ ' + cw2M + ' in.'],
+                ['Existing Counter Moment (M)', existingM.toLocaleString() + ' in-lb']
+               ])}
+              </div>
+              <div class="rpt-sec" style="margin-bottom:0">
+               <div class="rpt-sec-h">Torque, Balance &amp; Power Results</div>
+               ${kv([
+                ['Peak Net Torque (Current)', s.peakCurrentSigned.toLocaleString('en-US', {maximumFractionDigits:0}) + ' in-lb (<span class="' + pctCls(s.gbLoading) + '">' + (s.gbLoading * 100).toFixed(1) + '%</span>)'],
+                ['Peak GB Optimized Torque', s.peakOptSigned.toLocaleString('en-US', {maximumFractionDigits:0}) + ' in-lb (<span class="' + pctCls(s.gbLoadingOpt) + '">' + (s.gbLoadingOpt * 100).toFixed(1) + '%</span>)'],
+                ['CBE-Optimized Moment', Math.abs(s.M_optimized).toLocaleString('en-US', {maximumFractionDigits:0}) + ' in-lb'],
+                ['Gearbox / Structure Rating', Number(u.gbRating).toLocaleString() + ' in-lb / ' + Number(u.structLoad).toLocaleString() + ' lb'],
+                ['Polished Rod Work / Power', s.prWorkFtLbf.toLocaleString('en-US', {maximumFractionDigits:0}) + ' ft-lbf / ' + s.prPowerHp.toFixed(1) + ' hp'],
+                ['Est. Motor Power / CLF', s.motorPowerHp.toFixed(1) + ' hp / ' + s.clf.toFixed(2)]
+               ])}
+              </div>
+             </div>
+             <div class="rpt-sec">
+              <div class="rpt-sec-h">Counterweight Movement to Balance Unit</div>
+              <table class="rpt-tbl">
+               <tr><th>Crank Side</th><th>Counterweight Type</th><th>Movement Needed</th><th>Basis / Notes</th></tr>
+               <tr><td>Side 1</td><td>${escHtml(cwc.type1 || 'Not selected')}</td><td class="${cwc.mv1 !== null && cwc.mv1 < 0 ? 'rpt-bad' : 'rpt-ok'}">${cwc.mv1 !== null ? cwc.mv1.toFixed(2) + ' in.' : '—'}</td><td>${cwc.mv1 !== null ? (cwc.manualOverride ? 'Manual entry (' + cwc.manualMv1 + ' in.)' : (cwc.side2active ? 'Delta / 2' : 'Full Delta (no Side 2)')) : '—'}</td></tr>
+               <tr><td>Side 2</td><td>${escHtml(cwc.type2 || 'None')}</td><td class="${cwc.mv2 !== null && cwc.mv2 < 0 ? 'rpt-bad' : 'rpt-ok'}">${cwc.mv2 !== null ? cwc.mv2.toFixed(2) + ' in.' : '—'}</td><td>${cwc.mv2 !== null ? (cwc.manualOverride ? 'Delta − Side 1 actual moment' : 'Delta / 2') : 'Not used'}</td></tr>
+              </table>
+             </div>
+             ${warns}
+             <div class="rpt-sec">
+              <div class="rpt-sec-h">Unit Four-Bar Linkage Geometry</div>
+              <div style="display:grid;grid-template-columns:1.1fr .9fr;gap:12px;align-items:center">
+               ${kv([
+                ['A (in) / P (in)', u.A + ' / ' + u.P],
+                ['C (in) / I (in)', u.C + ' / ' + u.I],
+                ['K (in) / R Crank (in)', u.K + ' / ' + selectedStroke.r],
+                ['Crank Effect / Length', Number(u.crankEffect).toLocaleString() + ' in-lb / ' + u.crankLength + ' in.'],
+                ['Beam Weight / Crank Type', u.beamWeight + ' lb/ft / ' + escHtml(u.crankType || '—')]
+               ])}
+               <div style="text-align:center;border:1px solid #cbd5e1;border-radius:5px;padding:6px;background:#fff">
+                <img src="GbtSrc/four-bar-linkage.png?v=1" alt="Four-bar linkage diagram" style="max-width:100%;max-height:135px;object-fit:contain">
+               </div>
+              </div>
+             </div>
+             ${img1 ? `<div class="rpt-sec"><div class="rpt-sec-h">Load vs. Position (Dynamometer Card &amp; Permissible Load)</div><img class="rpt-chart-img" src="${img1}" alt="Load vs Position Chart"></div>` : ''}
+             ${img2 ? `<div class="rpt-sec"><div class="rpt-sec-h">Net Gearbox Torque vs. Crank Angle</div><img class="rpt-chart-img" src="${img2}" alt="Net Torque vs Crank Angle Chart"></div>` : ''}
+             <div class="rpt-foot">
+              <span>GBTorque &mdash; Pumping Unit Gearbox &amp; Counterbalance Analysis &middot; Developed by Gamal Salama</span>
+              <span>Generated ${escHtml(dtStr)}</span>
+             </div>`;
+            return true;
+        }
+
+        function exportGbPdf(mode) {
+            if (!buildGbReport(mode)) {
+                alert(mode === 'quickCbe' ? 'Run a Quick CBE calculation first before exporting PDF.' : 'Complete a Full Analysis first before exporting PDF.');
+                return;
+            }
+            GB_RPT_BUILT = true;
+            setTimeout(() => window.print(), 60);
+        }
+
+        window.addEventListener('beforeprint', function () {
+            if (!GB_RPT_BUILT) buildGbReport();
+        });
+        window.addEventListener('afterprint', function () {
+            GB_RPT_BUILT = false;
+        });
 
         // ===== HIDDEN ADMIN MODE =====
         const ADMIN_PASSWORD = 'GS';
@@ -2332,6 +2759,19 @@
             } else {
                 warn.classList.add('hidden');
             }
+            lastQuickCbe = {
+                unit: Object.assign({ unitKey: document.getElementById('qbUnitSize').value }, qbSelectedUnit),
+                stroke: qbSelectedStroke,
+                pprl: pprl,
+                mprl: mprl,
+                effCBE: data.effCBE,
+                mIc: data.mIc,
+                type1: type1,
+                type2: type2,
+                manualMv1: manualMv1,
+                cwMovement: res,
+                warnings: msgs
+            };
         }
 
         function populateAllCbDropdowns() {
@@ -2366,6 +2806,7 @@
                     upstroke: [], downstroke: []
                 };
                 fileStrokeLength = 0;
+                lastFileName = '';
                 hide(['fileInfo', 'step2Card', 'step3Card', 'dashboardCard']);
                 setText(['pWellName', 'pDate', 'pStrokeLength', 'pSpm', 'pNumPoints',
                          'sPeakLoad', 'sMinLoad', 'sUpCount', 'sDownCount',
@@ -2376,6 +2817,7 @@
             selectedStroke = null;
             existingM = 0;
             lastAnalysisResults = null; lastStructLoad = null; lastGbRating = null;
+            lastAnalysisSummary = null; lastCwcRes = null;
             chart1State = null; chart2State = null;
             _debugRows = [];
             _cwcState = null;
@@ -2439,8 +2881,8 @@
             return lines[1].includes(',') && lines[1].split(',').length === 2;
         }
 
-        // Parses Lufkin Automation/SAM, NOLEN Well Analyzer, and Lufkin
-        // Industries "Both Cards" (surface + downhole) .dat exports. Each
+        // Parses standard single-card (9-line header), NOLEN Well Analyzer, and
+        // "Both Cards" (10-line header, surface + downhole) .dat exports. Each
         // uses a different header length/field order; all three place the
         // SURFACE card's data as n loads then n positions right after the
         // header (the "Both Cards" format has downhole/pump-card data
@@ -2450,16 +2892,6 @@
         // before being accepted. Add new profiles here as more .dat
         // sources are found.
         const DAT_FORMATS = [
-            {
-                name: 'LUFKIN',      // Lufkin Automation / SAM export (e.g. "Lufkin Automation" line 0), single card
-                headerLines: 9,
-                wellName: l => l[1] || '',
-                date: l => l[2] || '',
-                strokeLength: l => parseFloat(l[4]) || 0,
-                strokeTime: l => parseFloat(l[7]) || 0,
-                numPoints: l => parseInt(l[8]) || 0,
-                signature: l => /lufkin/i.test(l[0] || '') && !/both\s*cards?/i.test(l[2] || '')
-            },
             {
                 name: 'NOLEN',        // "Generated From NOLEN Well Analyzer" export
                 headerLines: 12,
@@ -2471,7 +2903,7 @@
                 signature: l => l.slice(0, 8).some(x => /nolen/i.test(x))
             },
             {
-                name: 'LUFKIN_BOTH_CARDS', // "Lufkin Industries" / "Both Cards" export: surface + downhole card
+                name: 'BOTH_CARDS',   // "Both Cards" export: surface + downhole card
                 headerLines: 10,
                 wellName: l => l[1] || '',
                 date: l => l[3] || '',
@@ -2481,7 +2913,17 @@
                 // card is always exactly 200 loads + 200 positions; whatever
                 // downhole-card data follows is ignored (not used by this app).
                 numPoints: () => 200,
-                signature: l => /lufkin/i.test(l[0] || '') && /both\s*cards?/i.test(l[2] || '')
+                signature: l => /both\s*cards?/i.test(l[2] || '')
+            },
+            {
+                name: 'STANDARD_DAT', // Standard single-card export (9-line header)
+                headerLines: 9,
+                wellName: l => l[1] || '',
+                date: l => l[2] || '',
+                strokeLength: l => parseFloat(l[4]) || 0,
+                strokeTime: l => parseFloat(l[7]) || 0,
+                numPoints: l => parseInt(l[8]) || 0,
+                signature: l => !/nolen/i.test(l.slice(0, 8).join(' ')) && !/both\s*cards?/i.test(l[2] || '')
             }
         ];
 
@@ -2517,7 +2959,7 @@
             };
         }
 
-        function parseLufkinFamilyDat(lines) {
+        function parseStandardDat(lines) {
             const signatureMatches = DAT_FORMATS.filter(p => p.signature(lines));
             for (const profile of signatureMatches) {
                 const parsed = tryDatFormat(lines, profile);
@@ -2561,7 +3003,7 @@
                         parsedData.positionValues = parsed.positionValues;
                         fileStrokeLength = parsedData.strokeLength;
                     } else {
-                        const parsed = parseLufkinFamilyDat(lines);
+                        const parsed = parseStandardDat(lines);
                         if (!parsed) {
                             throw new Error('Unrecognized .DAT header format — could not locate a valid point count / data block.');
                         }
@@ -2589,7 +3031,9 @@
                     }
 
                     const spm = parsedData.strokeTime > 0 ? (60 / parsedData.strokeTime).toFixed(2) : 'N/A';
+                    lastFileName = file.name;
                     document.getElementById('pWellName').textContent = parsedData.wellName;
+                    syncReportInfo('well', parsedData.wellName || '');
                     document.getElementById('pDate').textContent = parsedData.date;
                     document.getElementById('pStrokeLength').textContent = parsedData.strokeLength;
                     document.getElementById('pSpm').textContent = spm;
@@ -2920,6 +3364,11 @@
             lastAnalysisResults = results;
             lastStructLoad = structLoad;
             lastGbRating = gbRating;
+            lastAnalysisSummary = {
+                peakCurrentSigned, peakOptSigned, gbLoading, gbLoadingOpt,
+                clf, M_optimized, prWorkFtLbf, prPowerHp, motorPowerHp,
+                rotation, spm, gbRating, structLoad
+            };
 
             drawChartLoadPos(results, structLoad);
             drawChartTorqueAngle(results, gbRating);
@@ -3181,6 +3630,13 @@
             } else {
                 warn.classList.add('hidden');
             }
+            lastCwcRes = {
+                type1, type2, manualMv1,
+                mv1: res.mv1, mv2: res.mv2,
+                manualOverride: res.manualOverride,
+                side2active: res.side2active,
+                warnings: msgs
+            };
         }
 
         // ===== CHART 1: Load vs Position =====

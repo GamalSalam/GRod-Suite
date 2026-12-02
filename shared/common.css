@@ -48,6 +48,13 @@ a { color: var(--accent); }
     width: calc(64px - 28px * var(--p)); height: calc(64px - 28px * var(--p));
     border-radius: 22%; flex: none; background: var(--navy-2);
 }
+.hdr .company-logo {
+    height: calc(54px - 20px * var(--p)); width: auto; max-width: 140px;
+    object-fit: contain; background: #fff; border-radius: 8px; padding: 3px 6px; flex: none;
+}
+@media (max-width: 480px) {
+    .hdr .company-logo { max-width: 96px; height: calc(44px - 14px * var(--p)); }
+}
 .hdr .titles { flex: 1; min-width: 0; }
 .hdr h1 { font-size: calc(26px - 7px * var(--p)); font-weight: 800; line-height: 1.1; letter-spacing: .2px; }
 .hdr h1 span { color: #4fb4ff; font-weight: 700; }

@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "note": "Fast field handbook reference for Lufkin (LC), LLS, and Schlumberger (SLS) surface pumping units.",
+    "note": "Fast field handbook reference for Conventional (LC), LLS, and Schlumberger (SLS) surface pumping units.",
     "last_updated": "2026-11-19"
   },
 
@@ -22,7 +22,7 @@
       "sections": [
         {
           "type": "kv",
-          "heading": "Lufkin (LC-456 / C-456D-256-120) — Structural & Bearing Specs",
+          "heading": "LC-456 (C-456D-256-120) — Structural & Bearing Specs",
           "items": [
             { "k": "Crank Type", "v": "8495B / 8495CA" },
             { "k": "Crank Pin / Equalizer / Center Bearings", "v": "2SE / 1RA / 2TGC" },
@@ -72,7 +72,7 @@
       "sections": [
         {
           "type": "kv",
-          "heading": "Lufkin (LC-640 / C-640D-305-144) — Structural & Bearing Specs",
+          "heading": "LC-640 (C-640D-305-144) — Structural & Bearing Specs",
           "items": [
             { "k": "Crank Type", "v": "94110B / 94110CA" },
             { "k": "Crank Pin / Equalizer / Center Bearings", "v": "1SE / ORA / 1TGC" },
@@ -122,7 +122,7 @@
       "sections": [
         {
           "type": "kv",
-          "heading": "1. Lufkin (LC-912 / C-912D-365-168) — Structural & Bearing Specs",
+          "heading": "1. LC-912 (C-912D-365-168) — Structural & Bearing Specs",
           "items": [
             { "k": "Crank Type", "v": "94110B / 94110CA" },
             { "k": "Crank Pin / Equalizer / Center Bearings", "v": "1SE / ORA / 0TGB" },
@@ -133,7 +133,7 @@
         },
         {
           "type": "table",
-          "heading": "LC-912 (Lufkin) — Setback Reference (Inches)",
+          "heading": "LC-912 — Setback Reference (Inches)",
           "columns": ["Foundation Type", "Setback (in)"],
           "rows": [
             ["Unit Base", "166.5"],
@@ -143,7 +143,7 @@
         },
         {
           "type": "list",
-          "heading": "LC-912 (Lufkin) — Stroke Lengths (S.L)",
+          "heading": "LC-912 — Stroke Lengths (S.L)",
           "items": [
             "168\"",
             "145\" (Field: 144\")",
@@ -153,7 +153,7 @@
         },
         {
           "type": "table",
-          "heading": "LC-912 (Lufkin) — Component Lift Weights (Lbs)",
+          "heading": "LC-912 — Component Lift Weights (Lbs)",
           "columns": ["Component Description", "Weight (lb)"],
           "rows": [
             ["G/B W/Cranks Unitbase*", "25,890"],
@@ -180,7 +180,7 @@
             { "k": "Sheave Diameter & Groove", "v": "50\" / 8C" },
             { "k": "Reducer Oil Capacity", "v": "181 Gallons (ISO VG 150 Winter / ISO VG 220 Summer)" }
           ],
-          "note": "Schlumberger conventional unit (not Lufkin). Use the setbacks and stroke lengths below when rigging an SLS-912."
+          "note": "Schlumberger conventional unit (SLS-912). Use the setbacks and stroke lengths below when rigging an SLS-912."
         },
         {
           "type": "table",
@@ -263,7 +263,7 @@
         },
         {
           "type": "kv",
-          "heading": "2. LC-1280 (Lufkin / C-1280D-427-192) — Structural & Bearing Specs",
+          "heading": "2. LC-1280 (C-1280D-427-192) — Structural & Bearing Specs",
           "items": [
             { "k": "Crank Type", "v": "106110CA" },
             { "k": "Crank Pin / Equalizer / Center Bearings", "v": "OS / OOR / 0OTG" },
@@ -278,7 +278,7 @@
         },
         {
           "type": "table",
-          "heading": "LC-1280 (Lufkin) — Setback Reference (Inches)",
+          "heading": "LC-1280 — Setback Reference (Inches)",
           "columns": ["Foundation Type", "Setback (in)"],
           "rows": [
             ["Unit Base", "143"],
@@ -288,7 +288,7 @@
         },
         {
           "type": "list",
-          "heading": "LC-1280 (Lufkin) — Stroke Lengths (S.L)",
+          "heading": "LC-1280 — Stroke Lengths (S.L)",
           "items": [
             "192\"",
             "166\"",
@@ -303,7 +303,7 @@
       "sections": [
         {
           "type": "table",
-          "heading": "Lufkin Counter Weight Reference Table",
+          "heading": "Counter Weight Reference Table",
           "columns": ["Weight Type (Wt_Type)", "Weight (WT, lb)", "Length (leng, in)"],
           "rows": [
             ["1RO", "2075", "52\""],

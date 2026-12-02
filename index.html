@@ -84,6 +84,7 @@
         <h1>GRod <span>Suite</span></h1>
         <div class="tag">Sucker Rod Engineering Tools</div>
     </div>
+    <img class="company-logo" id="companyLogo" alt="Company logo" style="display:none">
     <button class="hbtn" id="themeBtn" type="button" aria-label="Switch light or dark theme">◐</button>
 </header>
 <div class="hdr-spacer"></div>
@@ -256,6 +257,7 @@
         $('stGrace').textContent = s.state === 'active' ? fmtDays(s.graceLeftDays) : (has ? '0 days' : '–');
         $('removeBtn').classList.toggle('hidden', !s.hasKey);
         if (s.hasKey && !$('keyInput').value) $('keyInput').placeholder = 'Key saved on this device';
+        GLicense.applyCompanyLogo($('companyLogo'));
     }
     function say(text, kind) { var m = $('msg'); m.textContent = text; m.className = 'msg ' + (kind || ''); }
     function refreshView() { return GLicense.status().then(render); }

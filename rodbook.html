@@ -86,8 +86,16 @@
     display:block;font-size:.66rem;color:var(--accent-dim);
     letter-spacing:.1em;text-transform:uppercase;font-weight:600;
   }
-  .install-btn{
+  .topbar-actions{
     margin-left:auto;flex:0 0 auto;
+    display:flex;align-items:center;gap:.45rem;
+  }
+  .topbar .company-logo{
+    height:34px;width:auto;max-width:96px;object-fit:contain;
+    background:#fff;border-radius:7px;padding:2px 5px;flex:0 0 auto;
+  }
+  .install-btn{
+    flex:0 0 auto;
     display:none;align-items:center;gap:.35rem;
     background:var(--accent);color:#1B222C;border:none;
     padding:.45rem .8rem;border-radius:999px;
@@ -95,10 +103,9 @@
     white-space:nowrap;
   }
   .install-btn:active{background:#c17420;}
-  .suite-home{margin-left:auto;flex:0 0 auto;display:inline-flex;align-items:center;gap:.3rem;background:rgba(255,255,255,.14);color:#fff;text-decoration:none;padding:.25rem .75rem .25rem .3rem;border-radius:999px;font-size:.78rem;font-weight:700;white-space:nowrap;}
+  .suite-home{flex:0 0 auto;display:inline-flex;align-items:center;gap:.3rem;background:rgba(255,255,255,.14);color:#fff;text-decoration:none;padding:.25rem .75rem .25rem .3rem;border-radius:999px;font-size:.78rem;font-weight:700;white-space:nowrap;}
   .suite-home img{width:24px;height:24px;border-radius:22%;display:block;}
   .suite-home:active{background:rgba(255,255,255,.28);}
-  .suite-home + .install-btn{margin-left:0;}
   .install-btn svg{flex:0 0 auto;}
 
   /* ---------- Drawer ---------- */
@@ -301,11 +308,14 @@
       <span class="ts">Field Reference</span>
     </div>
   </button>
-  <a class="suite-home" href="index.html" aria-label="Back to GRod Suite Home" title="GRod Suite Home"><img src="icon.png" alt=""><span>Home</span></a>
-  <button class="install-btn" id="installBtn" type="button" aria-label="Install app">
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>
-    Install
-  </button>
+  <div class="topbar-actions">
+    <img class="company-logo" id="companyLogo" alt="Company logo" style="display:none">
+    <a class="suite-home" href="index.html" aria-label="Back to GRod Suite Home" title="GRod Suite Home"><img src="icon.png" alt=""><span>Home</span></a>
+    <button class="install-btn" id="installBtn" type="button" aria-label="Install app">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>
+      Install
+    </button>
+  </div>
 </div>
 
 <div class="scrim" id="scrim"></div>
@@ -721,9 +731,11 @@
 
 </main>
 
+<script src="shared/license.js"></script>
 <script>
 (function(){
   "use strict";
+  if (window.GLicense) GLicense.applyCompanyLogo(document.getElementById('companyLogo'));
 
   /* ---------------------------------------------------------------
      REFERENCE PAGES REGISTRY

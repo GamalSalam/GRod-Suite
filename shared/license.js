@@ -211,10 +211,62 @@
             return evaluate().then(function (s) { return s.allowed ? packCache : null; });
         },
 
+        // Company prefix before the first "-" in a license key (uppercased), or null.
+        prefix: keyPrefix,
+
+        // Loads GbtSrc/<PREFIX>-logo.png into `img`, hiding `img` if there is no prefix or no matching logo.
+        applyCompanyLogo: applyCompanyLogo,
+
         clear: function () { store().remove(STORE_KEY); packCache = null; },
         showLock: showLock,
         _verifyToken: verifyToken
     };
+
+    function keyPrefix(key) {
+        var k = key !== undefined ? key : api.key();
+        if (!k || String(k).indexOf('-') === -1) return null;
+        var pf = String(k).split('-')[0].trim().toUpperCase();
+        return pf || null;
+    }
+
+    function applyCompanyLogo(img, key, onDone) {
+        if (!img) return;
+        var pf = keyPrefix(key);
+        if (!pf) {
+            delete img.dataset.pf;
+            delete img.dataset.logoOk;
+            img.onload = null;
+            img.onerror = null;
+            img.style.display = 'none';
+            img.removeAttribute('src');
+            if (typeof onDone === 'function') onDone();
+            return;
+        }
+        if (img.dataset.pf === pf && img.dataset.logoOk === '1') {
+            img.style.display = '';
+            return;
+        }
+        if (img.dataset.pf === pf && img.dataset.logoOk === '0') {
+            img.style.display = 'none';
+            return;
+        }
+        img.dataset.pf = pf;
+        delete img.dataset.logoOk;
+        img.style.display = 'none';
+        img.onload = function () {
+            img.dataset.logoOk = '1';
+            img.style.display = '';
+            if (typeof onDone === 'function') onDone();
+        };
+        img.onerror = function () {
+            img.onload = null;
+            img.onerror = null;
+            img.dataset.logoOk = '0';
+            img.style.display = 'none';
+            if (typeof onDone === 'function') onDone();
+        };
+        img.src = 'GbtSrc/' + pf + '-logo.png';
+    }
 
     var LOCK_TEXT = {
         none: 'Enter your license key in Help to use this tool.',

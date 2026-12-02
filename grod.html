@@ -41,8 +41,49 @@ tr[onclick]:hover td{background:color-mix(in srgb,var(--ac) 14%,transparent)}
 h1{margin:0;font-weight:700;letter-spacing:.2px;font-size:calc((19 - 4*var(--p))*1px);line-height:1.15}
 .hdr .tg{font-weight:700;letter-spacing:1.2px;text-transform:uppercase;font-size:12.5px;margin:4px 0 2px;opacity:calc(1 - 1.6*var(--p));max-height:calc(22px*(1 - var(--p)));overflow:hidden}
 .hdr .sub{font-size:12px;line-height:1.35;opacity:calc(1 - 1.6*var(--p));max-height:calc(60px*(1 - var(--p)));overflow:hidden}
-.hdr .hp{height:calc((var(--lf) - (var(--lf) - 42)*var(--p))*1px);width:auto;max-width:48%;object-fit:contain;background:#fff;border-radius:10px;padding:4px 8px;flex:none}
-@media (max-width:480px){h1{font-size:calc((16 - 3*var(--p))*1px)}.hdr .tg{font-size:10.5px;letter-spacing:.7px;white-space:nowrap;max-height:calc(18px*(1 - var(--p)))}.hdr .sub{font-size:11px}.tabs button{font-size:12.5px;padding-left:2px;padding-right:2px}.topin{padding:6px 8px 0}}
+.hdr .hp{height:calc((var(--lf) - (var(--lf) - 42)*var(--p))*1px);width:auto;max-width:44%;object-fit:contain;background:#fff;border-radius:10px;padding:4px 8px;flex:none}
+.hdr .clogo{max-width:24%}
+.res-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}.res-head h2{margin:0}
+.print-btn{width:auto;padding:6px 14px;border-radius:8px;font-size:12.5px}
+#printReport{display:none;color:#111827;font:10pt/1.35 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+.rpt-hdr{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid #0d2f5e;padding-bottom:8px;margin-bottom:10px}
+.rpt-hdr-left{display:flex;align-items:center;gap:10px;min-width:0}
+.rpt-hdr-left img{height:44px;width:auto;object-fit:contain}
+.rpt-title{font-size:13pt;font-weight:800;color:#0d2f5e;line-height:1.2}
+.rpt-sub{font-size:8.5pt;color:#475569;margin-top:2px}
+.rpt-hdr-right{display:flex;align-items:center;gap:10px;flex:none}
+.rpt-hdr-right img{height:42px;width:auto;max-width:130px;object-fit:contain}
+.rpt-meta{display:grid;grid-template-columns:1fr 1fr;gap:3px 18px;border:1px solid #cbd5e1;background:#f8fafc;border-radius:6px;padding:7px 10px;margin-bottom:10px;font-size:9pt}
+.rpt-meta-row{display:flex;gap:6px;min-width:0}
+.rpt-meta-row b{color:#334155;min-width:96px;font-size:8pt;text-transform:uppercase;letter-spacing:.4px}
+.rpt-meta-row span{font-weight:600;color:#0f172a;word-break:break-word}
+.rpt-kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:10px}
+.rpt-kpi{border:1px solid #cbd5e1;border-top:3px solid #1d5fbf;border-radius:5px;padding:5px 7px;background:#fff}
+.rpt-kpi small{display:block;font-size:7.5pt;color:#64748b;text-transform:uppercase;letter-spacing:.3px}
+.rpt-kpi strong{display:block;font-size:10.5pt;color:#0f172a;margin-top:1px}
+.rpt-sec{margin-bottom:10px;break-inside:avoid}
+.rpt-sec-h{font-size:9pt;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:#0d2f5e;background:#f1f5f9;border-left:4px solid #1d5fbf;padding:4px 8px;margin-bottom:6px}
+.rpt-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:10px}
+.rpt-kv{width:100%;border-collapse:collapse;font-size:8.8pt}
+.rpt-kv td{padding:3px 5px;border-bottom:1px solid #e2e8f0;text-align:left}
+.rpt-kv td:first-child{color:#475569;width:58%}
+.rpt-kv td:last-child{font-weight:600;color:#0f172a;text-align:right}
+.rpt-tbl{width:100%;border-collapse:collapse;font-size:8.5pt;margin-bottom:4px}
+.rpt-tbl th,.rpt-tbl td{border:1px solid #cbd5e1;padding:4px 6px;text-align:right;white-space:normal}
+.rpt-tbl th:first-child,.rpt-tbl td:first-child{text-align:left}
+.rpt-tbl th{background:#eef2f7;color:#0d2f5e;font-weight:700}
+.rpt-tbl tr.rpt-hl td{background:#eff6ff;font-weight:700}
+.rpt-note{font-size:8pt;color:#475569;margin-top:3px}
+.rpt-warn{border:1px solid #f59e0b;background:#fffbeb;color:#92400e;border-radius:5px;padding:6px 9px;font-size:8.5pt;margin-bottom:10px;break-inside:avoid}
+.rpt-foot{border-top:1px solid #cbd5e1;padding-top:6px;margin-top:10px;display:flex;justify-content:space-between;gap:10px;font-size:7.8pt;color:#64748b}
+.rpt-ok{color:#15803d;font-weight:700}.rpt-wn{color:#b45309;font-weight:700}.rpt-bad{color:#c62828;font-weight:700}
+@media print{
+ @page{size:A4;margin:10mm 11mm}
+ body{background:#fff!important;color:#111827!important;padding:0!important;margin:0!important;max-width:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #top,#tsp,#inp,#p1,#p2,#p3,#p4,#p5,#p6,#meCard,.gl-lock{display:none!important}
+ #printReport{display:block!important}
+}
+@media (max-width:480px){h1{font-size:calc((16 - 3*var(--p))*1px)}.hdr .tg{font-size:10.5px;letter-spacing:.7px;white-space:nowrap;max-height:calc(18px*(1 - var(--p)))}.hdr .sub{font-size:11px}.hdr .hp{max-width:34%}.hdr .clogo{max-width:24%}.tabs button{font-size:12.5px;padding-left:2px;padding-right:2px}.topin{padding:6px 8px 0}}
 #tsp{height:200px}
 .sh{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--ac);margin:12px 0 5px;border-bottom:1px solid var(--bd);padding-bottom:2px}.sh:first-of-type{margin-top:0}
 .pair{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:end;margin-bottom:8px}.pair .ar{font-size:20px;font-weight:700;color:var(--ac);padding-bottom:5px;line-height:1}
@@ -54,12 +95,18 @@ table.tt{white-space:normal;font-size:11.5px;table-layout:auto}table.tt th,table
 .me a{display:inline-flex;align-items:center;gap:6px;color:var(--ac);text-decoration:none;font-weight:600;word-break:break-all}.me a:hover{text-decoration:underline}.me svg{width:20px;height:20px;flex:none;fill:#25D366}
 </style></head><body>
 <div id="top" class="top"><div class="topin">
-<div class="hdr"><div class="ht"><h1>GRod — Sucker Rod Engineering</h1><div class="tg">Design. Analyze. Optimize.</div><div class="sub">Evaluate rod loading, compare tapers, and design sucker rod strings with confidence.</div></div><img class="hp" id="hlogo" src="GRSrc/title.jpg" alt="GRod" onerror="this.style.display='none'" onload="hdrMeasure()"></div>
+<div class="hdr"><div class="ht"><h1>GRod — Sucker Rod Engineering</h1><div class="tg">Design. Analyze. Optimize.</div><div class="sub">Evaluate rod loading, compare tapers, and design sucker rod strings with confidence.</div></div><img class="hp clogo" id="companyLogo" alt="Company logo" style="display:none"><img class="hp" id="hlogo" src="GRSrc/title.jpg" alt="GRod" onerror="this.style.display='none'" onload="hdrMeasure()"></div>
 <div class="tabs"><button id="m2" class="on" onclick="tab(2)">New Design</button><button id="m1" onclick="tab(1)">Design Search</button><button id="m3" onclick="tab(4)">Help</button><button id="mh" onclick="location.href='index.html'" aria-label="Home" title="Home"><img src="icon.png" alt="" style="width:28px;height:28px;border-radius:22%;display:block;margin:0 auto"><span style="display:block;font-size:10px;font-weight:700;line-height:1;margin-top:3px">Home</span></button></div>
 <div class="tabs sub" id="hsub" style="display:none"><button id="hs3" onclick="tab(3)">Test</button><button id="hs4" class="on" onclick="tab(4)">Info</button><button id="hs5" onclick="tab(5)">About</button><button id="hs6" onclick="tab(6)">Settings</button></div>
 </div></div>
 <div id="tsp"></div>
 <div id="inp">
+<div class="c" id="wellInfoCard"><h2>Well &amp; report info</h2><div class="g">
+<label>Well name<input id="wname" type="text" placeholder="e.g. Well-01"></label>
+<label>Analyst<input id="analyst" type="text" placeholder="Engineer name"></label>
+<label>Company<input id="company" type="text" placeholder="Company name"></label>
+<label>Well type<select id="wtype" onchange="wellTypeSync()"><option value="vertical" selected>Vertical Well</option><option value="deviated">Deviated Well</option></select></label>
+</div></div>
 <div class="c"><h2>1. Pump, fluid &amp; tubing</h2>
 <div class="sh">Pump</div><div class="g">
 <label>Pump depth L (ft)<input id="L" type="number" value="5000" oninput="fluidSync('L')"></label>
@@ -87,7 +134,7 @@ table.tt{white-space:normal;font-size:11.5px;table-layout:auto}table.tt th,table
 </div>
 </div>
 </div>
-<details class="c"><summary><b>Deviation survey</b> <span class="s">optional, for deviated wells</span></summary><textarea id="sv" rows="5" style="width:100%;margin-top:8px" placeholder="MD (ft), INC (deg), AZ (deg), one station per line. Example:&#10;0 0 0&#10;100 0.8 -14&#10;200 1.0 -14" onchange="svStat()"></textarea><div class="g" style="margin-top:8px"><label>Rod friction coefficient<input id="mu" type="number" step="0.01" value="0.2"></label><label>Molded guide friction ratio<input id="mm" type="number" step="0.1" value="1.5"></label><label>Wheeled guide friction ratio<input id="mw" type="number" step="0.1" value="0.1"></label><label>Max side load, bare rod (lb/rod)<input id="lim" type="number" value="50"></label><label>Use wheeled guides above (lb/rod)<input id="wl" type="number" value="150"></label></div><p id="svm" class="s"></p></details>
+<details class="c" id="svCard" style="display:none"><summary><b>Deviation survey</b> <span class="s">optional, for deviated wells</span></summary><textarea id="sv" rows="5" style="width:100%;margin-top:8px" placeholder="MD (ft), INC (deg), AZ (deg), one station per line. Example:&#10;0 0 0&#10;100 0.8 -14&#10;200 1.0 -14" onchange="svStat()"></textarea><div class="g" style="margin-top:8px"><label>Rod friction coefficient<input id="mu" type="number" step="0.01" value="0.2"></label><label>Molded guide friction ratio<input id="mm" type="number" step="0.1" value="1.5"></label><label>Wheeled guide friction ratio<input id="mw" type="number" step="0.1" value="0.1"></label><label>Max side load, bare rod (lb/rod)<input id="lim" type="number" value="50"></label><label>Use wheeled guides above (lb/rod)<input id="wl" type="number" value="150"></label></div><p id="svm" class="s"></p></details>
 <div id="sec4"><div class="c"><h2>4. Unit size, Stroke length &amp; SPM</h2><div class="g">
 <label>Unit size<select id="un" onchange="fillS()"></select></label>
 <label>Stroke length S (in)<select id="S1"></select></label>
@@ -96,7 +143,7 @@ table.tt{white-space:normal;font-size:11.5px;table-layout:auto}table.tt th,table
 <details class="c"><summary><b>Advanced settings</b> <span class="s">friction, damping, calibration, unit type</span></summary><div class="g" style="margin-top:8px">
 <label>Unit type<select id="ut"><option value="0">Conventional</option><option value="1">Air balanced</option><option value="2">Mark II</option></select></label>
 <label>Buoyancy factor (x SG)<input id="bf" type="number" step="0.001" value="0.12"></label>
-<label>Chart calibration<select id="cal"><option value="1">SROD-calibrated</option><option value="0">Pure RP 11L</option></select></label>
+<label>Chart calibration<select id="cal"><option value="1">Wave-eq calibrated</option><option value="0">Pure RP 11L</option></select></label>
 <label>Pump load coefficient (lb/ft/s)<input id="plc" type="number" value="5"></label>
 <label>Pump efficiency<input id="e" type="number" step="0.05" value="0.85"></label>
 <label>Cyclic load factor (balanced unit)<input id="clf" type="number" step="0.01" value=""></label>
@@ -124,7 +171,7 @@ table.tt{white-space:normal;font-size:11.5px;table-layout:auto}table.tt th,table
 <div id="p3" style="display:none"><div class="c w"><button onclick="test()">Run API Data Sheet 11L example</button><div id="r3"></div></div></div>
 <div id="p4" style="display:none" class="info">
 <div class="c"><h2>About GRod</h2>
-<p style="margin:0">GRod checks and designs sucker rod strings and conventional pumping units. It follows the API RP 11L method and is calibrated against wave-equation (SROD) results for loads, stroke and power. Use it for selection and screening, and confirm final designs with a full wave-equation analysis.</p></div>
+<p style="margin:0">GRod checks and designs sucker rod strings and conventional pumping units. It follows the API RP 11L method and is calibrated against wave-equation results for loads, stroke and power. Use it for selection and screening, and confirm final designs with a full wave-equation analysis.</p></div>
 <div class="c"><h2>How to use</h2><ul>
 <li><b>New Design:</b> enter pump, tubing and fluid data, the rod string, then unit, stroke and SPM, and press Calculate.</li>
 <li><b>Rod string:</b> pick an API rod number, or tick Custom rod string to set each taper (size, length, grade, guided or normal).</li>
@@ -138,7 +185,7 @@ table.tt{white-space:normal;font-size:11.5px;table-layout:auto}table.tt th,table
 <li><b>Torque vs unit</b> and <b>PPRL vs structure:</b> % of the unit ratings. Torque assumes an ideally balanced unit.</li>
 </ul></div>
 <div class="c"><h2>Accuracy</h2>
-<p class="s" style="margin:0 0 6px">Compared with SROD on 36 wells and speeds (4 of them blind).</p><ul>
+<p class="s" style="margin:0 0 6px">Compared against full wave-equation runs on 36 wells and speeds (4 of them blind).</p><ul>
 <li>Polished rod loads: PPRL within 4%, MPRL within 7%</li>
 <li>Peak torque (conventional units): typically within 4%</li>
 <li>Rod loading: within about 3 points</li>
@@ -159,13 +206,13 @@ table.tt{white-space:normal;font-size:11.5px;table-layout:auto}table.tt th,table
 <li><b>Deviated wells:</b> side load comes from the survey (minimum curvature); drag = friction coefficient &times; side load (0.2 bare, 1.5&times; molded, 0.5&times; wheeled guides). Guided sections are checked as their own tapers.</li>
 <li><b>Rod loading:</b> modified Goodman with service factor; taper loads are true rod loads (hydrostatic load on the rod removed).</li>
 <li><b>Power:</b> polished rod HP &times; cyclic load factor / unit efficiency (about 0.75 at 35% of the torque rating, 0.90 at 100%). The cyclic load factor defaults to 1.55 for a balanced unit and is higher when the counterbalance is off.</li>
-<li><b>Calibration:</b> the RP 11L chart values are multiplied by factors fitted to SROD runs. Choose Pure RP 11L in Advanced settings to switch the calibration off.</li>
+<li><b>Calibration:</b> the RP 11L chart values are multiplied by factors fitted to wave-equation runs. Choose Pure RP 11L in Advanced settings to switch the calibration off.</li>
 </ul></details>
 <div class="c"><h2>Notices</h2>
 <p class="s" style="margin:0">GRod is an engineering aid. Results depend on the inputs and the limits above and are provided without warranty. The user is responsible for checking the results and for any design decision.</p>
-<p class="s" style="margin:6px 0 0">API, Lufkin and SROD are trademarks of their respective owners. GRod is independent and is not affiliated with or endorsed by them. API RP 11L is referenced as the basis of the method.</p></div>
+<p class="s" style="margin:6px 0 0">GRod is an independent engineering tool referencing API RP 11L as the basis of the method.</p></div>
 </div>
-<div id="p5" style="display:none"><div class="c ab"><h2 style="display:inline-block">About</h2><div class="s">Developed by</div><div class="nm">Gamal Salama</div><div class="rl">GRod — Sucker Rod Engineering (API RP 11L, calibrated against Lufkin SROD)</div><a href="mailto:gamal.salama86@gmail.com"><span>Email</span>gamal.salama86@gmail.com</a><a href="https://wa.me/201289630938" target="_blank" rel="noopener"><span>WhatsApp</span>+201289630938</a></div></div>
+<div id="p5" style="display:none"><div class="c ab"><h2 style="display:inline-block">About</h2><div class="s">Developed by</div><div class="nm">Gamal Salama</div><div class="rl">GRod — Sucker Rod Engineering (API RP 11L, wave-equation calibrated)</div><a href="mailto:gamal.salama86@gmail.com"><span>Email</span>gamal.salama86@gmail.com</a><a href="https://wa.me/201289630938" target="_blank" rel="noopener"><span>WhatsApp</span>+201289630938</a></div></div>
 <div id="p6" style="display:none"><details class="c"><summary><b>Unit data (JSON)</b> <span class="s">C-456, C-640, C-912 loaded; paste or load your own</span></summary>
 <p class="s">Format: a list of units, each with name, torque_k (thousand in-lb), pprl_lb (structure rating, lb) and strokes (a list of {stroke_in, tf_in}, the manufacturer peak torque factor per stroke). Without strokes, give max_stroke_in; torque then uses S/2. When the page opens it also loads GRSrc/&lt;PREFIX&gt;-units.json for your license key, if that file exists.</p>
 <textarea id="uj" rows="6" style="width:100%;font:11px monospace;background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:6px"></textarea>
@@ -175,6 +222,7 @@ table.tt{white-space:normal;font-size:11.5px;table-layout:auto}table.tt th,table
 <textarea id="rj" rows="14" style="width:100%;font:11px monospace;background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:6px;white-space:pre"></textarea>
 <div class="g" style="margin-top:6px"><button onclick="applyRods()">Apply</button><button onclick="dlRods()" style="background:var(--card);color:var(--fg);border:1px solid var(--bd)">Download data.json</button><button onclick="resetRods()" style="background:var(--card);color:var(--fg);border:1px solid var(--bd)">Reset to defaults</button><input id="rf" type="file" accept=".json,application/json" onchange="readRods(this)"></div><div id="rm" class="s"></div></details></div>
 <div class="c me" id="meCard"><div class="n">Gamal Salama</div><a href="mailto:Gamal.Salama86@Gmail.Com">Gamal.Salama86@Gmail.Com</a><a href="https://wa.me/201289630938" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>+201289630938</a></div>
+<div id="printReport" aria-hidden="true"></div>
 <script src="shared/license.js"></script>
 <script>
 const DT={"g":{"Sp":[[1.0,0.9,0.8,0.7,0.6,0.5,0.4],[1.0,0.91,0.81,0.71,0.61,0.51,0.41],[1.01,0.92,0.83,0.72,0.63,0.53,0.43],[1.02,0.93,0.85,0.75,0.65,0.56,0.47],[1.06,0.96,0.88,0.8,0.69,0.58,0.47],[1.1,1.03,0.93,0.8,0.68,0.58,0.51],[1.09,1.05,0.89,0.78,0.72,0.66,0.6],[1.1,1.01,0.93,0.87,0.81,0.76,0.68],[1.18,1.1,1.04,0.98,0.92,0.86,0.78],[1.33,1.23,1.15,1.09,1.03,0.96,0.87],[1.48,1.37,1.27,1.21,1.13,1.05,0.98],[1.6,1.5,1.4,1.33,1.24,1.15,1.07],[1.7,1.61,1.52,1.44,1.37,1.26,1.16]],"F1":[[0.0,0.1,0.2,0.3,0.4,0.5,0.6],[0.02,0.12,0.23,0.33,0.43,0.53,0.63],[0.05,0.15,0.26,0.36,0.46,0.56,0.66],[0.08,0.18,0.295,0.39,0.49,0.59,0.69],[0.12,0.22,0.33,0.43,0.52,0.62,0.72],[0.17,0.27,0.37,0.46,0.55,0.65,0.75],[0.21,0.31,0.41,0.5,0.59,0.68,0.78],[0.27,0.36,0.46,0.55,0.63,0.7,0.8],[0.34,0.42,0.51,0.61,0.7,0.79,0.87],[0.43,0.5,0.58,0.68,0.75,0.83,0.91],[0.55,0.62,0.68,0.78,0.83,0.9,0.98],[0.7,0.76,0.84,0.93,0.97,1.0,1.05],[0.83,0.9,0.99,1.06,1.1,1.13,1.16]],"F2":[[0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.004,0.01,0.015,0.019,0.015,0.022,0.025],[0.015,0.028,0.039,0.045,0.039,0.05,0.055],[0.035,0.055,0.073,0.08,0.073,0.083,0.086],[0.065,0.088,0.115,0.125,0.12,0.119,0.12],[0.1,0.128,0.154,0.165,0.161,0.158,0.16],[0.155,0.175,0.192,0.201,0.2,0.195,0.2],[0.22,0.23,0.228,0.241,0.235,0.235,0.24],[0.26,0.271,0.269,0.275,0.27,0.263,0.27],[0.29,0.302,0.316,0.306,0.309,0.29,0.3],[0.34,0.349,0.368,0.364,0.35,0.339,0.34],[0.42,0.433,0.446,0.433,0.413,0.384,0.38],[0.49,0.49,0.49,0.475,0.45,0.42,0.41]],"T":[[0.05,0.09,0.14,0.19,0.22,0.25,0.26],[0.06,0.1,0.16,0.21,0.25,0.28,0.29],[0.08,0.11,0.19,0.24,0.28,0.3,0.31],[0.1,0.14,0.22,0.27,0.31,0.32,0.33],[0.13,0.18,0.26,0.3,0.33,0.34,0.345],[0.16,0.22,0.3,0.33,0.35,0.355,0.36],[0.2,0.26,0.34,0.37,0.375,0.38,0.385],[0.25,0.31,0.38,0.41,0.42,0.43,0.44],[0.29,0.35,0.42,0.45,0.47,0.5,0.515],[0.34,0.4,0.46,0.49,0.51,0.52,0.525],[0.38,0.45,0.5,0.53,0.56,0.56,0.565],[0.44,0.5,0.55,0.58,0.62,0.63,0.635],[0.49,0.55,0.6,0.64,0.67,0.68,0.685]],"Ta":[[0.2,0.16,0.08,0.055,0.029,0.005,-0.017],[0.18,0.12,0.065,0.04,0.015,-0.005,-0.017],[0.12,0.08,0.055,0.027,0.005,-0.017,-0.005],[0.1,0.065,0.04,0.015,-0.005,-0.017,0.003],[0.075,0.055,0.025,0.005,-0.017,-0.005,0.011],[0.06,0.04,0.015,-0.005,-0.015,0.005,0.012],[0.05,0.025,0.005,-0.017,-0.005,0.011,0.013],[0.04,0.016,-0.005,-0.017,0.005,0.012,0.014],[0.03,0.012,-0.005,-0.005,0.011,0.013,0.015],[0.02,0.013,0.0,0.005,0.011,0.014,0.025],[0.025,0.015,0.009,0.011,0.013,0.015,0.025],[0.03,0.02,0.015,0.015,0.015,0.02,0.03],[0.03,0.02,0.02,0.015,0.02,0.03,0.05]],"F3":[[0.02,0.09,0.16,0.215,0.245,0.25,0.245],[0.03,0.1,0.17,0.22,0.25,0.26,0.25],[0.046,0.112,0.178,0.23,0.26,0.27,0.26],[0.057,0.126,0.195,0.245,0.273,0.285,0.273],[0.081,0.147,0.213,0.26,0.288,0.3,0.288],[0.096,0.163,0.23,0.28,0.31,0.325,0.325],[0.116,0.188,0.26,0.305,0.34,0.36,0.38],[0.152,0.22,0.288,0.345,0.386,0.428,0.45],[0.173,0.255,0.337,0.4,0.455,0.51,0.53],[0.21,0.299,0.388,0.47,0.53,0.59,0.61],[0.25,0.35,0.45,0.55,0.61,0.67,0.695],[0.298,0.41,0.522,0.63,0.685,0.74,0.77],[0.346,0.47,0.594,0.71,0.76,0.81,0.845]]},"n":[0.0,0.05,0.1,0.15,0.2,0.25,0.3,0.35,0.4,0.45,0.5,0.55,0.6],"r":[[44,0,0.726,1.99,1.0,[0,0,0,0,0,0,100.0]],[54,1.0625,0.908,1.668,1.138,[0,0,0,0,0,44.6,55.4]],[54,1.25,0.929,1.633,1.14,[0,0,0,0,0,49.5,50.5]],[54,1.5,0.957,1.584,1.137,[0,0,0,0,0,56.4,43.6]],[54,1.75,0.99,1.525,1.122,[0,0,0,0,0,64.6,35.4]],[54,2.0,1.027,1.46,1.095,[0,0,0,0,0,73.7,26.3]],[54,2.25,1.067,1.391,1.061,[0,0,0,0,0,83.4,16.6]],[54,2.5,1.108,1.318,1.023,[0,0,0,0,0,93.5,6.5]],[55,0,1.135,1.27,1.0,[0,0,0,0,0,100.0,0]],[64,1.0625,1.164,1.328,1.229,[0,0,0,0,33.3,33.2,33.5]],[64,1.25,1.211,1.319,1.215,[0,0,0,0,37.2,35.9,26.9]],[64,1.5,1.275,1.232,1.184,[0,0,0,0,42.3,40.4,17.3]],[64,1.75,1.341,1.141,1.145,[0,0,0,0,47.4,45.2,7.4]],[65,1.0625,1.307,1.138,1.098,[0,0,0,0,34.4,65.6,0]],[65,1.25,1.321,1.127,1.104,[0,0,0,0,37.3,62.7,0]],[65,1.5,1.343,1.11,1.11,[0,0,0,0,41.8,58.2,0]],[65,1.75,1.369,1.09,1.114,[0,0,0,0,46.9,53.1,0]],[65,2.0,1.394,1.07,1.114,[0,0,0,0,52.0,48.0,0]],[65,2.25,1.426,1.045,1.11,[0,0,0,0,58.4,41.6,0]],[65,2.5,1.46,1.018,1.099,[0,0,0,0,65.2,34.8,0]],[65,2.75,1.497,0.99,1.082,[0,0,0,0,72.5,27.5,0]],[66,0,1.634,0.883,1.0,[0,0,0,0,100.0,0,0]],[75,1.0625,1.566,0.997,1.191,[0,0,0,27.0,27.4,45.6,0]],[75,1.25,1.604,0.973,1.193,[0,0,0,29.4,29.8,40.8,0]],[75,1.5,1.664,0.935,1.189,[0,0,0,33.4,33.3,33.3,0]],[75,1.75,1.732,0.892,1.174,[0,0,0,37.9,37.0,25.1,0]],[75,2.0,1.803,0.847,1.151,[0,0,0,42.4,41.3,16.3,0]],[75,2.25,1.875,0.801,1.121,[0,0,0,47.0,45.8,7.2,0]],[76,1.0625,1.802,0.816,1.072,[0,0,0,28.5,71.5,0,0]],[76,1.25,1.814,0.812,1.077,[0,0,0,30.6,69.4,0,0]],[76,1.5,1.833,0.804,1.082,[0,0,0,33.8,66.2,0,0]],[76,1.75,1.855,0.795,1.088,[0,0,0,37.5,62.5,0,0]],[76,2.0,1.88,0.785,1.093,[0,0,0,41.7,58.3,0,0]],[76,2.25,1.908,0.774,1.096,[0,0,0,46.5,53.5,0,0]],[76,2.5,1.934,0.764,1.097,[0,0,0,50.8,49.2,0,0]],[76,2.75,1.967,0.751,1.094,[0,0,0,56.5,43.5,0,0]],[76,3.25,2.039,0.722,1.078,[0,0,0,68.7,31.3,0,0]],[76,3.75,2.119,0.69,1.047,[0,0,0,82.3,17.7,0,0]],[77,0,2.224,0.649,1.0,[0,0,0,100.0,0,0,0]],[85,1.0625,1.883,0.873,1.261,[0,0,22.2,22.4,22.4,33.0,0]],[85,1.25,1.943,0.841,1.253,[0,0,23.9,24.2,24.3,27.6,0]],[85,1.5,2.039,0.791,1.232,[0,0,26.7,27.4,26.8,19.1,0]],[85,1.75,2.138,0.738,1.201,[0,0,29.6,30.4,29.5,10.5,0]],[86,1.0625,2.058,0.742,1.151,[0,0,22.7,23.0,54.3,0,0]],[86,1.25,2.087,0.732,1.156,[0,0,24.3,24.5,51.2,0,0]],[86,1.5,2.133,0.717,1.162,[0,0,26.8,27.0,46.2,0,0]],[86,1.75,2.185,0.699,1.164,[0,0,29.4,30.0,40.6,0,0]],[86,2.0,2.247,0.679,1.161,[0,0,32.9,33.2,33.9,0,0]],[86,2.25,2.315,0.656,1.153,[0,0,36.9,36.0,27.1,0,0]],[86,2.5,2.385,0.633,1.138,[0,0,40.6,39.7,19.7,0,0]],[86,2.75,2.455,0.61,1.119,[0,0,44.5,43.3,12.2,0,0]],[87,1.0625,2.39,0.612,1.055,[0,0,24.3,75.7,0,0,0]],[87,1.25,2.399,0.61,1.058,[0,0,25.7,74.3,0,0,0]],[87,1.5,2.413,0.607,1.062,[0,0,27.7,72.3,0,0,0]],[87,1.75,2.43,0.603,1.066,[0,0,30.3,69.7,0,0,0]],[87,2.0,2.45,0.598,1.071,[0,0,33.2,66.8,0,0,0]],[87,2.25,2.472,0.594,1.075,[0,0,36.4,63.6,0,0,0]],[87,2.5,2.496,0.588,1.079,[0,0,39.9,60.1,0,0,0]],[87,2.75,2.523,0.582,1.082,[0,0,43.9,56.1,0,0,0]],[87,3.25,2.575,0.57,1.084,[0,0,51.6,48.4,0,0,0]],[87,3.75,2.641,0.556,1.078,[0,0,61.2,38.8,0,0,0]],[87,4.75,2.793,0.522,1.038,[0,0,83.6,16.4,0,0,0]],[88,0,2.904,0.497,1.0,[0,0,100.0,0,0,0,0]],[96,1.0625,2.382,0.67,1.222,[0,19.1,19.2,19.5,42.2,0,0]],[96,1.25,2.435,0.655,1.224,[0,20.5,20.5,20.7,38.3,0,0]],[96,1.5,2.511,0.633,1.223,[0,22.4,22.5,22.8,32.3,0,0]],[96,1.75,2.607,0.606,1.213,[0,24.8,25.1,25.1,25.0,0,0]],[96,2.0,2.703,0.578,1.196,[0,27.1,27.9,27.4,17.6,0,0]],[96,2.25,2.806,0.549,1.172,[0,29.7,30.7,29.8,9.8,0,0]],[97,1.0625,2.645,0.568,1.12,[0,19.7,20.0,60.3,0,0,0]],[97,1.25,2.67,0.563,1.124,[0,20.8,21.2,58.0,0,0,0]],[97,1.5,2.707,0.556,1.131,[0,22.5,23.0,54.5,0,0,0]],[97,1.75,2.751,0.548,1.137,[0,24.6,25.0,50.4,0,0,0]],[97,2.0,2.801,0.538,1.141,[0,26.9,27.4,45.7,0,0,0]],[97,2.25,2.856,0.528,1.143,[0,29.4,30.2,40.4,0,0,0]],[97,2.5,2.921,0.515,1.141,[0,32.5,33.1,34.4,0,0,0]],[97,2.75,2.989,0.503,1.135,[0,36.1,35.3,28.6,0,0,0]],[97,3.25,3.132,0.475,1.111,[0,42.9,41.9,15.2,0,0,0]],[98,1.25,3.076,0.474,1.045,[0,22.2,77.8,0,0,0,0]],[98,1.5,3.089,0.472,1.048,[0,23.8,76.2,0,0,0,0]],[98,1.75,3.103,0.47,1.051,[0,25.7,74.3,0,0,0,0]],[98,2.0,3.118,0.468,1.055,[0,27.7,72.3,0,0,0,0]],[98,2.25,3.137,0.465,1.058,[0,30.1,69.9,0,0,0,0]],[98,2.5,3.157,0.463,1.062,[0,32.7,67.3,0,0,0,0]],[98,2.75,3.18,0.46,1.066,[0,35.6,64.4,0,0,0,0]],[98,3.25,3.21,0.453,1.071,[0,42.2,57.8,0,0,0,0]],[98,3.75,3.289,0.445,1.074,[0,49.7,50.3,0,0,0,0]],[98,4.75,3.412,0.428,1.064,[0,65.7,34.3,0,0,0,0]],[99,0,3.676,0.393,1.0,[0,100.0,0,0,0,0,0]],[107,1.5,3.085,0.506,1.195,[19.4,19.2,19.5,41.9,0,0,0]],[107,1.75,3.158,0.494,1.197,[21.0,21.0,21.2,36.8,0,0,0]],[107,2.0,3.238,0.48,1.195,[22.7,22.8,23.1,31.4,0,0,0]],[107,2.25,3.336,0.464,1.187,[25.0,25.0,25.0,25.0,0,0,0]],[107,2.5,3.435,0.447,1.174,[27.0,27.7,27.1,18.2,0,0,0]],[107,2.75,3.537,0.43,1.156,[29.2,30.2,29.3,11.3,0,0,0]],[108,1.5,3.376,0.441,1.106,[19.4,19.9,60.7,0,0,0,0]],[108,1.75,3.411,0.437,1.111,[20.9,21.4,57.7,0,0,0,0]],[108,2.0,3.452,0.432,1.117,[22.7,23.0,54.3,0,0,0,0]],[108,2.25,3.498,0.427,1.121,[24.5,25.0,50.5,0,0,0,0]],[108,2.5,3.548,0.421,1.124,[26.5,27.2,46.3,0,0,0,0]],[108,2.75,3.603,0.415,1.126,[28.8,29.6,41.6,0,0,0,0]],[108,3.25,3.731,0.4,1.123,[34.6,33.9,31.5,0,0,0,0]],[108,3.75,3.873,0.383,1.108,[40.6,39.5,19.9,0,0,0,0]],[109,1.5,3.855,0.377,1.038,[20.7,79.3,0,0,0,0,0]],[109,1.75,3.867,0.376,1.04,[22.1,77.9,0,0,0,0,0]],[109,2.0,3.88,0.375,1.043,[23.7,76.3,0,0,0,0,0]],[109,2.25,3.896,0.374,1.046,[25.4,74.6,0,0,0,0,0]],[109,2.5,3.911,0.372,1.048,[27.2,72.8,0,0,0,0,0]],[109,2.75,3.93,0.371,1.051,[29.4,70.6,0,0,0,0,0]],[109,3.25,3.971,0.367,1.057,[34.2,65.8,0,0,0,0,0]],[109,3.75,4.02,0.363,1.063,[39.9,60.1,0,0,0,0,0]],[109,4.75,4.12,0.354,1.066,[51.5,48.5,0,0,0,0,0]]]};
@@ -195,7 +243,7 @@ const rowsD=D=>DT.r.filter(r=>r[1]==D||r[1]==0);
 function codes(){$('rs').innerHTML=rowsD(v('D')).map(r=>`<option>${r[0]}</option>`).join('')}
 function fillS(){const o=uS(UN[v('un')]);['S1'].forEach((id,k)=>{const el=$(id),old=+el.value;el.innerHTML=o.map(s=>`<option>${s}</option>`).join('');el.value=o.includes(old)?old:o[o.length-1]})}
 codes();$('rs').value=76;fillS();
-function tab(n){const hp=n>=3&&n<=6;for(let i=1;i<=6;i++)$('p'+i).style.display=i==n?'':'none';$('inp').style.display=n>=3?'none':'';$('sec2').style.display=n==1?'none':'';$('sec4').style.display=n==1?'none':'';$('hsub').style.display=hp?'':'none';
+function tab(n){const hp=n>=3&&n<=6;for(let i=1;i<=6;i++)$('p'+i).style.display=i==n?'':'none';$('inp').style.display=n>=3?'none':'';$('sec2').style.display=n==1?'none':'';$('sec4').style.display=n==1?'none':'';$('hsub').style.display=hp?'':'none';if($('meCard'))$('meCard').style.display=n==5?'none':'';
  [['m2',n==2],['m1',n==1],['m3',hp],['hs3',n==3],['hs4',n==4],['hs5',n==5],['hs6',n==6]].forEach(([id,on])=>$(id).className=on?'on':'');hdrMeasure()}
 function B(k,N,F){const g=DT.g[k],n=DT.n;N=Math.min(Math.max(N,0),.6);F=Math.min(Math.max(F,0),.6);
  const i=Math.min(Math.floor(N/.05+1e-9),11),j=Math.min(Math.floor(F/.1+1e-9),5),a=(N-n[i])/.05,b=(F-FO[j])/.1;
@@ -239,6 +287,7 @@ function fluidSync(src){const f=(id,x,n)=>{$(id).value=+x.toFixed(n)};
 let GD=[];
 function gdRender(){const rl=v('rl');$('gdr').innerHTML=GD.length?`<p class="s" style="margin:6px 0">Guided sections from the survey suggestion: ${GD.map(x=>(x[2]=='W'?'wheeled':'molded')+' '+x[1]+' rods from '+f0(x[0])+' ft').join('; ')}. These override the taper types below. <button onclick="GD=[];gdRender();exist()" style="width:auto;padding:3px 10px">Clear</button></p>`:''}
 function gdSet(a,fn){GD=a;gdRender();fn=='design'?design():exist()}
+function wellTypeSync(){const dev=$('wtype')&&$('wtype').value==='deviated',el=$('svCard');if(!el)return;el.style.display=dev?'':'none';el.open=dev;if(dev)svStat()}
 function svStat(){const t=$('sv').value;if(!t.trim()){$('svm').textContent='';return}const q=parseSV(t,v('L'));$('svm').textContent=q?q.st.length+' stations. TVD at pump depth: '+Math.round(tvdAt(q,v('L')))+' ft. Use TVD, not MD, for the net lift.':'Need at least 2 lines: MD INC AZ'}
 function gRuns(r){const lim=v('lim')||50,wl=v('wl')||150,nd=[];let cu=null;for(const q of r.sl.rods){const ty=q.Nu>wl?'W':'M',cl=q.Nu>wl?'W':(q.Nu>140?'M4':'M3');if(q.Nu>lim&&!q.g){if(cu&&cu.c==cl&&Math.abs(cu.e-q.x)<1e-6){cu.e=q.x+q.L;cu.n++;cu.m=Math.max(cu.m,q.Nu)}else{cu={s:q.x,e:q.x+q.L,n:1,m:q.Nu,t:ty,c:cl};nd.push(cu)}}else cu=null}return nd}
 function slCard(r,w,fn){if(!r.sl)return'';const lim=v('lim')||50,wl=v('wl')||150,rs=r.sl.rods,mx=rs.reduce((p,q)=>q.Nu>p.Nu?q:p,rs[0]);let h='<h2 style="margin-top:10px">Side load and drag (deviated well)</h2>';
@@ -246,8 +295,8 @@ function slCard(r,w,fn){if(!r.sl)return'';const lim=v('lim')||50,wl=v('wl')||150
  const nd=gRuns(r);
  if(nd.length){h+=`<p class="s">Side load above ${lim} lb/rod without guides:</p><table><tr><th>From-to (ft)</th><th>Rods</th><th>Guides/rod</th><th>Max (lb/rod)</th></tr>`+nd.map(x=>`<tr><td>${f0(x.s)}-${f0(x.e)}</td><td>${x.n}</td><td>${x.c=='W'?'Wheeled':x.c=='M4'?'4 molded':'3 molded'}</td><td>${f0(x.m)}</td></tr>`).join('')+`</table><button onclick='gdSet(${JSON.stringify(nd.map(x=>[Math.round(x.s),x.n,x.t]))},"${fn||'exist'}")' style="margin-top:6px">Use as guided sections</button>`}else h+=`<p class="s">No unguided rod above ${lim} lb/rod.</p>`;return h}
 
-function well(){const gi=$('gr').selectedIndex;return{L:v('L'),H:v('H'),G:v('G'),D:v('D'),Et:v('tub')*1e-6,ul:$('tac').value===''?0:Math.max(0,v('L')-v('tac')),ksf:v('ksf'),thp:v('thp'),plc:v('plc'),bf:v('bf'),cal:v('cal'),e:v('e'),T:v('gr'),SF:$('sfo').value===''?SFT[v('env')][gi]:v('sfo'),ut:v('ut'),rl:v('rl'),clf:v('clf'),gd:GD.filter(x=>x[1]>0),sv:parseSV($('sv').value,v('L')),mu:v('mu')||.2,sbg:$('sbt').value,mm:v('mm'),mw:v('mw'),pf:v('pf'),du:v('du'),dd:v('dd'),sbf:v('sbf'),pla:$('pla').value===''?.1*v('L'):v('pla'),bwa:$('bwa').value===''?-.05*v('L'):v('bwa'),...sinker()}}
-const KU=.08,KD=.2,KT=.4,KP=1; /* damping scale (SROD damping barely changes loads), torque factor for added loads (fitted to SROD), power factor */
+function well(){const gi=$('gr').selectedIndex,isDev=$('wtype')&&$('wtype').value==='deviated';return{L:v('L'),H:v('H'),G:v('G'),D:v('D'),Et:v('tub')*1e-6,ul:$('tac').value===''?0:Math.max(0,v('L')-v('tac')),ksf:v('ksf'),thp:v('thp'),plc:v('plc'),bf:v('bf'),cal:v('cal'),e:v('e'),T:v('gr'),SF:$('sfo').value===''?SFT[v('env')][gi]:v('sfo'),ut:v('ut'),rl:v('rl'),clf:v('clf'),gd:isDev?GD.filter(x=>x[1]>0):[],sv:isDev?parseSV($('sv').value,v('L')):null,mu:v('mu')||.2,sbg:$('sbt').value,mm:v('mm'),mw:v('mw'),pf:v('pf'),du:v('du'),dd:v('dd'),sbf:v('sbf'),pla:$('pla').value===''?.1*v('L'):v('pla'),bwa:$('bwa').value===''?-.05*v('L'):v('bwa'),...sinker()}}
+const KU=.08,KD=.2,KT=.4,KP=1; /* damping scale, torque factor for added loads (wave-equation fit), power factor */
 function rp(c,S,N,w,rt,tf){
  const Er=c[3]*1e-6,Fc=c[4],L=w.L,ut=w.ut||0,sb=w.sbd&&!w.na?w.Lsb:0,parts=c[5].map(p=>p/100);
  let low=-1,over=false;parts.forEach((p,i)=>{if(p)low=i});if(sb){parts[low]-=sb/L;if(parts[low]<0){parts[low]=0;over=true}}
@@ -278,12 +327,12 @@ const qty=r=>r.sec.map(s=>s.lab+': '+Math.ceil(s.len/v('rl'))).join(' · ');
 function secTab(r,ctx){ctx=ctx||'x';const RL=v('rl'),sf=$('sfo').value===''?SFT[v('env')]:[1,1,1,1].map(()=>v('sfo')),ex=r.sec.some(s=>s.T);let n=0;
  const g=(T,f,s)=>s.Smx/(sal(T,s.Smn)*f),rg=(T,f,s)=>{const d=f*sal(T,s.Smn)-s.Smn;return d>0?(s.Smx-s.Smn)/d:NaN};
  const vc=(a,b)=>`<td><span class="${cl(a)}">${pc(a)}</span> / ${pc(b)}</td>`,nv=ex?3:2;
- const main='<table class="tt"><tr><th>Size</th><th>Qty</th><th>Len ft</th><th>Grade D<br><small>load / range</small></th><th>High str.<br><small>load / range</small></th>'+(ex?'<th>Set grade<br><small>load / range</small></th>':'')+'</tr>'+r.sec.map(s=>{const q=Math.ceil(s.len/RL),a=g(115000,sf[2],s),b=g(140000,sf[3],s);n+=q;return`<tr><td>${s.lab}</td><td>${s.sb?q:`<input class="qe" type="number" min="0" step="1" value="${q}" data-q0="${q}" data-gt="${/ wheeled$/.test(s.lab)?'W':/ guided$/.test(s.lab)?'M':''}" data-sz="${TSZ[s.i][1]}" data-t="${s.T||''}" oninput="qtyChg(this)" style="padding:3px;text-align:right">`}</td><td>${s.sb?f0(s.len):f0(q*RL)}</td>${s.sb?`<td colspan="${nv}" class="s" style="text-align:left">API K: ${pc(g(90000,sf[1],s))} / range ${pc(rg(90000,sf[1],s))}${s.Pmn<0?' (compression)':''}</td>`:vc(a,rg(115000,sf[2],s))+vc(b,rg(140000,sf[3],s))+(ex?vc(s.Smx/s.Sa,(s.Smx-s.Smn)/(s.Sa-s.Smn)):'')}</tr>`}).join('')+`<tr><td>Total</td><td id="qtot_${ctx}" data-sb="${r.sec.filter(s=>s.sb).reduce((t,s)=>t+Math.ceil(s.len/RL),0)}" data-sbft="${Math.round(r.sec.filter(s=>s.sb).reduce((t,s)=>t+s.len,0))}">${n}</td><td id="qlen_${ctx}"><b>${f0(r.sec.reduce((t,s)=>t+(s.sb?s.len:Math.ceil(s.len/RL)*RL),0))}</b></td><td colspan="${nv}" class="s" style="text-align:left">Pump depth ${f0(v('L'))} ft</td></tr></table><div class="s" style="margin-top:4px">${RL} ft rods, rounded up.${r.over?' Sinker bars longer than the lowest taper.':''} Load = Smax / allowable Smax. Range = (Smax&minus;Smin) / (allowable Smax&minus;Smin), the SROD-style rod loading.</div>`;
+ const main='<table class="tt"><tr><th>Size</th><th>Qty</th><th>Len ft</th><th>Grade D<br><small>load / range</small></th><th>High str.<br><small>load / range</small></th>'+(ex?'<th>Set grade<br><small>load / range</small></th>':'')+'</tr>'+r.sec.map(s=>{const q=Math.ceil(s.len/RL),a=g(115000,sf[2],s),b=g(140000,sf[3],s);n+=q;return`<tr><td>${s.lab}</td><td>${s.sb?q:`<input class="qe" type="number" min="0" step="1" value="${q}" data-q0="${q}" data-gt="${/ wheeled$/.test(s.lab)?'W':/ guided$/.test(s.lab)?'M':''}" data-sz="${TSZ[s.i][1]}" data-t="${s.T||''}" oninput="qtyChg(this)" style="padding:3px;text-align:right">`}</td><td>${s.sb?f0(s.len):f0(q*RL)}</td>${s.sb?`<td colspan="${nv}" class="s" style="text-align:left">API K: ${pc(g(90000,sf[1],s))} / range ${pc(rg(90000,sf[1],s))}${s.Pmn<0?' (compression)':''}</td>`:vc(a,rg(115000,sf[2],s))+vc(b,rg(140000,sf[3],s))+(ex?vc(s.Smx/s.Sa,(s.Smx-s.Smn)/(s.Sa-s.Smn)):'')}</tr>`}).join('')+`<tr><td>Total</td><td id="qtot_${ctx}" data-sb="${r.sec.filter(s=>s.sb).reduce((t,s)=>t+Math.ceil(s.len/RL),0)}" data-sbft="${Math.round(r.sec.filter(s=>s.sb).reduce((t,s)=>t+s.len,0))}">${n}</td><td id="qlen_${ctx}"><b>${f0(r.sec.reduce((t,s)=>t+(s.sb?s.len:Math.ceil(s.len/RL)*RL),0))}</b></td><td colspan="${nv}" class="s" style="text-align:left">Pump depth ${f0(v('L'))} ft</td></tr></table><div class="s" style="margin-top:4px">${RL} ft rods, rounded up.${r.over?' Sinker bars longer than the lowest taper.':''} Load = Smax / allowable Smax. Range = (Smax&minus;Smin) / (allowable Smax&minus;Smin), the combined stress range loading.</div>`;
  const th='style="white-space:normal"';
  const card='<div style="border:1px solid var(--bd);border-radius:8px;padding:8px;margin-top:8px;font-size:10.5px"><b>Loads and stresses at the top of each taper</b><table style="font-size:10.5px"><tr><th>Taper</th><th '+th+'>Maximum load, Pmax (lb)</th><th '+th+'>Minimum load, Pmin (lb)</th><th '+th+'>Maximum stress, Smax (psi)</th><th '+th+'>Minimum stress, Smin (psi)</th></tr>'+r.sec.map(s=>`<tr><td>${s.lab}</td><td>${f0(s.Pmx)}</td><td>${f0(s.Pmn)}</td><td>${f0(s.Smx)}</td><td>${f0(s.Smn)}</td></tr>`).join('')+'</table><div class="s" style="font-size:10px;white-space:normal">Maximum load: peak load at the top of the taper (upstroke). Minimum load: lowest load at the top of the taper (downstroke); negative means compression. Stress = load &divide; rod cross-section area.</div></div>';
- const ed=`<div style="margin:6px 0"><button onclick="applyQty('${ctx}')" style="width:auto;padding:6px 14px">OK &ndash; recalculate loading</button> <span class="s">Edit the rod quantities (Qty column), then press OK.</span><div id="qm_${ctx}" class="bad" style="margin-top:4px"></div></div>`;
+ const ed=`<div class="no-print" style="margin:6px 0"><button onclick="applyQty('${ctx}')" style="width:auto;padding:6px 14px">OK &ndash; recalculate loading</button> <span class="s">Edit the rod quantities (Qty column), then press OK.</span><div id="qm_${ctx}" class="bad" style="margin-top:4px"></div></div>`;
  return `<div id="qt_${ctx}">`+main+ed+'</div>'+card}
-function det(k){const o=(window.RES||[])[k],gl=o&&o.gl?`<p class="s">Recommended guided sections (3 or 4 guides per rod): ${o.gl.map(x=>x[0]+' ft, '+x[1]+' rods, '+(x[2]=='W'?'wheeled':'molded')).join('; ')}.</p><button onclick='gdSet(${JSON.stringify(o.gl)},"design")'>Keep these guided sections</button>`:'';$('det').innerHTML=o?`<div class="c w"><h2>Loading by taper &mdash; rod ${o.c}, ${o.u[0]}, S ${o.r.S} in, ${o.r.N} SPM</h2>`+sumLine(o.r)+secTab(o.r,'d'+k)+'<div id="dedit"></div>'+gl+slCard(o.r,well(),'design')+'</div>':''}
+function det(k){window.LAST_DET=k;const o=(window.RES||[])[k],gl=o&&o.gl?`<p class="s">Recommended guided sections (3 or 4 guides per rod): ${o.gl.map(x=>x[0]+' ft, '+x[1]+' rods, '+(x[2]=='W'?'wheeled':'molded')).join('; ')}.</p><button onclick='gdSet(${JSON.stringify(o.gl)},"design")'>Keep these guided sections</button>`:'';$('det').innerHTML=o?`<div class="c w"><div class="res-head"><h2>Loading by taper &mdash; rod ${o.c}, ${o.u[0]}, S ${o.r.S} in, ${o.r.N} SPM</h2><button type="button" class="print-btn" onclick="exportPdf('search')">Export PDF</button></div>`+sumLine(o.r)+secTab(o.r,'d'+k)+'<div id="dedit"></div>'+gl+slCard(o.r,well(),'design')+'</div>':''}
 const pc=x=>(x*100).toFixed(0)+'%',f0=x=>Math.round(x).toLocaleString(),cl=x=>x>1?'bad':x>.9?'wn':'ok';
 
 const sumLine=r=>{const eq=Math.abs(r.Sg-r.Sp)<.05,t=[eq?['Plunger stroke',r.Sp.toFixed(1)+' in']:['Gross / net stroke',r.Sg.toFixed(1)+' / '+r.Sp.toFixed(1)+' in'],['Production',f0(r.q)+' bpd'],['PPRL',f0(r.PPRL)+' lb'],['MPRL',f0(r.MPRL)+' lb'],['Torque vs unit',pc(r.tq),cl(r.tq)],['Power req.',r.Pb.toFixed(1)+' hp']];return `<div style="display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px">`+t.map(x=>`<div style="border:1px solid var(--bd);border-radius:6px;padding:4px 8px"><div class="s">${x[0]}</div><b class="${x[2]||''}">${x[1]}</b></div>`).join('')+`</div>`};
@@ -305,7 +354,7 @@ function applyQty(ctx){const c=$('qt_'+ctx);if(!c)return;if(qtyCheck(c,ctx).bad)
  const k=+ctx.slice(1),o=window.RES[k],w=well(),cr=customRow(w);if(cr.err){alert(cr.err);return}
  Object.assign(w,cr.w);const r=rp(cr.row,o.r.S,o.r.N,w,o.u[1],tfOf(o.u,o.r.S));
  $('dedit').innerHTML=`<h2 style="margin-top:12px">Edited rod string &mdash; ${tp.map(t=>t.q+' &times; '+(TSZ.find(z=>z[1]==t.sz)||[t.sz])[0]).join(' + ')}</h2><p class="s">${cr.msg}${o.u[0]}, S ${o.r.S} in, ${o.r.N} SPM.</p>`+sumLine(r)+secTab(r,'e'+k)+`<p class="s">PPRL ${pc(r.PPRL/o.u[2])} of structure &middot; torque ${pc(r.PT/o.u[1])} of unit &middot; worst Goodman <b class="${cl(r.gd)}">${pc(r.gd)}</b></p>`;
- window.RES[k].e=r;$('dedit').scrollIntoView({behavior:'smooth',block:'start'})}
+ window.RES[k].e=r;window.RES[k].eMeta={msg:cr.msg,w,tp};window.LAST_DET=k;$('dedit').scrollIntoView({behavior:'smooth',block:'start'})}
 function design(){const w=well(),tq=v('tq'),cq=v('cq'),mx=v('mx'),out=[];
  const du=v('dun'),dS=$('dS').value,dN=$('dN').value,fx=dS&&dN,auto=!!w.sv&&!(w.gd&&w.gd.length);
  const okS=[0,1,2,3,4,5,6].map(i=>$('z'+i).checked),rows=rowsD(w.D).filter(c=>c[5].every((p,i)=>!p||okS[i]));
@@ -315,7 +364,7 @@ function design(){const w=well(),tq=v('tq'),cq=v('cq'),mx=v('mx'),out=[];
    if(auto&&r.sl){gl=gRuns(r).map(x=>[Math.round(x.s),x.n,x.t]);if(gl.length)r=rp(c,S,N,{...w,gd:gl},u[1],tfOf(u,S));else gl=null}
    if(!fx&&(r.oor||r.q<tq||r.gd>1||r.PPRL>u[2]||r.PT>u[1]))continue;out.push({c:c[0],u,r,gl})}}}
  out.sort((a,b)=>Math.round(a.r.Pb*10)-Math.round(b.r.Pb*10)||a.r.PRHP-b.r.PRHP);const t=out.slice(0,12);
- $('r1').innerHTML=t.length?`<p class="s">${sbInfo(w)}${out.length} ${fx?'evaluated':'passing'} combinations; top ${t.length} by lowest brake HP, then polished rod HP. Gain vs ${cq} bpd. Tap a row for loading by taper.</p><table><tr><th>Rod no.</th><th>Qty by size</th><th>Unit</th><th>S</th><th>SPM</th><th>Gross (in)</th><th>Net (in)</th><th>bpd</th><th>Gain</th><th>PPRL</th><th>Goodman</th><th>Torque</th><th>Struct.</th><th>CLF</th><th>Power req. (hp)</th>${auto?'<th>Guided rods</th>':''}</tr>`+t.map((o,k)=>`<tr onclick="det(${k})" style="cursor:pointer"><td>${o.c}</td><td>${qty(o.r)}</td><td>${o.u[0]}</td><td>${o.r.S}</td><td>${o.r.N}</td><td>${o.r.Sg.toFixed(1)}</td><td>${o.r.Sp.toFixed(1)}</td><td>${f0(o.r.q)}</td><td>${o.r.q>=cq?'+':''}${f0(o.r.q-cq)}</td><td>${f0(o.r.PPRL)}</td><td class="${cl(o.r.gd)}">${pc(o.r.gd)}</td><td class="${cl(o.r.PT/o.u[1])}">${pc(o.r.PT/o.u[1])}</td><td class="${cl(o.r.PPRL/o.u[2])}">${pc(o.r.PPRL/o.u[2])}</td><td>${o.r.clf.toFixed(2)}</td><td>${o.r.Pb.toFixed(1)}</td>${auto?`<td>${o.gl?o.gl.reduce((q,x)=>q+x[1],0):0}</td>`:''}</tr>`).join('')+'</table>':'<p class="bad">No passing option. Try a larger pump, lower target, higher grade, other unit type or higher max SPM.</p>';window.RES=t;det(0)}
+ $('r1').innerHTML=t.length?`<p class="s">${sbInfo(w)}${out.length} ${fx?'evaluated':'passing'} combinations; top ${t.length} by lowest brake HP, then polished rod HP. Gain vs ${cq} bpd. Tap a row for loading by taper.</p><table><tr><th>Rod no.</th><th>Qty by size</th><th>Unit</th><th>S</th><th>SPM</th><th>Gross (in)</th><th>Net (in)</th><th>bpd</th><th>Gain</th><th>PPRL</th><th>Goodman</th><th>Torque</th><th>Struct.</th><th>CLF</th><th>Power req. (hp)</th>${auto?'<th>Guided rods</th>':''}</tr>`+t.map((o,k)=>`<tr onclick="det(${k})" style="cursor:pointer"><td>${o.c}</td><td>${qty(o.r)}</td><td>${o.u[0]}</td><td>${o.r.S}</td><td>${o.r.N}</td><td>${o.r.Sg.toFixed(1)}</td><td>${o.r.Sp.toFixed(1)}</td><td>${f0(o.r.q)}</td><td>${o.r.q>=cq?'+':''}${f0(o.r.q-cq)}</td><td>${f0(o.r.PPRL)}</td><td class="${cl(o.r.gd)}">${pc(o.r.gd)}</td><td class="${cl(o.r.PT/o.u[1])}">${pc(o.r.PT/o.u[1])}</td><td class="${cl(o.r.PPRL/o.u[2])}">${pc(o.r.PPRL/o.u[2])}</td><td>${o.r.clf.toFixed(2)}</td><td>${o.r.Pb.toFixed(1)}</td>${auto?`<td>${o.gl?o.gl.reduce((q,x)=>q+x[1],0):0}</td>`:''}</tr>`).join('')+'</table>':'<p class="bad">No passing option. Try a larger pump, lower target, higher grade, other unit type or higher max SPM.</p>';window.RES=t;window.LAST_SEARCH={w,tq,cq,mx,total:out.length,fx,auto,list:t};det(0)}
 const SZI={1.25:0,1.125:1,1:2,.875:3,.75:4,.625:5,.5:6},ERS={1.5:.223,1.25:.318,1.125:.393,1:.497,.875:.649,.75:.883,.625:1.27,.5:1.99};
 const szOpt=(a)=>'<option value="0">&ndash;</option>'+a.map(([l,x])=>`<option value="${x}">${l}</option>`).join('');
 const TSZ=[['1 1/4',1.25],['1 1/8',1.125],['1',1],['7/8',.875],['3/4',.75],['5/8',.625],['1/2',.5]],BSZ=[['7/8',.875],['1',1],['1 1/8',1.125],['1 1/4',1.25],['1 1/2',1.5]];
@@ -346,7 +395,7 @@ function exist(){const w=well();let c=rowsD(w.D).find(r=>r[0]==$('rs').value);co
  const b=rp(c,v('S1'),v('N1'),w,u[1],tfOf(u,v('S1'))),d1=x=>x.toFixed(1);
  const row=(n,f,fm=f0)=>`<tr><td>${n}</td><td>${fm(b[f])}</td></tr>`;
  const pr=(n,y)=>`<tr><td>${n}</td><td class="${cl(y)}">${pc(y)}</td></tr>`;
- let h=`<div style="margin-bottom:6px">${sumLine(b)}</div><p class="s">${cm}${w.custom?'':sbInfo(w)}${u[0]} &middot; ${['Conventional','Air balanced','Mark II'][w.ut]} &middot; rod ${c[0]}${w.ut==0&&tfOf(u,v('S1'))?' &middot; torque factor '+tfOf(u,v('S1'))+' in (manufacturer)':''}</p>`;
+ let h=`<div class="res-head"><h2>Design summary</h2><button type="button" class="print-btn" onclick="exportPdf('new')">Export PDF</button></div><div style="margin-bottom:6px">${sumLine(b)}</div><p class="s">${cm}${w.custom?'':sbInfo(w)}${u[0]} &middot; ${['Conventional','Air balanced','Mark II'][w.ut]} &middot; rod ${c[0]}${w.ut==0&&tfOf(u,v('S1'))?' &middot; torque factor '+tfOf(u,v('S1'))+' in (manufacturer)':''}</p>`;
  if(v('S1')>u[3])h+=`<p class="bad">New stroke exceeds unit max (${u[3]} in).</p>`;
  if(b.oor)h+='<p class="wn">Outside the calibrated range (Fo/Skr above 0.6, N/No above 0.5 or N/No&#39; above 0.45): results are less reliable.</p>';
  h+='<h2 style="margin-top:10px">Rod loading by taper (new case)</h2>'+secTab(b,'x')+slCard(b,w);
@@ -354,7 +403,7 @@ function exist(){const w=well();let c=rowsD(w.D).find(r=>r[0]==$('rs').value);co
  const S=v('S1'),pts=[];for(let N=2;N<=14;N+=.5)pts.push(rp(c,S,N,w,u[1],tfOf(u,S)));
  const X=n=>30+(n-2)/12*320,Y=r=>150-Math.min(r,1.6)/1.6*140,ln=(f,col)=>`<polyline fill="none" stroke="${col}" stroke-width="2" points="${pts.map(p=>X(p.N)+','+Y(f(p))).join(' ')}"/>`;
  h+=`<h2 style="margin-top:10px">SPM sweep at S = ${S} in</h2><svg viewBox="0 0 360 170" width="100%"><line x1="30" x2="350" y1="${Y(1)}" y2="${Y(1)}" stroke="var(--bad)" stroke-dasharray="4"/>${ln(p=>p.gd,'var(--ac)')}${ln(p=>p.PT/u[1],'var(--wn)')}${ln(p=>p.PPRL/u[2],'var(--ok)')}<text x="32" y="${Y(1)-3}" font-size="9" fill="var(--bad)">100%</text><text x="30" y="166" font-size="9" fill="var(--fg)">SPM 2</text><text x="322" y="166" font-size="9" fill="var(--fg)">14</text></svg><p class="s"><span style="color:var(--ac)">&#9632;</span> Goodman &nbsp;<span style="color:var(--wn)">&#9632;</span> Torque &nbsp;<span style="color:var(--ok)">&#9632;</span> Structure</p><table><tr><th>SPM</th><th>bpd</th><th>PPRL</th><th>Goodman</th><th>Torque</th></tr>`+pts.filter((p,i)=>i%2==0).map(p=>`<tr><td>${p.N}</td><td>${f0(p.q)}</td><td>${f0(p.PPRL)}</td><td class="${cl(p.gd)}">${pc(p.gd)}</td><td class="${cl(p.PT/u[1])}">${pc(p.PT/u[1])}</td></tr>`).join('')+'</table>';
- window.LASTR={sec:b.sec};$('r2').innerHTML=h}
+ window.LASTR={sec:b.sec};window.LAST_EXIST={w,c,u,S,N:v('N1'),b,cm,pts,custom:$('cs').checked};$('r2').innerHTML=h}
 function test(){const w={L:5000,H:4500,G:.9,D:1.5,Et:.307e-6,ul:5000,e:1,T:115000,SF:1,ut:0},c=DT.r.find(r=>r[0]==76&&r[1]==1.5),r=rp(c,54,16,w);
  const R=[['Fo (lb)',r.Fo,3098],['Skr (lb)',r.Skr,13433],['N/No',r.NNo,.326],['N/No\'',r.NNp,.301],['Wrf (lb)',r.Wrf,8110],['Sp/S',r.spS,.86],['Sp (in)',r.Sp,41.7],['PD (bpd)',r.PD,175],['PPRL (lb)',r.PPRL,14356],['MPRL (lb)',r.MPRL,5249],['Ta',r.Ta,.997],['PT (lb-in)',r.PT*1000,133793],['PRHP',r.PRHP,8.5],['CBE (lb)',r.CBE,10239]];
  $('r3').innerHTML='<p class="s">Rod 76, D 1.5, L 5000, H 4500, SG 0.9, S 54, N 16, 2-3/8 in. tubing unanchored.</p><table><tr><th></th><th>App</th><th>API</th><th>Diff</th></tr>'+R.map(x=>{const d=(x[1]/x[2]-1)*100;return`<tr><td>${x[0]}</td><td>${x[2]<1?x[1].toFixed(3):x[2]<100?x[1].toFixed(1):f0(x[1])}</td><td>${x[2]}</td><td class="${Math.abs(d)>3?'wn':'ok'}">${d.toFixed(1)}%</td></tr>`}).join('')+'</table>'}
@@ -426,7 +475,226 @@ async function loadClientData(key){
 let HFULL=0,HP=-1;
 function hdrP(){return Math.max(0,Math.min(1,(window.scrollY||document.documentElement.scrollTop||0)/90))}
 function hdrApply(){const p=hdrP();if(Math.abs(p-HP)<.004)return;HP=p;document.documentElement.style.setProperty('--p',p.toFixed(3))}
+function escH(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function rptCls(x){return x>1?'rpt-bad':x>.9?'rpt-wn':'rpt-ok'}
+let RPT_BUILT=false;
+function buildReport(mode){
+ const act=mode||($('p1').style.display!=='none'?'search':'new');
+ const sr=act==='search'&&window.LAST_SEARCH&&window.RES&&window.RES.length;
+ const ex=window.LAST_EXIST;
+ if(act==='search'&&!sr&&!ex)return false;
+ if(act!=='search'&&!ex&&!sr)return false;
+ const useSearch=act==='search'?!!sr:!ex;
+ let r,w,u,S,N,rodDesc,pts=null,searchData=null,detIdx=window.LAST_DET||0,customNote='';
+ if(useSearch){
+  const o=window.RES[detIdx]||window.RES[0];
+  searchData=window.LAST_SEARCH;
+  u=o.u;
+  if(o.e){r=o.e;w=(o.eMeta&&o.eMeta.w)||searchData.w;rodDesc='Custom (edited from API '+o.c+')';customNote=o.eMeta?o.eMeta.msg:'';}
+  else{r=o.r;w=searchData.w;rodDesc='API '+o.c;}
+  S=r.S;N=r.N;
+ }else{
+  r=ex.b;w=ex.w;u=ex.u;S=ex.S;N=ex.N;pts=ex.pts;
+  rodDesc=ex.custom?'Custom rod string':'API '+ex.c[0];
+  customNote=ex.cm||'';
+ }
+ const wname=($('wname').value||'').trim()||'—';
+ const analyst=($('analyst').value||'').trim()||'—';
+ const company=($('company').value||'').trim()||'—';
+ const isDev=$('wtype')&&$('wtype').value==='deviated';
+ const wtypeStr=isDev?('Deviated'+(w.sv?' (TVD '+Math.round(tvdAt(w.sv,w.L)).toLocaleString()+' ft)':'')):'Vertical';
+ const dtStr=new Date().toLocaleString();
+ const calStr=$('cal').options[$('cal').selectedIndex].text;
+ const tubStr=$('tub').options[$('tub').selectedIndex].text;
+ const grStr=$('gr').options[$('gr').selectedIndex].text;
+ const envStr=ENVN[v('env')];
+ const tacStr=$('tac').value===''?'At pump ('+f0(w.L)+' ft)':(+$('tac').value===0?'Unanchored (0 ft)':f0(+$('tac').value)+' ft');
+ const sbStr=w.sbd&&!w.na?(w.sbd+' in. × '+w.nb+' bars ('+f0(w.Lsb)+' ft'+(w.sbg?', '+(w.sbg==='W'?'wheeled':'molded')+' guides':'')+')'):'None';
+ const clLogo=$('companyLogo');
+ const hasClLogo=clLogo&&clLogo.dataset.logoOk==='1'&&clLogo.getAttribute('src');
+ const grLogo=$('hlogo'),hasGrLogo=grLogo&&grLogo.style.display!=='none'&&grLogo.getAttribute('src');
+ const tfVal=w.ut==0&&tfOf(u,S)?tfOf(u,S)+' in (manufacturer)':((S/2).toFixed(1)+' in (S/2)');
+ const eqStroke=Math.abs(r.Sg-r.Sp)<.05;
+ const RL=v('rl'),sf=$('sfo').value===''?SFT[v('env')]:[1,1,1,1].map(()=>v('sfo')),hasSetG=r.sec.some(s=>s.T);
+ const gFn=(T,f,s)=>s.Smx/(sal(T,s.Smn)*f),rgFn=(T,f,s)=>{const d=f*sal(T,s.Smn)-s.Smn;return d>0?(s.Smx-s.Smn)/d:NaN};
+ let totQty=0,totLen=0;
+ const taperRows=r.sec.map(s=>{
+  const q=Math.ceil(s.len/RL),ln=s.sb?s.len:q*RL;totQty+=q;totLen+=ln;
+  if(s.sb){
+   return `<tr><td>${escH(s.lab)}</td><td>${q}</td><td>${f0(ln)}</td><td colspan="${hasSetG?3:2}" style="text-align:left">API K: ${pc(gFn(90000,sf[1],s))} / range ${pc(rgFn(90000,sf[1],s))}${s.Pmn<0?' (compression)':''}</td></tr>`;
+  }
+  const a=gFn(115000,sf[2],s),ar=rgFn(115000,sf[2],s),b=gFn(140000,sf[3],s),br=rgFn(140000,sf[3],s);
+  const sg=hasSetG?`<td><span class="${rptCls(s.Smx/s.Sa)}">${pc(s.Smx/s.Sa)}</span> / ${pc((s.Smx-s.Smn)/(s.Sa-s.Smn))}</td>`:'';
+  return `<tr><td>${escH(s.lab)}</td><td>${q}</td><td>${f0(ln)}</td><td><span class="${rptCls(a)}">${pc(a)}</span> / ${pc(ar)}</td><td><span class="${rptCls(b)}">${pc(b)}</span> / ${pc(br)}</td>${sg}</tr>`;
+ }).join('');
+ const stressRows=r.sec.map(s=>`<tr><td>${escH(s.lab)}</td><td>${f0(s.Pmx)}</td><td>${f0(s.Pmn)}</td><td>${f0(s.Smx)}</td><td>${f0(s.Smn)}</td></tr>`).join('');
+ const kv=(rows)=>`<table class="rpt-kv">`+rows.map(([k,val])=>`<tr><td>${k}</td><td>${val}</td></tr>`).join('')+`</table>`;
+ let slHtml='';
+ if(r.sl){
+  const rs=r.sl.rods,mx=rs.reduce((p,q)=>q.Nu>p.Nu?q:p,rs[0]),nd=gRuns(r),lim=v('lim')||50;
+  slHtml=`<div class="rpt-sec"><div class="rpt-sec-h">Side Load, Drag &amp; Rod Guide Analysis (Deviated Well)</div>`
+   +`<p class="rpt-note" style="margin-bottom:5px">Max side load: <b>${f0(mx.Nu)} lb/rod</b> at ${f0(mx.x)}&ndash;${f0(mx.x+mx.L)} ft MD. Upstroke drag: <b>+${f0(r.sl.Du)} lb</b> &middot; Downstroke load drop: <b>-${f0(r.sl.Dd)} lb</b>.</p>`
+   +(nd.length?`<table class="rpt-tbl"><tr><th>Interval MD (ft)</th><th>Rods</th><th>Recommended Guides / Rod</th><th>Max Side Load (lb/rod)</th></tr>`+nd.map(x=>`<tr><td>${f0(x.s)} &ndash; ${f0(x.e)}</td><td>${x.n}</td><td style="text-align:left">${x.c=='W'?'Wheeled':x.c=='M4'?'4 Molded':'3 Molded'}</td><td>${f0(x.m)}</td></tr>`).join('')+`</table>`:`<p class="rpt-note">No unguided rod exceeds ${lim} lb/rod.</p>`)
+   +`</div>`;
+ }
+ const warns=[];
+ if(S>u[3])warns.push(`Selected stroke (${S} in.) exceeds unit maximum stroke (${u[3]} in.).`);
+ if(r.oor)warns.push('Operating point is outside the calibrated dimensionless range (Fo/Skr > 0.6, N/No > 0.5, or N/No\' > 0.45); verify results with a full wave-equation run.');
+ if(r.over)warns.push('Sinker bar length exceeds the lowest rod taper length.');
+ if(w.sbd&&w.na)warns.push('No sinker bar factor is available for this plunger size; sinker bars were excluded.');
+ let extraSec='';
+ if(useSearch&&searchData&&searchData.list.length){
+  extraSec=`<div class="rpt-sec"><div class="rpt-sec-h">Design Search Comparison (Top ${searchData.list.length} of ${searchData.total} ${searchData.fx?'Evaluated':'Passing'} Options &mdash; Target ${f0(searchData.tq)} bpd)</div>`
+   +`<table class="rpt-tbl"><tr><th>Rod</th><th>Qty by Size</th><th>Unit</th><th>S</th><th>SPM</th><th>Net (in)</th><th>bpd</th><th>Gain</th><th>PPRL</th><th>Goodman</th><th>Torque</th><th>Struct.</th><th>Power (hp)</th></tr>`
+   +searchData.list.map((o,idx)=>`<tr${idx===detIdx?' class="rpt-hl"':''}><td>${escH(o.c)}</td><td style="text-align:left">${escH(qty(o.r))}</td><td>${escH(o.u[0])}</td><td>${o.r.S}</td><td>${o.r.N}</td><td>${o.r.Sp.toFixed(1)}</td><td>${f0(o.r.q)}</td><td>${o.r.q>=searchData.cq?'+':''}${f0(o.r.q-searchData.cq)}</td><td>${f0(o.r.PPRL)}</td><td class="${rptCls(o.r.gd)}">${pc(o.r.gd)}</td><td class="${rptCls(o.r.PT/o.u[1])}">${pc(o.r.PT/o.u[1])}</td><td class="${rptCls(o.r.PPRL/o.u[2])}">${pc(o.r.PPRL/o.u[2])}</td><td>${o.r.Pb.toFixed(1)}</td></tr>`).join('')
+   +`</table><p class="rpt-note">Highlighted row corresponds to the detailed rod loading and performance sections above.</p></div>`;
+ }else if(pts&&pts.length){
+  const X=n=>36+(n-2)/12*410,Y=val=>135-Math.min(val,1.6)/1.6*120,ln=(f,col)=>`<polyline fill="none" stroke="${col}" stroke-width="2" points="${pts.map(p=>X(p.N).toFixed(1)+','+Y(f(p)).toFixed(1)).join(' ')}"/>`;
+  extraSec=`<div class="rpt-sec"><div class="rpt-sec-h">SPM Sweep Performance at S = ${S} in.</div>`
+   +`<div style="display:grid;grid-template-columns:1.15fr .85fr;gap:12px;align-items:start">`
+   +`<div><svg viewBox="0 0 460 160" width="100%" style="border:1px solid #cbd5e1;border-radius:4px;background:#fff">`
+   +`<line x1="36" x2="446" y1="${Y(1)}" y2="${Y(1)}" stroke="#c62828" stroke-dasharray="4,3" stroke-width="1.2"/>`
+   +`<line x1="36" x2="446" y1="${Y(.5)}" y2="${Y(.5)}" stroke="#e2e8f0" stroke-width="1"/>`
+   +`<line x1="36" x2="36" y1="15" x2="36" y2="135" stroke="#94a3b8" stroke-width="1"/><line x1="36" x2="446" y1="135" y2="135" stroke="#94a3b8" stroke-width="1"/>`
+   +`${ln(p=>p.gd,'#1d5fbf')}${ln(p=>p.PT/u[1],'#b45309')}${ln(p=>p.PPRL/u[2],'#15803d')}`
+   +`<text x="40" y="${Y(1)-3}" font-size="9" fill="#c62828" font-weight="700">100% Rating</text>`
+   +`<text x="6" y="${Y(.5)+3}" font-size="8.5" fill="#475569">50%</text><text x="6" y="137" font-size="8.5" fill="#475569">0%</text>`
+   +`<text x="36" y="150" font-size="9" fill="#334155">2 SPM</text><text x="225" y="150" font-size="9" fill="#334155">8 SPM</text><text x="418" y="150" font-size="9" fill="#334155">14 SPM</text>`
+   +`</svg><div class="rpt-note" style="margin-top:4px"><span style="color:#1d5fbf">&#9632;</span> Rod Goodman &nbsp;&nbsp;<span style="color:#b45309">&#9632;</span> Gearbox Torque &nbsp;&nbsp;<span style="color:#15803d">&#9632;</span> Structure Load</div></div>`
+   +`<table class="rpt-tbl"><tr><th>SPM</th><th>bpd</th><th>PPRL</th><th>Goodman</th><th>Torque</th></tr>`
+   +pts.filter((p,i)=>i%2==0).map(p=>`<tr${p.N===N?' class="rpt-hl"':''}><td>${p.N}</td><td>${f0(p.q)}</td><td>${f0(p.PPRL)}</td><td class="${rptCls(p.gd)}">${pc(p.gd)}</td><td class="${rptCls(p.PT/u[1])}">${pc(p.PT/u[1])}</td></tr>`).join('')
+   +`</table></div></div>`;
+ }
+ const html=`
+  <div class="rpt-hdr">
+   <div class="rpt-hdr-left">
+    ${hasGrLogo?`<img src="${escH(grLogo.getAttribute('src'))}" alt="GRod">`:''}
+    <div>
+     <div class="rpt-title">GRod &mdash; Sucker Rod Pumping System Performance Report</div>
+     <div class="rpt-sub">API RP 11L Methodology &middot; ${escH(calStr)}</div>
+    </div>
+   </div>
+   <div class="rpt-hdr-right">${hasClLogo?`<img src="${escH(clLogo.getAttribute('src'))}" alt="Company logo">`:''}</div>
+  </div>
+  <div class="rpt-meta">
+   <div class="rpt-meta-row"><b>Well Name</b><span>: ${escH(wname)}</span></div>
+   <div class="rpt-meta-row"><b>Date / Time</b><span>: ${escH(dtStr)}</span></div>
+   <div class="rpt-meta-row"><b>Analyst</b><span>: ${escH(analyst)}</span></div>
+   <div class="rpt-meta-row"><b>Well Type</b><span>: ${escH(wtypeStr)}</span></div>
+   <div class="rpt-meta-row"><b>Company</b><span>: ${escH(company)}</span></div>
+   <div class="rpt-meta-row"><b>Analysis Mode</b><span>: ${useSearch?'Design Search (Selected Option)':'New Design'}</span></div>
+  </div>
+  <div class="rpt-kpis">
+   <div class="rpt-kpi"><small>${eqStroke?'Plunger Stroke':'Net / Gross'}</small><strong>${eqStroke?r.Sp.toFixed(1)+' in':r.Sp.toFixed(1)+' / '+r.Sg.toFixed(1)+' in'}</strong></div>
+   <div class="rpt-kpi"><small>Production</small><strong>${f0(r.q)} bpd</strong></div>
+   <div class="rpt-kpi"><small>PPRL</small><strong>${f0(r.PPRL)} lb</strong></div>
+   <div class="rpt-kpi"><small>MPRL</small><strong>${f0(r.MPRL)} lb</strong></div>
+   <div class="rpt-kpi"><small>Torque vs Unit</small><strong class="${rptCls(r.tq)}">${pc(r.tq)}</strong></div>
+   <div class="rpt-kpi"><small>Power Required</small><strong>${r.Pb.toFixed(1)} hp</strong></div>
+  </div>
+  <div class="rpt-cols">
+   <div class="rpt-sec" style="margin-bottom:0">
+    <div class="rpt-sec-h">Pumping Unit &amp; Surface Loading</div>
+    ${kv([
+     ['Unit Size / Model',escH(u[0])],
+     ['Unit Type',['Conventional','Air balanced','Mark II'][w.ut]],
+     ['Surface Stroke Length (S)',S+' in.'],
+     ['Pumping Speed (SPM)',N+' SPM'],
+     ['Torque Factor',tfVal],
+     ['Peak Polished Rod Load (PPRL)',f0(r.PPRL)+' lb (<span class="'+rptCls(r.PPRL/u[2])+'">'+pc(r.PPRL/u[2])+'</span> of rating)'],
+     ['Min Polished Rod Load (MPRL)',f0(r.MPRL)+' lb'],
+     ['Unit Structure Rating',f0(u[2])+' lb']
+    ])}
+   </div>
+   <div class="rpt-sec" style="margin-bottom:0">
+    <div class="rpt-sec-h">Reducer Loading &amp; Power Summary</div>
+    ${kv([
+     ['Gearbox Rating',f0(u[1])+' k in-lb'],
+     ['Peak Gearbox Torque',r.PT.toFixed(1)+' k in-lb (<span class="'+rptCls(r.tq)+'">'+pc(r.tq)+'</span> of rating)'],
+     ['Ideal Counterbalance (CBE)',f0(r.CBE)+' lb'],
+     ['Torque Adjustment (Ta)',r.Ta.toFixed(3)],
+     ['Polished Rod Power (PRHP)',r.PRHP.toFixed(1)+' hp'],
+     ['Brake / Power Required',r.Pb.toFixed(1)+' hp (CLF '+r.clf.toFixed(2)+')'],
+     ['Recommended NEMA D Motor',r.Nema.toFixed(1)+' hp'],
+     ['Worst Taper Goodman','<span class="'+rptCls(r.gd)+'">'+pc(r.gd)+'</span>']
+    ])}
+   </div>
+  </div>
+  <div class="rpt-cols">
+   <div class="rpt-sec" style="margin-bottom:0">
+    <div class="rpt-sec-h">Downhole Performance</div>
+    ${kv([
+     ['Gross Plunger Stroke',r.Sg.toFixed(1)+' in.'],
+     ['Net Plunger Stroke (Sp)',r.Sp.toFixed(1)+' in. (Sp/S = '+r.spS.toFixed(3)+')'],
+     ['Theoretical Displacement (100% eff.)',f0(r.PD)+' bpd'],
+     ['Expected Production ('+(w.e*100).toFixed(0)+'% eff.)',f0(r.q)+' bpd'],
+     ['Fluid Load on Plunger (Fo)',f0(r.Fo)+' lb'],
+     ['Buoyant Rod Weight (Wrf)',f0(r.Wrf)+' lb']
+    ])}
+   </div>
+   <div class="rpt-sec" style="margin-bottom:0">
+    <div class="rpt-sec-h">Non-Dimensional &amp; Well Geometry</div>
+    ${kv([
+     ['Rod Spring Constant (Skr)',f0(r.Skr)+' lb'],
+     ['Dimensionless Speed (N/No)',r.NNo.toFixed(3)],
+     ['Adjusted Speed (N/No\')',r.NNp.toFixed(3)],
+     ['Load Ratio (Fo/Skr)',r.r.toFixed(3)],
+     ['Pump Depth (L) / Net Lift (H)',f0(w.L)+' ft / '+f0(w.H)+' ft'],
+     ['Tubing Size / TAC Depth',escH(tubStr)+' / '+escH(tacStr)]
+    ])}
+   </div>
+  </div>
+  <div class="rpt-sec">
+   <div class="rpt-sec-h">Rod String &amp; Taper Loading (${escH(rodDesc)})</div>
+   <table class="rpt-tbl">
+    <tr><th>Taper / Size</th><th>Qty</th><th>Length (ft)</th><th>Grade D (Load / Range)</th><th>High Str. (Load / Range)</th>${hasSetG?'<th>Set Grade (Load / Range)</th>':''}</tr>
+    ${taperRows}
+    <tr style="font-weight:700;background:#f8fafc"><td>Total</td><td>${totQty}</td><td>${f0(totLen)}</td><td colspan="${hasSetG?3:2}" style="text-align:left">Rod length: ${RL} ft &middot; Pump depth: ${f0(w.L)} ft</td></tr>
+   </table>
+   <table class="rpt-tbl" style="margin-top:6px">
+    <tr><th>Taper</th><th>Max Load, Pmax (lb)</th><th>Min Load, Pmin (lb)</th><th>Max Stress, Smax (psi)</th><th>Min Stress, Smin (psi)</th></tr>
+    ${stressRows}
+   </table>
+   <p class="rpt-note">${customNote?customNote.replace(/<br\s*\/?>/gi,' '):''}Load = Smax / allowable Smax; Range = (Smax &minus; Smin) / (allowable Smax &minus; Smin).</p>
+  </div>
+  ${slHtml}
+  <div class="rpt-sec">
+   <div class="rpt-sec-h">Input Data Summary</div>
+   <div class="rpt-cols" style="margin-bottom:0">
+    ${kv([
+     ['Pump Depth / Plunger Dia.',f0(w.L)+' ft / '+w.D+' in.'],
+     ['Tubing Head Pressure / PIP',w.thp+' psi / '+$('pip').value+' psi'],
+     ['Fluid SG / Gradient',w.G+' / '+$('grad').value+' psi/ft'],
+     ['Rod String / Grade',escH(rodDesc)+' / '+escH(grStr)],
+     ['Environment / Service Factor',escH(envStr)+' / '+w.SF.toFixed(2)]
+    ])}
+    ${kv([
+     ['Sinker Bar',escH(sbStr)],
+     ['Pump Efficiency / Ksf',(w.e*100).toFixed(0)+'% / '+w.ksf],
+     ['Pump Friction / Stuffing Box',w.pf+' lb / '+w.sbf+' lb'],
+     ['Damping (Up / Down)',w.du+' / '+w.dd],
+     ['Buoyancy Factor / Load Adj.',w.bf+' &times; SG / '+Math.round(w.pla)+' lb']
+    ])}
+   </div>
+  </div>
+  ${warns.length?`<div class="rpt-warn"><b>Warnings / Notifications:</b> ${warns.map(escH).join(' ')}</div>`:''}
+  ${extraSec}
+  <div class="rpt-foot">
+   <span>GRod &mdash; Sucker Rod Engineering &middot; Developed by Gamal Salama</span>
+   <span>Screening aid based on API RP 11L; verify final designs before field use.</span>
+  </div>`;
+ $('printReport').innerHTML=html;
+ return true;
+}
 function hdrMeasure(){const t=$('top'),sp=$('tsp');if(!t||!sp)return;const keep=HP;document.documentElement.style.setProperty('--p','0');HFULL=t.offsetHeight;sp.style.height=(HFULL+2)+'px';HP=-1;hdrApply()}
+function exportPdf(mode){
+ if(!buildReport(mode)){alert('Run a calculation first before exporting PDF.');return}
+ RPT_BUILT=true;
+ document.documentElement.style.setProperty('--p','0');
+ setTimeout(()=>window.print(),60);
+}
+addEventListener('beforeprint',()=>{if(!RPT_BUILT)buildReport()});
+addEventListener('afterprint',()=>{RPT_BUILT=false;HP=-1;hdrApply()});
 (function(){let tk=false;addEventListener('scroll',()=>{if(tk)return;tk=true;requestAnimationFrame(()=>{tk=false;hdrApply()})},{passive:true});addEventListener('resize',hdrMeasure);addEventListener('load',hdrMeasure);hdrMeasure()})();
 
 /* ---- License gate + calibration pack ---- */
@@ -441,6 +709,6 @@ function applyPack(p){
   if(!ok)return;
   let p=null;try{p=await GLicense.pack();applyPack(p)}catch(e){p=null}
   if(!p){lock('The calibration data is missing. Open Help, then use Check status while online.');return}
-  document.body.classList.remove('gl-locked');hdrMeasure();loadClientData(GLicense.key()).then(hdrMeasure)})
+  document.body.classList.remove('gl-locked');GLicense.applyCompanyLogo($('companyLogo'),GLicense.key(),hdrMeasure);hdrMeasure();loadClientData(GLicense.key()).then(hdrMeasure)})
 })();
 </script></body></html>

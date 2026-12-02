@@ -10,7 +10,7 @@ Developed by **Gamal Salama**.
 
 | Tool | Entry Point | Access | Description |
 | :--- | :--- | :--- | :--- |
-| **GRod** | `grod.html` | Licensed | Sucker rod string design & loading analysis (API RP 11L, SROD-calibrated) |
+| **GRod** | `grod.html` | Licensed | Sucker rod string design & loading analysis (API RP 11L, wave-equation calibrated) |
 | **GBTorque** | `gbtorque.html` | Licensed | Pumping unit gearbox torque, dynamometer & counterbalance analysis (`v3.0.0`) |
 | **RodBook** | `rodbook.html` | Free | Rod pump field handbook, equipment reference & field calculators (`v1.1.0`) |
 
@@ -19,12 +19,13 @@ The suite launcher and Help/Activation portal live in `index.html` (`v1.0.0`).
 ---
 
 ### 1. GRod (`grod.html`)
-Sucker rod string evaluation and pumping unit screening based on API RP 11L, calibrated against wave-equation (SROD) results (with a **Pure RP 11L** toggle in Advanced settings).
+Sucker rod string evaluation and pumping unit screening based on API RP 11L, calibrated against wave-equation results (with a **Pure RP 11L** toggle in Advanced settings).
 
 - **New Design**: Evaluates pump, tubing, fluid, rod string, sinker bars, and surface unit (Conventional, Air-balanced, or Mark II) inputs, with an SPM sweep chart and inline-editable rod quantities.
 - **Custom Rod Strings**: Supports up to 10 custom tapers with per-taper size, length, grade, and bare/guided type.
-- **Deviated Wells**: Optional minimum-curvature deviation survey parser for side-load/drag analysis and molded/wheeled rod-guide recommendations.
+- **Deviated Wells**: Selecting **Deviated Well** in Well & Report Info reveals the minimum-curvature deviation survey parser for side-load/drag analysis and molded/wheeled rod-guide recommendations.
 - **Design Search**: Searches API rod strings, pumping units, stroke lengths, and SPMs to achieve a target production rate, ranked by lowest required power.
+- **Engineering PDF Report**: Exports a structured report (with Well Name, Analyst, Company, company logo, taper loading/stress tables, inputs summary, and SPM sweep chart) from both **New Design** and **Design Search**.
 - **Validation & Settings**: Includes an API Data Sheet 11L benchmark test and JSON import/export for custom unit and rod databases.
 
 ### 2. GBTorque (`gbtorque.html`)
@@ -32,7 +33,7 @@ Surface pumping unit gearbox load and kinematic analysis tool (`v3.0.0`).
 
 - **Full Analysis**: Imports `.dat` and `.dyn` dynamometer card files (auto-detected), maps pumping unit geometry and stroke, and computes 360° gearbox torque, current vs. optimized gearbox loading, Cyclic Load Factor (CLF), polished-rod/motor power, interactive **Load vs. Position** and **Net Torque vs. Crank Angle** charts, and exact counterweight movement needed to balance the unit.
 - **Quick CBE Estimator**: Estimates Effective Counterbalance Effect (CBE), equivalent moment, and counterweight movement using only PPRL, MPRL, unit size, and stroke length—no dynamometer file required.
-- **Printable Dashboard**: Includes a summary dashboard with unit four-bar linkage reference (`GbtSrc/four-bar-linkage.png`) and print-to-PDF support.
+- **Engineering PDF Report**: Exports a dedicated light-theme report for both **Full Analysis** (including high-DPI print-palette charts and the four-bar linkage diagram `GbtSrc/four-bar-linkage.png`) and **Quick CBE Estimator**.
 - **Server-Side Calculations**: Torque and counterbalance equations execute via the configured Cloudflare Worker endpoint.
 
 ### 3. RodBook (`rodbook.html`)
@@ -72,8 +73,9 @@ GRod-Suite-main/
 - **Activation**: Open **Help & Activation** (`index.html#help`) to activate a license key. A single key unlocks all tools covered by that license; **RodBook** is always free.
 - **Offline Verification**: `shared/license.js` (`GLicense`) verifies `ES256` (ECDSA P-256) tokens locally via Web Crypto so activated tools work offline (with periodic background refresh when online and a 30-day offline check window). GBTorque also uses the license key when calling its calculation worker.
 - **Per-Client Overrides**: License keys with a prefix before the first hyphen (e.g., `CLIENT-...`) automatically look up client-specific files when served over HTTP/HTTPS:
+  - **All Pages**: `GbtSrc/<PREFIX>-logo.png` is displayed in the header when available (and hidden when no prefix or matching logo exists).
   - **GRod**: `GRSrc/<PREFIX>-units.json` and `GRSrc/<PREFIX>-rod-data.json` (falling back to `GRSrc/data.json` / built-in defaults).
-  - **GBTorque**: `GbtSrc/<PREFIX>-units.json` (isolated from default units) and `GbtSrc/<PREFIX>-logo.png` (falling back to `GbtSrc/units_pro.json` and `GbtSrc/company-logo.png`).
+  - **GBTorque**: `GbtSrc/<PREFIX>-units.json` (isolated from default units; falling back to `GbtSrc/units_pro.json`).
 
 ---
 
