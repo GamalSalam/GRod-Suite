@@ -25,6 +25,7 @@ button{background:var(--ac);color:#fff;border:0;cursor:pointer;font-weight:600;t
 .tabs{display:flex;gap:6px;margin-bottom:calc((8 - 5*var(--p))*1px);background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:5px;box-shadow:var(--sh)}
 .tabs button{background:transparent;color:var(--fg);border:0;border-radius:8px;padding:calc((9 - 4*var(--p))*1px) 6px;font-weight:600}.tabs button:hover{background:var(--soft);filter:none}
 .tabs button.on{background:var(--ac);color:#fff;box-shadow:0 1px 4px rgba(29,95,191,.35)}
+.tabs #mh,.tabs #themeBtn{flex:0 0 auto;width:auto;min-width:52px;padding-left:9px;padding-right:9px}
 .tabs.sub{padding:3px;margin-bottom:10px;border-radius:10px}.tabs.sub button{padding:6px 4px;font-size:13px}
 .w{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:12px;white-space:nowrap}
 th,td{border-bottom:1px solid var(--bd);padding:5px 7px;text-align:right}th:first-child,td:first-child{text-align:left}
@@ -43,7 +44,6 @@ h1{margin:0;font-weight:700;letter-spacing:.2px;font-size:calc((19 - 4*var(--p))
 .hdr .sub{font-size:12px;line-height:1.35;opacity:calc(1 - 1.6*var(--p));max-height:calc(60px*(1 - var(--p)));overflow:hidden}
 .hdr .hp{height:calc((var(--lf) - (var(--lf) - 42)*var(--p))*1px);width:auto;max-width:44%;object-fit:contain;background:#fff;border-radius:10px;padding:4px 8px;box-shadow:0 2px 8px rgba(0,0,0,.22);flex:none}
 .hdr .clogo{max-width:26%;background:rgba(255,255,255,.97);padding:4px 8px;box-shadow:0 2px 8px rgba(0,0,0,.24),inset 0 0 0 1px rgba(15,42,77,.08)}
-.hdr .tbtn{flex:none;width:36px;height:36px;padding:0;border-radius:9px;background:rgba(255,255,255,.16);color:#fff;font-size:17px;line-height:1;display:inline-flex;align-items:center;justify-content:center}.hdr .tbtn:hover{background:rgba(255,255,255,.26);filter:none}
 .res-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}.res-head h2{margin:0}
 .print-btn{width:auto;padding:6px 14px;border-radius:8px;font-size:12.5px}
 #printReport{display:none;color:#111827;font:10pt/1.35 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
@@ -103,8 +103,8 @@ table.tt{white-space:normal;font-size:11.5px;table-layout:auto}table.tt th,table
 .me a{display:inline-flex;align-items:center;gap:6px;color:var(--ac);text-decoration:none;font-weight:600;word-break:break-all}.me a:hover{text-decoration:underline}.me svg{width:20px;height:20px;flex:none;fill:#25D366}
 </style></head><body>
 <div id="top" class="top"><div class="topin">
-<div class="hdr"><div class="ht"><h1>GRod — Sucker Rod Engineering</h1><div class="tg">Design. Analyze. Optimize.</div><div class="sub">Evaluate rod loading, compare tapers, and design sucker rod strings with confidence.</div></div><img class="hp clogo" id="companyLogo" alt="Company logo" style="display:none"><img class="hp" id="hlogo" src="grod/assets/title.jpg" alt="GRod" onerror="this.style.display='none'" onload="hdrMeasure()"><button class="tbtn" id="themeBtn" type="button" onclick="toggleTheme()" aria-label="Switch light or dark theme" title="Switch Light / Dark mode">◐</button></div>
-<div class="tabs"><button id="m2" class="on" onclick="tab(2)">New Design</button><button id="m1" onclick="tab(1)">Design Search</button><button id="m3" onclick="tab(4)">Help</button><button id="mh" onclick="location.href='index.html'" aria-label="Home" title="Home"><img src="icon.png" alt="" style="width:28px;height:28px;border-radius:22%;display:block;margin:0 auto"><span style="display:block;font-size:10px;font-weight:700;line-height:1;margin-top:3px">Home</span></button></div>
+<div class="hdr"><div class="ht"><h1>GRod — Sucker Rod Engineering</h1><div class="tg">Design. Analyze. Optimize.</div><div class="sub">Evaluate rod loading, compare tapers, and design sucker rod strings with confidence.</div></div><img class="hp clogo" id="companyLogo" alt="Company logo" style="display:none"><img class="hp" id="hlogo" src="grod/assets/title.jpg" alt="GRod" onerror="this.style.display='none'" onload="hdrMeasure()"></div>
+<div class="tabs"><button id="m2" class="on" onclick="tab(2)">New Design</button><button id="m1" onclick="tab(1)">Design Search</button><button id="m3" onclick="tab(4)">Help</button><button id="mh" onclick="location.href='index.html'" aria-label="Home" title="Home"><img src="icon.png" alt="" style="width:28px;height:28px;border-radius:22%;display:block;margin:0 auto"><span style="display:block;font-size:10px;font-weight:700;line-height:1;margin-top:3px">Home</span></button><button id="themeBtn" type="button" onclick="toggleTheme()" aria-label="Switch light or dark theme" title="Switch Light / Dark mode"><span id="themeIc" style="display:block;font-size:18px;line-height:24px">&#9680;</span><span id="themeLb" style="display:block;font-size:10px;font-weight:700;line-height:1;margin-top:3px">Theme</span></button></div>
 <div class="tabs sub" id="hsub" style="display:none"><button id="hs3" onclick="tab(3)">Test</button><button id="hs4" class="on" onclick="tab(4)">Info</button><button id="hs5" onclick="tab(5)">About</button><button id="hs6" onclick="tab(6)">Settings</button></div>
 </div></div>
 <div id="tsp"></div>
@@ -1007,7 +1007,7 @@ addEventListener('beforeprint',()=>{if(!RPT_BUILT)buildReport()});
 addEventListener('afterprint',()=>{RPT_BUILT=false;HP=-1;hdrApply()});
 (function(){let tk=false;addEventListener('scroll',()=>{if(tk)return;tk=true;requestAnimationFrame(()=>{tk=false;hdrApply()})},{passive:true});addEventListener('resize',hdrMeasure);addEventListener('load',hdrMeasure);hdrMeasure()})();
 function isDarkTheme(){const t=document.documentElement.getAttribute('data-theme');return t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches}
-function themeBtnSync(){const b=$('themeBtn');if(!b)return;const d=isDarkTheme();b.textContent=d?'\u2600':'\u263E';b.title=d?'Switch to Light Mode':'Switch to Dark Mode'}
+function themeBtnSync(){const b=$('themeBtn');if(!b)return;const d=isDarkTheme(),ic=$('themeIc'),lb=$('themeLb');if(ic)ic.textContent=d?'\u2600':'\u263E';if(lb)lb.textContent=d?'Light':'Dark';b.title=d?'Switch to Light Mode':'Switch to Dark Mode'}
 function toggleTheme(){const nxt=isDarkTheme()?'light':'dark';document.documentElement.setAttribute('data-theme',nxt);try{localStorage.setItem('grod.theme',nxt)}catch(e){}themeBtnSync()}
 try{const svTheme=localStorage.getItem('grod.theme');if(svTheme)document.documentElement.setAttribute('data-theme',svTheme)}catch(e){}
 themeBtnSync();

@@ -1,6 +1,6 @@
 /* GRod Suite service worker: network-first for pages, cache-first for assets.
  * Bump CACHE_VERSION on every deploy. */
-const CACHE_VERSION = 'grod-suite-v2.3.0';
+const CACHE_VERSION = 'grod-suite-v2.4.0';
 const PRECACHE = [
     // main app (root)
     './', 'index.html', 'grod.html', 'gbtorque.html', 'rodbook.html', 'manifest.json',
