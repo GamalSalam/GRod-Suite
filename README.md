@@ -22,10 +22,11 @@ The suite launcher and Help/Activation portal live in `index.html` (`v1.0.0`).
 Sucker rod string evaluation and pumping unit screening based on API RP 11L, calibrated against wave-equation results (with a **Pure RP 11L** toggle in Advanced settings).
 
 - **New Design**: Evaluates pump, tubing, fluid, rod string, sinker bars, and surface unit (Conventional, Air-balanced, or Mark II) inputs, with an SPM sweep chart and inline-editable rod quantities.
+- **Predictive Dynamometer Cards**: Pure-JS tapered wave-equation simulation predicting clockwise **Surface** and **Downhole Pump** cards from unit kinematics, deviated drag, unanchored tubing stretch (`TAC`), and **Pump fillage (%)** (`Full pumpage` / `Fluid pound`), with CSV export.
 - **Custom Rod Strings**: Supports up to 10 custom tapers with per-taper size, length, grade, and bare/guided type.
 - **Deviated Wells**: Selecting **Deviated Well** in Well & Report Info reveals the minimum-curvature deviation survey parser for side-load/drag analysis and molded/wheeled rod-guide recommendations.
 - **Design Search**: Searches API rod strings, pumping units, stroke lengths, and SPMs to achieve a target production rate, ranked by lowest required power.
-- **Engineering PDF Report**: Exports a structured report (with Well Name, Analyst, Company, company logo, taper loading/stress tables, inputs summary, and SPM sweep chart) from both **New Design** and **Design Search**.
+- **Light / Dark Theme & Engineering PDF Report**: Includes a header light/dark toggle synced with Home (`index.html`) and exports a structured A4 PDF report (Well Name, Analyst, Company, company logo, predicted dyno cards, taper loading/stress tables, charts, and inputs summary).
 - **Validation & Settings**: Includes an API Data Sheet 11L benchmark test and JSON import/export for custom unit and rod databases.
 
 ### 2. GBTorque (`gbtorque.html`)
@@ -52,6 +53,8 @@ Always-free mobile-friendly field handbook and calculator suite (`v1.1.0`).
 
 ```text
 GRod-Suite-main/
+├── README.md           # Suite overview & deployment guide
+├── PROJECT-HANDOUT.md  # Technical handout (wave-equation dyno engine, architecture & notes)
 ├── index.html          # Suite home launcher, Help & License Activation view, theme toggle
 ├── grod.html           # GRod application
 ├── gbtorque.html       # GBTorque application

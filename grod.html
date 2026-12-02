@@ -43,6 +43,7 @@ h1{margin:0;font-weight:700;letter-spacing:.2px;font-size:calc((19 - 4*var(--p))
 .hdr .sub{font-size:12px;line-height:1.35;opacity:calc(1 - 1.6*var(--p));max-height:calc(60px*(1 - var(--p)));overflow:hidden}
 .hdr .hp{height:calc((var(--lf) - (var(--lf) - 42)*var(--p))*1px);width:auto;max-width:44%;object-fit:contain;background:#fff;border-radius:10px;padding:4px 8px;box-shadow:0 2px 8px rgba(0,0,0,.22);flex:none}
 .hdr .clogo{max-width:26%;background:rgba(255,255,255,.97);padding:4px 8px;box-shadow:0 2px 8px rgba(0,0,0,.24),inset 0 0 0 1px rgba(15,42,77,.08)}
+.hdr .tbtn{flex:none;width:36px;height:36px;padding:0;border-radius:9px;background:rgba(255,255,255,.16);color:#fff;font-size:17px;line-height:1;display:inline-flex;align-items:center;justify-content:center}.hdr .tbtn:hover{background:rgba(255,255,255,.26);filter:none}
 .res-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}.res-head h2{margin:0}
 .print-btn{width:auto;padding:6px 14px;border-radius:8px;font-size:12.5px}
 #printReport{display:none;color:#111827;font:10pt/1.35 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
@@ -95,7 +96,7 @@ table.tt{white-space:normal;font-size:11.5px;table-layout:auto}table.tt th,table
 .me a{display:inline-flex;align-items:center;gap:6px;color:var(--ac);text-decoration:none;font-weight:600;word-break:break-all}.me a:hover{text-decoration:underline}.me svg{width:20px;height:20px;flex:none;fill:#25D366}
 </style></head><body>
 <div id="top" class="top"><div class="topin">
-<div class="hdr"><div class="ht"><h1>GRod — Sucker Rod Engineering</h1><div class="tg">Design. Analyze. Optimize.</div><div class="sub">Evaluate rod loading, compare tapers, and design sucker rod strings with confidence.</div></div><img class="hp clogo" id="companyLogo" alt="Company logo" style="display:none"><img class="hp" id="hlogo" src="grod/assets/title.jpg" alt="GRod" onerror="this.style.display='none'" onload="hdrMeasure()"></div>
+<div class="hdr"><div class="ht"><h1>GRod — Sucker Rod Engineering</h1><div class="tg">Design. Analyze. Optimize.</div><div class="sub">Evaluate rod loading, compare tapers, and design sucker rod strings with confidence.</div></div><img class="hp clogo" id="companyLogo" alt="Company logo" style="display:none"><img class="hp" id="hlogo" src="grod/assets/title.jpg" alt="GRod" onerror="this.style.display='none'" onload="hdrMeasure()"><button class="tbtn" id="themeBtn" type="button" onclick="toggleTheme()" aria-label="Switch light or dark theme" title="Switch Light / Dark mode">◐</button></div>
 <div class="tabs"><button id="m2" class="on" onclick="tab(2)">New Design</button><button id="m1" onclick="tab(1)">Design Search</button><button id="m3" onclick="tab(4)">Help</button><button id="mh" onclick="location.href='index.html'" aria-label="Home" title="Home"><img src="icon.png" alt="" style="width:28px;height:28px;border-radius:22%;display:block;margin:0 auto"><span style="display:block;font-size:10px;font-weight:700;line-height:1;margin-top:3px">Home</span></button></div>
 <div class="tabs sub" id="hsub" style="display:none"><button id="hs3" onclick="tab(3)">Test</button><button id="hs4" class="on" onclick="tab(4)">Info</button><button id="hs5" onclick="tab(5)">About</button><button id="hs6" onclick="tab(6)">Settings</button></div>
 </div></div>
@@ -111,6 +112,7 @@ table.tt{white-space:normal;font-size:11.5px;table-layout:auto}table.tt th,table
 <div class="sh">Pump</div><div class="g">
 <label>Pump depth L (ft)<input id="L" type="number" value="5000" oninput="fluidSync('L')"></label>
 <label>Plunger D (in)<select id="D" onchange="codes()"></select></label>
+<label>Pump fillage (%)<input id="pfill" type="number" min="25" max="100" step="5" value="100" oninput="pfillSync(this.value)"></label>
 </div>
 <div class="sh">TBG</div><div class="g">
 <label>Tubing size<select id="tub"><option value="0.500">1.900"</option><option value="0.307" selected>2-3/8"</option><option value="0.221">2-7/8"</option><option value="0.154">3-1/2"</option></select></label>
@@ -325,7 +327,7 @@ function rp(c,S,N,w,rt,tf){
   for(const pt of prof){let du=0,dd=0;for(const r of dg.rods)if(r.x>=pt.z-1e-6){du+=r.Du;dd+=r.Dd}pt.mx+=du;pt.mn-=dd}
   Pmx+=dg.Du;Pmn-=dg.Dd;if(ut==0){const dc=1.06*(dg.Du-dg.Dd)/2;Cb+=dc;PT+=hs*(dg.Du-dc)}PRHP+=.75*2.53e-6*S*N*(dg.Du+dg.Dd);sl=dg}
  const rate=(rt||PT)*1000,Pb=PRHP*(ut==2?CALP.pw.ut2:1)*(w.clf||CALP.clf)/(CALP.pw.effA-CALP.pw.effB*Math.pow(1-Math.min(1,PT/rate),2)),Nema=PRHP*(ut==2?CALP.pw.nemaUt2:CALP.pw.nemaOther)/CALP.pw.nemaEff;
- return{S,N,Fo,Skr,r,NNo,NNp,Wrf,wr,spS,clf:w.clf||CALP.clf,tq:PT/1000/rt,Sp,Sg:Math.max(0,spS*S-fpS),PD,q:PD*w.e,PPRL:Pmx,MPRL:Pmn,PT:PT/1000,PRHP,Pb,Nema,CBE:Cb,Ta,gd,sec,prof,sl,over,oor:r>.6||NNo>.5||NNp>.45}}
+ return{S,N,Fo,Skr,r,NNo,NNp,Wrf,wr,spS,clf:w.clf||CALP.clf,tq:PT/1000/rt,Sp,Sg:Math.max(0,spS*S-fpS),PD,q:PD*w.e,PPRL:Pmx,MPRL:Pmn,PT:PT/1000,PRHP,Pb,Nema,CBE:Cb,Ta,gd,sec,prof,sl,ss,over,oor:r>.6||NNo>.5||NNp>.45}}
 const qty=r=>r.sec.map(s=>s.lab+': '+Math.ceil(s.len/v('rl'))).join(' · ');
 function secTab(r,ctx){ctx=ctx||'x';const RL=v('rl'),sf=$('sfo').value===''?SFT[v('env')]:[1,1,1,1].map(()=>v('sfo')),ex=r.sec.some(s=>s.T);let n=0;
  const g=(T,f,s)=>s.Smx/(sal(T,s.Smn)*f),rg=(T,f,s)=>{const d=f*sal(T,s.Smn)-s.Smn;return d>0?(s.Smx-s.Smn)/d:NaN};
@@ -335,7 +337,7 @@ function secTab(r,ctx){ctx=ctx||'x';const RL=v('rl'),sf=$('sfo').value===''?SFT[
  const card='<div style="border:1px solid var(--bd);border-radius:8px;padding:8px;margin-top:8px;font-size:10.5px"><b>Loads and stresses at the top of each taper</b><table style="font-size:10.5px"><tr><th>Taper</th><th '+th+'>Maximum load, Pmax (lb)</th><th '+th+'>Minimum load, Pmin (lb)</th><th '+th+'>Maximum stress, Smax (psi)</th><th '+th+'>Minimum stress, Smin (psi)</th></tr>'+r.sec.map(s=>`<tr><td>${s.lab}</td><td>${f0(s.Pmx)}</td><td>${f0(s.Pmn)}</td><td>${f0(s.Smx)}</td><td>${f0(s.Smn)}</td></tr>`).join('')+'</table><div class="s" style="font-size:10px;white-space:normal">Maximum load: peak load at the top of the taper (upstroke). Minimum load: lowest load at the top of the taper (downstroke); negative means compression. Stress = load &divide; rod cross-section area.</div></div>';
  const ed=`<div class="no-print" style="margin:6px 0"><button onclick="applyQty('${ctx}')" style="width:auto;padding:6px 14px">OK &ndash; recalculate loading</button> <span class="s">Edit the rod quantities (Qty column), then press OK.</span><div id="qm_${ctx}" class="bad" style="margin-top:4px"></div></div>`;
  return `<div id="qt_${ctx}">`+main+ed+'</div>'+card}
-function det(k){window.LAST_DET=k;const o=(window.RES||[])[k],wDet=well(),gl=o&&o.gl?`<p class="s">Recommended guided sections (3 or 4 guides per rod): ${o.gl.map(x=>x[0]+' ft, '+x[1]+' rods, '+(x[2]=='W'?'wheeled':'molded')).join('; ')}.</p><button onclick='gdSet(${JSON.stringify(o.gl)},"design")'>Keep these guided sections</button>`:'';$('det').innerHTML=o?`<div class="c w"><div class="res-head"><h2>Loading by taper &mdash; rod ${o.c}, ${o.u[0]}, S ${o.r.S} in, ${o.r.N} SPM</h2><button type="button" class="print-btn" onclick="exportPdf('search')">Export PDF</button></div>`+sumLine(o.r)+secTab(o.r,'d'+k)+`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:10px;margin-top:10px"><div><h2 style="margin-bottom:6px">Axial load vs. depth</h2>${svgAxialChart(o.r,wDet,false)}</div><div><h2 style="margin-bottom:6px">Taper loading (% allowable)</h2>${svgTaperChart(o.r,false)}</div></div>`+'<div id="dedit"></div>'+gl+slCard(o.r,wDet,'design')+(o.r.sl?`<div style="margin-top:8px">${svgSideLoadChart(o.r,wDet,false)}</div>`:'')+'</div>':''}
+function det(k){window.LAST_DET=k;const o=(window.RES||[])[k],wDet=well(),gl=o&&o.gl?`<p class="s">Recommended guided sections (3 or 4 guides per rod): ${o.gl.map(x=>x[0]+' ft, '+x[1]+' rods, '+(x[2]=='W'?'wheeled':'molded')).join('; ')}.</p><button onclick='gdSet(${JSON.stringify(o.gl)},"design")'>Keep these guided sections</button>`:'';if(o)o.r.dyno=waveDyno(wDet,o.r.ss,o.r.S,o.r.N,o.r,window.DYNO_MODE||'full');$('det').innerHTML=o?`<div class="c w"><div class="res-head"><h2>Loading by taper &mdash; rod ${o.c}, ${o.u[0]}, S ${o.r.S} in, ${o.r.N} SPM</h2><button type="button" class="print-btn" onclick="exportPdf('search')">Export PDF</button></div>`+sumLine(o.r)+secTab(o.r,'d'+k)+`<div style="margin-top:10px" id="dyBox_d${k}">${dynoSectionHtml(o.r.dyno,wDet,o.r,'d'+k,false)}</div>`+`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:10px;margin-top:10px"><div><h2 style="margin-bottom:6px">Axial load vs. depth</h2>${svgAxialChart(o.r,wDet,false)}</div><div><h2 style="margin-bottom:6px">Taper loading (% allowable)</h2>${svgTaperChart(o.r,false)}</div></div>`+'<div id="dedit"></div>'+gl+slCard(o.r,wDet,'design')+(o.r.sl?`<div style="margin-top:8px">${svgSideLoadChart(o.r,wDet,false)}</div>`:'')+'</div>':''}
 const pc=x=>(x*100).toFixed(0)+'%',f0=x=>Math.round(x).toLocaleString(),cl=x=>x>1?'bad':x>.9?'wn':'ok';
 
 const sumLine=r=>{const eq=Math.abs(r.Sg-r.Sp)<.05,t=[eq?['Plunger stroke',r.Sp.toFixed(1)+' in']:['Gross / net stroke',r.Sg.toFixed(1)+' / '+r.Sp.toFixed(1)+' in'],['Production',f0(r.q)+' bpd'],['PPRL',f0(r.PPRL)+' lb'],['MPRL',f0(r.MPRL)+' lb'],['Torque vs unit',pc(r.tq),cl(r.tq)],['Power req.',r.Pb.toFixed(1)+' hp']];return `<div style="display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px">`+t.map(x=>`<div style="border:1px solid var(--bd);border-radius:6px;padding:4px 8px"><div class="s">${x[0]}</div><b class="${x[2]||''}">${x[1]}</b></div>`).join('')+`</div>`};
@@ -355,8 +357,8 @@ function applyQty(ctx){const c=$('qt_'+ctx);if(!c)return;if(qtyCheck(c,ctx).bad)
  const sb=sbRow&&sbRow.find(s=>s.sb),sbd0=(+$('czs').value)||w0.sbd||0;if(sb&&sbd0){$('czs').value=sbd0;$('cls').value=Math.round(sb.len)}else{$('czs').value=0;$('cls').value=''}
  if(ctx[0]=='x'){exist();return}
  const k=+ctx.slice(1),o=window.RES[k],w=well(),cr=customRow(w);if(cr.err){alert(cr.err);return}
- Object.assign(w,cr.w);const r=rp(cr.row,o.r.S,o.r.N,w,o.u[1],tfOf(o.u,o.r.S));
- $('dedit').innerHTML=`<h2 style="margin-top:12px">Edited rod string &mdash; ${tp.map(t=>t.q+' &times; '+(TSZ.find(z=>z[1]==t.sz)||[t.sz])[0]).join(' + ')}</h2><p class="s">${cr.msg}${o.u[0]}, S ${o.r.S} in, ${o.r.N} SPM.</p>`+sumLine(r)+secTab(r,'e'+k)+`<p class="s">PPRL ${pc(r.PPRL/o.u[2])} of structure &middot; torque ${pc(r.PT/o.u[1])} of unit &middot; worst Goodman <b class="${cl(r.gd)}">${pc(r.gd)}</b></p>`;
+ Object.assign(w,cr.w);const r=rp(cr.row,o.r.S,o.r.N,w,o.u[1],tfOf(o.u,o.r.S));r.dyno=waveDyno(w,r.ss,r.S,r.N,r,window.DYNO_MODE||'full');
+ $('dedit').innerHTML=`<h2 style="margin-top:12px">Edited rod string &mdash; ${tp.map(t=>t.q+' &times; '+(TSZ.find(z=>z[1]==t.sz)||[t.sz])[0]).join(' + ')}</h2><p class="s">${cr.msg}${o.u[0]}, S ${o.r.S} in, ${o.r.N} SPM.</p>`+sumLine(r)+secTab(r,'e'+k)+`<div style="margin-top:10px" id="dyBox_e${k}">${dynoSectionHtml(r.dyno,w,r,'e'+k,false)}</div>`+`<p class="s">PPRL ${pc(r.PPRL/o.u[2])} of structure &middot; torque ${pc(r.PT/o.u[1])} of unit &middot; worst Goodman <b class="${cl(r.gd)}">${pc(r.gd)}</b></p>`;
  window.RES[k].e=r;window.RES[k].eMeta={msg:cr.msg,w,tp};window.LAST_DET=k;$('dedit').scrollIntoView({behavior:'smooth',block:'start'})}
 function design(){const w=well(),tq=v('tq'),cq=v('cq'),mx=v('mx'),out=[];
  const du=v('dun'),dS=$('dS').value,dN=$('dN').value,fx=dS&&dN,auto=!!w.sv&&!(w.gd&&w.gd.length);
@@ -395,13 +397,13 @@ function customRow(w){const tp=[];for(let i=1;i<=CSN;i++){const sz=+$('cz'+i).va
  if(Lsb>0){w2.wpf=SBW[sbd];w2.Lsb=Lsb;w2.na=false;w2.nb=Math.ceil(Lsb/w.rl);const f=SBF(w.D);if(f){const need=.433*w.G*Lt*f/.978/SBW[sbd];msg+='Sinker bars: '+Lsb+' ft; the formula suggests about '+Math.round(need)+' ft ('+Math.ceil(need/w.rl)+' bars). '}}
  return{row:['custom',w.D,Wr,Er,1,pct],w:w2,msg}}
 function exist(){const w=well();let c=rowsD(w.D).find(r=>r[0]==$('rs').value);const u=UN[v('un')];let cm='';if($('cs').checked){const k=customRow(w);if(k.err){$('r2').innerHTML='<p class="bad">'+k.err+'</p>';return}const dd=k.w.L-v('L');if(Math.abs(dd)>30){$('r2').innerHTML=`<div class="c"><p class="bad">Rod string total ${f0(k.w.L)} ft, pump depth ${f0(v('L'))} ft. Check the rod quantity or the pump depth.</p></div>`;return}c=k.row;Object.assign(w,k.w);cm=k.msg+'<br>'}
- const b=rp(c,v('S1'),v('N1'),w,u[1],tfOf(u,v('S1'))),d1=x=>x.toFixed(1);
+ const b=rp(c,v('S1'),v('N1'),w,u[1],tfOf(u,v('S1'))),d1=x=>x.toFixed(1);b.dyno=waveDyno(w,b.ss,v('S1'),v('N1'),b,window.DYNO_MODE||'full');
  const row=(n,f,fm=f0)=>`<tr><td>${n}</td><td>${fm(b[f])}</td></tr>`;
  const pr=(n,y)=>`<tr><td>${n}</td><td class="${cl(y)}">${pc(y)}</td></tr>`;
  let h=`<div class="res-head"><h2>Design summary</h2><button type="button" class="print-btn" onclick="exportPdf('new')">Export PDF</button></div><div style="margin-bottom:6px">${sumLine(b)}</div><p class="s">${cm}${w.custom?'':sbInfo(w)}${u[0]} &middot; ${['Conventional','Air balanced','Mark II'][w.ut]} &middot; rod ${c[0]}${w.ut==0&&tfOf(u,v('S1'))?' &middot; torque factor '+tfOf(u,v('S1'))+' in (manufacturer)':''}</p>`;
  if(v('S1')>u[3])h+=`<p class="bad">New stroke exceeds unit max (${u[3]} in).</p>`;
  if(b.oor)h+='<p class="wn">Outside the calibrated range (Fo/Skr above 0.6, N/No above 0.5 or N/No&#39; above 0.45): results are less reliable.</p>';
- h+='<h2 style="margin-top:10px">Rod loading by taper (new case)</h2>'+secTab(b,'x')+`<details style="margin-top:8px;border:1px solid var(--bd);border-radius:8px;padding:7px"><summary style="cursor:pointer;font-weight:700;color:var(--hd)">Rod loading % by service factor (1.0 &ndash; 0.5)</summary><div style="margin-top:6px">${sfMatrixHtml(b,false)}</div></details>`+`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:10px;margin-top:10px"><div><h2 style="margin-bottom:6px">Axial load vs. depth</h2>${svgAxialChart(b,w,false)}</div><div><h2 style="margin-bottom:6px">Taper loading (% allowable)</h2>${svgTaperChart(b,false)}</div></div>`+slCard(b,w)+(b.sl?`<div style="margin-top:8px">${svgSideLoadChart(b,w,false)}</div>`:'');
+ h+='<h2 style="margin-top:10px">Rod loading by taper (new case)</h2>'+secTab(b,'x')+`<details style="margin-top:8px;border:1px solid var(--bd);border-radius:8px;padding:7px"><summary style="cursor:pointer;font-weight:700;color:var(--hd)">Rod loading % by service factor (1.0 &ndash; 0.5)</summary><div style="margin-top:6px">${sfMatrixHtml(b,false)}</div></details>`+`<div style="margin-top:10px" id="dyBox_x">${dynoSectionHtml(b.dyno,w,b,'x',false)}</div>`+`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:10px;margin-top:10px"><div><h2 style="margin-bottom:6px">Axial load vs. depth</h2>${svgAxialChart(b,w,false)}</div><div><h2 style="margin-bottom:6px">Taper loading (% allowable)</h2>${svgTaperChart(b,false)}</div></div>`+slCard(b,w)+(b.sl?`<div style="margin-top:8px">${svgSideLoadChart(b,w,false)}</div>`:'');
  h+='<h2 style="margin-top:12px">Results</h2><table><tr><th></th><th>Value</th></tr>'+row('Production (bpd)','q')+row('Gross plunger stroke (in)','Sg',d1)+row('Net plunger stroke Sp (in)','Sp',d1)+row('Cyclic load factor, CLF (input used)','clf',x=>x.toFixed(2))+row('PPRL (lb)','PPRL')+row('MPRL (lb)','MPRL')+row('Peak torque (k in-lb)','PT',d1)+row('Counterbalance (lb)','CBE')+row('Polished rod HP','PRHP',d1)+row('Power required (hp)','Pb',d1)+row('Nema D motor HP','Nema',d1)+row('N/No','NNo',x=>x.toFixed(3))+row('Fo/Skr','r',x=>x.toFixed(3))+pr('Worst taper Goodman',b.gd)+pr('Torque vs unit',b.PT/u[1])+pr('PPRL vs structure',b.PPRL/u[2])+'</table>';
  const S=v('S1'),pts=[];for(let N=2;N<=14;N+=.5)pts.push(rp(c,S,N,w,u[1],tfOf(u,S)));
  const X=n=>30+(n-2)/12*320,Y=r=>150-Math.min(r,1.6)/1.6*140,ln=(f,col)=>`<polyline fill="none" stroke="${col}" stroke-width="2" points="${pts.map(p=>X(p.N)+','+Y(f(p))).join(' ')}"/>`;
@@ -538,6 +540,208 @@ function svgProdSpmChart(pts,Nact,prt){
  const yTicks=[0,.5,1].map(f=>{const q=maxQ*f,yp=Y(q).toFixed(1);return `<line x1="${m.l}" x2="${W-m.r}" y1="${yp}" y2="${yp}" stroke="${C.bd}" stroke-width=".6" opacity=".6"/><text x="${m.l-4}" y="${(+yp+3).toFixed(1)}" font-size="8" fill="${C.mu}" text-anchor="end">${f0(q)}</text>`}).join('');
  return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="background:${C.bg};border:1px solid ${C.bd};border-radius:6px">${yTicks}<rect x="${m.l}" y="${m.t}" width="${cw}" height="${ch}" fill="none" stroke="${C.bd}" stroke-width="1"/><polyline fill="none" stroke="${C.ok}" stroke-width="2" points="${pts.map(p=>X(p.N).toFixed(1)+','+Y(p.q).toFixed(1)).join(' ')}"/><circle cx="${X(act.N).toFixed(1)}" cy="${Y(act.q).toFixed(1)}" r="4" fill="${C.ac}" stroke="#fff" stroke-width="1.2"/><text x="${Math.min(W-m.r-48,X(act.N)+6).toFixed(1)}" y="${Math.max(m.t+10,Y(act.q)-5).toFixed(1)}" font-size="8" fill="${C.ac}" font-weight="700">${act.N} SPM: ${f0(act.q)} bpd</text><text x="${m.l}" y="${H-6}" font-size="8" fill="${C.mu}">2 SPM</text><text x="${m.l+cw/2}" y="${H-6}" font-size="8" fill="${C.mu}" text-anchor="middle">8 SPM</text><text x="${W-m.r}" y="${H-6}" font-size="8" fill="${C.mu}" text-anchor="end">14 SPM</text></svg><div class="${prt?'rpt-note':'s'}" style="margin-top:3px"><span style="color:${C.ok}">&#9632;</span> Production (bpd) vs. SPM &nbsp;&middot;&nbsp; <span style="color:${C.ac}">&#9679;</span> Operating Point</div>`;
 }
+const DYNO_MODES={full:'Full pumpage (100% fillage)',pound:'Fluid pound (incomplete fillage)'};
+function exactStaticProfile(ss,p_t,grad){
+ const N=ss.length;if(!N)return{B0:0,BL:0,L:0};
+ const Lam=[0];for(const s of ss)Lam.push(Lam[Lam.length-1]+s.len);
+ const A=[ss[0].A,...ss.map(s=>s.A)],p=x=>(p_t||0)+grad*x,L=Lam[N],FL=-A[N]*p(L);
+ let s1=0,s2=0;
+ for(let i=0;i<N;i++)s1+=ss[i].wa;
+ for(let i=1;i<N;i++)s2+=(A[i]-A[i+1])*p(Lam[i]);
+ return{B0:FL+s1-s2,BL:FL,L};
+}
+function crankProfile(Nt,T,S_in,ut){
+ const raw=new Float64Array(Nt),y=new Float64Array(Nt),v=new Float64Array(Nt),a=new Float64Array(Nt),dt=T/Nt;
+ for(let k=0;k<Nt;k++){
+  const p=2*Math.PI*k/Nt;
+  if(ut==1)raw[k]=-0.5*Math.cos(p)+0.045*Math.cos(2*p)-0.02*Math.sin(2*p);
+  else if(ut==2)raw[k]=-0.5*Math.cos(p)+0.04*Math.cos(2*p)+0.045*Math.sin(2*p);
+  else raw[k]=-0.5*Math.cos(p)-0.025*Math.cos(2*p);
+ }
+ let mn=raw[0],mx=raw[0];
+ for(let k=1;k<Nt;k++){if(raw[k]<mn)mn=raw[k];if(raw[k]>mx)mx=raw[k]}
+ const mid=0.5*(mn+mx),sc=(S_in/12)/(mx-mn||1);
+ for(let k=0;k<Nt;k++)y[k]=(raw[k]-mid)*sc;
+ for(let k=0;k<Nt;k++)v[k]=(y[(k+1)%Nt]-y[(k-1+Nt)%Nt])/(2*dt);
+ for(let k=0;k<Nt;k++)a[k]=(v[(k+1)%Nt]-v[(k-1+Nt)%Nt])/(2*dt);
+ return{y,v,a,dt};
+}
+function waveDyno(w,ss,S_in,N_spm,b,mode,fillPct){
+ if(!ss||!ss.length||!(S_in>0)||!(N_spm>0))return null;
+ mode=DYNO_MODES[mode]?mode:'full';
+ const E=30.5e6,G_ACC=32.174,L_tot=ss.reduce((t,s)=>t+s.len,0);
+ if(!(L_tot>0))return null;
+ // Per-taper Gibbs Eq 2.7 acoustic speed v = (d/2)*sqrt(pi*E*g/w)
+ const cum=[];let z0=0,vLen=0;
+ for(const s of ss){
+  const wpf=s.wa/s.len,diam=Math.sqrt(4*s.A/Math.PI),vi=(diam/2)*Math.sqrt(Math.PI*E*G_ACC/wpf);
+  cum.push({a:z0,b:z0+s.len,EA:E*s.A,wpf});z0+=s.len;vLen+=vi*s.len;
+ }
+ const vAvg=vLen/L_tot,Nx=Math.max(25,Math.min(60,Math.round(L_tot/100))),dx=L_tot/Nx;
+ const kCell=new Float64Array(Nx),mCell=new Float64Array(Nx);
+ for(let i=0;i<Nx;i++){
+  const xa=i*dx,xb=(i+1)*dx;let comp=0,mass=0;
+  for(const t of cum){
+   const lo=Math.max(xa,t.a),hi=Math.min(xb,t.b);
+   if(hi>lo){comp+=(hi-lo)/t.EA;mass+=(hi-lo)*t.wpf/G_ACC}
+  }
+  kCell[i]=1/comp;mCell[i]=mass;
+ }
+ const mNode=new Float64Array(Nx+1);
+ for(let i=1;i<Nx;i++)mNode[i]=0.5*(mCell[i-1]+mCell[i]);
+ mNode[Nx]=0.5*mCell[Nx-1];
+ const m0Top=0.5*mCell[0];
+ const dragUp=new Float64Array(Nx+1),dragDn=new Float64Array(Nx+1);
+ if(b&&b.sl&&b.sl.rods){
+  for(const r of b.sl.rods){
+   const idx=Math.max(1,Math.min(Nx,Math.round((r.x+r.L/2)/dx)));
+   dragUp[idx]+=r.Du;dragDn[idx]+=r.Dd;
+  }
+ }
+ // Nondimensional damping lambda -> dimensional c = pi*v*lambda/(2*L)
+ let lamUp=Math.max(0,w.du||0),lamDn=Math.max(0,w.dd||0);
+ if(lamUp+lamDn<0.015){lamUp=Math.max(lamUp,0.015);lamDn=Math.max(lamDn,0.015)}
+ const cUp=Math.PI*vAvg*lamUp/(2*L_tot),cDn=Math.PI*vAvg*lamDn/(2*L_tot);
+ let dtMin=1e9;
+ for(let i=0;i<Nx;i++)dtMin=Math.min(dtMin,Math.sqrt(mCell[i]/kCell[i]));
+ const T=60/N_spm,Nt=Math.max(480,Math.ceil(T/(0.38*dtMin))),{y:yS,v:vS,a:aS,dt}=crankProfile(Nt,T,S_in,w.ut||0);
+ const profStat=exactStaticProfile(ss,w.thp||0,0.433*(w.G||0.9)),B0=profStat.B0+(w.bwa||0),Fo=b?b.Fo:0.34*w.G*w.D*w.D*w.H;
+ const pf=w.pf||0,sbf=w.sbf||0;
+ const pfillEl=$('pfill'),pfillIn=pfillEl?+pfillEl.value:100;
+ const rawFill=fillPct!=null?fillPct/100:(window.DYNO_FILL!=null?window.DYNO_FILL/100:(pfillIn>0?pfillIn/100:1));
+ const fill=mode==='pound'?Math.max(0.25,Math.min(0.99,rawFill)):1.0;
+ const dLt=Fo*(w.Et||0)*(w.ul||0)*(w.ksf==null?1:w.ksf);
+ const dv=Math.max(0.05,0.02*(S_in/12)),dvUp=Math.max(dv,dLt/12);
+ const u=new Float64Array(Nx+1),vel=new Float64Array(Nx+1),acc=new Float64Array(Nx+1),Fc=new Float64Array(Nx);
+ for(let i=0;i<=Nx;i++)u[i]=-yS[0];
+ const st={up:true,yRev:-u[Nx],dlRev:0,dl:Fo,yMax:-u[Nx],yMin:-u[Nx],span:S_in/12,armed:false};
+ const cosBlend=(a,bVal,t)=>{const f=Math.max(0,Math.min(1,t));return a+(bVal-a)*0.5*(1-Math.cos(Math.PI*f))};
+ const updateDL=(yp,vp)=>{
+  const guard=Math.max(0.5,0.55*st.span),revM=0.03;
+  if(st.up){
+   if(yp>st.yMax)st.yMax=yp;
+   if(yp-st.yRev>guard)st.armed=true;
+   if(st.armed&&yp<st.yMax-revM&&vp<0){st.span=Math.max(0.4,st.yMax-st.yMin);st.up=false;st.yRev=st.yMax;st.dlRev=st.dl;st.yMin=yp;st.armed=false}
+  }else{
+   if(yp<st.yMin)st.yMin=yp;
+   if(st.yRev-yp>guard)st.armed=true;
+   if(st.armed&&yp>st.yMin+revM&&vp>0){st.span=Math.max(0.4,st.yMax-st.yMin);st.up=true;st.yRev=st.yMin;st.dlRev=st.dl;st.yMax=yp;st.armed=false}
+  }
+  const hi=Fo+pf,lo=-pf,sp=st.span;let val;
+  if(st.up){
+   val=cosBlend(st.dlRev,hi,(yp-st.yRev)/dvUp);
+  }else if(mode==='pound'&&fill<0.995){
+   const effSpan=Math.max(0.2,sp-dLt/12),ytEnd=st.yRev-(1-fill)*effSpan,dvDn=Math.max(dv,0.12*effSpan);
+   val=cosBlend(st.dlRev,lo,(ytEnd+0.5*dvDn-yp)/dvDn);
+  }else{
+   val=cosBlend(st.dlRev,lo,(st.yRev-yp)/dv);
+  }
+  st.dl=val;return val;
+ };
+ const evalAccel=(DL)=>{
+  for(let i=0;i<Nx;i++)Fc[i]=kCell[i]*(u[i+1]-u[i]);
+  for(let i=1;i<=Nx;i++){
+   const Fb=i===Nx?DL:Fc[i],vi=vel[i],cLoc=vi<0?cUp:cDn,dLoc=vi<0?dragUp[i]:dragDn[i];
+   acc[i]=(Fb-Fc[i-1]-(dLoc?dLoc*Math.tanh(vi/0.15):0))/mNode[i]-cLoc*vi;
+  }
+  return Fc[0];
+ };
+ let DL=updateDL(-u[Nx],-vel[Nx]);evalAccel(DL);
+ const outN=Math.min(200,Nt),stepOut=Math.max(1,Math.floor(Nt/outN));
+ let surfPts=[],pumpPts=[],prevRange=0,pprl=0,mprl=0,pMax=-1e9,pMin=1e9,prhp=0,pumpHp=0;
+ const maxCyc=8;
+ for(let cyc=0;cyc<maxCyc;cyc++){
+  let sMin=1e9,sMax=-1e9,pMinC=1e9,pMaxC=-1e9,wSurf=0,wPump=0;
+  const sArr=[],pArr=[];let prevFs=0,prevDL=DL,prevYp=yS[0],prevXp=-u[Nx];
+  for(let k=0;k<Nt;k++){
+   const kn=(k+1)%Nt;
+   for(let i=1;i<=Nx;i++){vel[i]+=0.5*acc[i]*dt;u[i]+=vel[i]*dt}
+   u[0]=-yS[kn];vel[0]=-vS[kn];
+   DL=updateDL(-u[Nx],-vel[Nx]);
+   const F0=evalAccel(DL);
+   for(let i=1;i<=Nx;i++)vel[i]+=0.5*acc[i]*dt;
+   const c0=vS[kn]>0?cUp:cDn,Fs=B0+F0+m0Top*(aS[kn]+c0*vS[kn])+(sbf?sbf*Math.tanh(vS[kn]/0.15):0);
+   const xs=yS[kn]*12+S_in/2,xp=-u[Nx]*12;
+   if(k>0){wSurf+=0.5*(prevFs+Fs)*(yS[kn]-prevYp);wPump+=0.5*(prevDL+DL)*(xp/12-prevXp)}
+   prevFs=Fs;prevDL=DL;prevYp=yS[kn];prevXp=xp/12;
+   if(Fs<sMin)sMin=Fs;if(Fs>sMax)sMax=Fs;
+   if(xp<pMinC)pMinC=xp;if(xp>pMaxC)pMaxC=xp;
+   if(k%stepOut===0){sArr.push([xs,Fs]);pArr.push([xp,DL])}
+  }
+  const rng=sMax-sMin;
+  pprl=sMax;mprl=sMin;pMax=pMaxC;pMin=pMinC;prhp=wSurf*N_spm/33000;pumpHp=wPump*N_spm/33000;
+  surfPts=sArr;pumpPts=pArr;
+  if(cyc>=3&&Math.abs(rng-prevRange)/Math.max(1,rng)<0.0025)break;
+  prevRange=rng;
+ }
+ const Sg=Math.max(0,pMax-pMin),SpFull=Math.max(0,Sg-dLt),Sp=SpFull*fill;
+ const pumpShifted=pumpPts.map(([x,y])=>[x-pMin,y]);
+ return{surf:surfPts,pump:pumpShifted,S:S_in,N:N_spm,B0,BL:profStat.BL,Fo,pprl,mprl,Sg,Sp,dLt,prhp,pumpHp,mode,fill};
+}
+function svgDynoCard(pts,opts,prt){
+ if(!pts||!pts.length)return'';
+ const C=chartPal(prt),W=360,H=222,m={l:48,r:14,t:18,b:28},cw=W-m.l-m.r,ch=H-m.t-m.b;
+ const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),refs=(opts.refs||[]).map(r=>r.y);
+ const minX=0,maxX=Math.max(10,opts.maxX||Math.max(...xs)*1.04);
+ const rawMinY=Math.min(0,...ys,...refs),rawMaxY=Math.max(500,...ys,...refs),spanY=Math.max(500,rawMaxY-rawMinY);
+ const y0=rawMinY-spanY*0.08,y1=rawMaxY+spanY*0.08;
+ const X=v=>m.l+(v-minX)/(maxX-minX)*cw,Y=v=>m.t+ch-(v-y0)/(y1-y0)*ch;
+ const col=opts.col||C.ac;
+ const xTicks=[0,.25,.5,.75,1].map(f=>{const val=minX+(maxX-minX)*f,xp=X(val).toFixed(1);return `<line x1="${xp}" x2="${xp}" y1="${m.t}" y2="${H-m.b}" stroke="${C.bd}" stroke-width=".6" opacity=".55"/><text x="${xp}" y="${H-m.b+11}" font-size="8" fill="${C.mu}" text-anchor="middle">${Math.round(val)}</text>`}).join('');
+ const yTicks=[0,.25,.5,.75,1].map(f=>{const val=y0+(y1-y0)*f,yp=Y(val).toFixed(1),lbl=Math.abs(y1-y0)>=4000?(val/1000).toFixed(1)+'k':Math.round(val);return `<line x1="${m.l}" x2="${W-m.r}" y1="${yp}" y2="${yp}" stroke="${C.bd}" stroke-width=".6" opacity=".55"/><text x="${m.l-4}" y="${(+yp+3).toFixed(1)}" font-size="8" fill="${C.mu}" text-anchor="end">${lbl}</text>`}).join('');
+ const refLines=(opts.refs||[]).map(rf=>{const yp=Y(rf.y).toFixed(1);return `<line x1="${m.l}" x2="${W-m.r}" y1="${yp}" y2="${yp}" stroke="${rf.col||C.mu}" stroke-dasharray="4,3" stroke-width="1"/><text x="${W-m.r-3}" y="${(+yp-3).toFixed(1)}" font-size="7.5" fill="${rf.col||C.mu}" text-anchor="end" font-weight="600">${escH(rf.lab)}</text>`}).join('');
+ const polyStr=pts.concat([pts[0]]).map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ');
+ const arrowAt=i=>{const a=pts[i%pts.length],b=pts[(i+2)%pts.length],x1=X(a[0]),y1=Y(a[1]),x2=X(b[0]),y2=Y(b[1]),ang=Math.atan2(y2-y1,x2-x1)*180/Math.PI;return Math.hypot(x2-x1,y2-y1)>0.5?`<polygon points="-4,-2.6 4,0 -4,2.6" fill="${col}" transform="translate(${x1.toFixed(1)},${y1.toFixed(1)}) rotate(${ang.toFixed(1)})"/>`:''};
+ const iUp=Math.floor(pts.length*0.25),iDn=Math.floor(pts.length*0.75);
+ return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="background:${C.bg};border:1px solid ${C.bd};border-radius:6px">${xTicks}${yTicks}${refLines}<rect x="${m.l}" y="${m.t}" width="${cw}" height="${ch}" fill="none" stroke="${C.bd}" stroke-width="1"/><polygon fill="${col}" fill-opacity="0.10" stroke="none" points="${polyStr}"/><polyline fill="none" stroke="${col}" stroke-width="2" points="${polyStr}"/>${arrowAt(iUp)}${arrowAt(iDn)}<text x="${m.l+cw/2}" y="${H-3}" font-size="8" fill="${C.fg}" text-anchor="middle">${escH(opts.xLab||'Position (in)')}</text><text x="11" y="${m.t+ch/2}" font-size="8" fill="${C.fg}" text-anchor="middle" transform="rotate(-90 11 ${m.t+ch/2})">${escH(opts.yLab||'Load (lb)')}</text></svg>`;
+}
+function dynoSectionHtml(dy,w,b,ctx,prt){
+ if(!dy)return'';
+ const C=chartPal(prt),fillPct=Math.round(dy.fill*100);
+ const tbgNote=dy.dLt>0.15?` (net <b>${dy.Sp.toFixed(1)} in</b>, tubing stretch <b>${dy.dLt.toFixed(1)} in</b>)`:(dy.mode==='pound'?` (net <b>${dy.Sp.toFixed(1)} in</b>)`:'');
+ const surfSvg=svgDynoCard(dy.surf,{col:C.ac,maxX:dy.S*1.04,xLab:'Polished Rod Position (in)',yLab:'Surface Load (lb)',refs:[{y:dy.B0,lab:'Wrf '+f0(dy.B0),col:C.wn},{y:dy.B0+dy.Fo,lab:'Wrf+Fo '+f0(dy.B0+dy.Fo),col:C.bad}]},prt);
+ const pumpSvg=svgDynoCard(dy.pump,{col:C.ok,maxX:Math.max(dy.S,dy.Sg)*1.04,xLab:'Plunger Position (in)',yLab:'Net Pump Load (lb)',refs:[{y:dy.Fo,lab:'Fo '+f0(dy.Fo)+' lb',col:C.bad},{y:0,lab:'0 lb',col:C.mu}]},prt);
+ const modeSel=prt?'':`<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 8px"><label style="flex-direction:row;align-items:center;gap:6px;width:auto;font-size:12px">Pump condition <select id="dyMode_${ctx}" style="width:auto;padding:4px 8px" onchange="dynoFaultSet(this.value,'${ctx}')">${Object.entries(DYNO_MODES).map(([k,v])=>`<option value="${k}"${dy.mode===k?' selected':''}>${v}</option>`).join('')}</select></label><label style="flex-direction:row;align-items:center;gap:6px;width:auto;font-size:12px">Fillage (%) <input id="dyFill_${ctx}" type="number" min="25" max="100" step="5" value="${fillPct}" style="width:66px;padding:4px 6px" onchange="dynoFillSet(this.value,'${ctx}')"></label><button type="button" onclick="dlDynoCsv('${ctx}')" style="width:auto;padding:5px 11px;font-size:12px;background:var(--card);color:var(--fg);border:1px solid var(--bd)">Export Cards CSV</button></div>`;
+ const stats=`<div class="${prt?'rpt-note':'s'}" style="margin-top:4px"><b>Wave-Eq:</b> Surface stroke <b>${dy.S.toFixed(1)} in</b> &middot; Plunger gross stroke <b>${dy.Sg.toFixed(1)} in</b>${tbgNote} &middot; Fillage <b>${fillPct}%</b> &middot; Wave PPRL <b>${f0(dy.pprl)} lb</b> &middot; Wave MPRL <b>${f0(dy.mprl)} lb</b> &middot; Wave PRHP <b>${dy.prhp.toFixed(1)} hp</b> (clockwise loops).</div>`;
+ return `${modeSel}<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:10px"><div><h2 style="margin-bottom:6px">Predicted Surface Card</h2>${surfSvg}</div><div><h2 style="margin-bottom:6px">Predicted Downhole Pump Card</h2>${pumpSvg}</div></div>${stats}`;
+}
+function pfillSync(raw){
+ const pct=Math.max(25,Math.min(100,Math.round(+raw||100)));
+ window.DYNO_FILL=pct;window.DYNO_MODE=pct>=100?'full':'pound';
+}
+function dynoApply(ctx,mode,fillPct){
+ window.DYNO_MODE=mode;
+ if(fillPct!=null){window.DYNO_FILL=fillPct;if($('pfill'))$('pfill').value=fillPct}
+ if(ctx==='x'&&window.LAST_EXIST){
+  const ex=window.LAST_EXIST;ex.b.dyno=waveDyno(ex.w,ex.b.ss,ex.S,ex.N,ex.b,mode,window.DYNO_FILL);
+  const el=$('dyBox_x');if(el)el.innerHTML=dynoSectionHtml(ex.b.dyno,ex.w,ex.b,'x',false);return;
+ }
+ const k=+(ctx.replace(/^[de]/,'')),o=(window.RES||[])[k];if(!o)return;
+ const isEdit=ctx[0]==='e',r=isEdit?o.e:o.r,w=isEdit?(o.eMeta&&o.eMeta.w)||well():(window.LAST_SEARCH&&window.LAST_SEARCH.w)||well();
+ r.dyno=waveDyno(w,r.ss,r.S,r.N,r,mode,window.DYNO_FILL);
+ const el=$('dyBox_'+ctx);if(el)el.innerHTML=dynoSectionHtml(r.dyno,w,r,ctx,false);
+}
+function dynoFaultSet(mode,ctx){
+ if(mode==='full')window.DYNO_FILL=100;
+ else if(!(window.DYNO_FILL<100))window.DYNO_FILL=Math.max(25,Math.min(95,Math.round((v('e')||0.8)*100)));
+ dynoApply(ctx,mode,window.DYNO_FILL);
+}
+function dynoFillSet(raw,ctx){
+ const pct=Math.max(25,Math.min(100,Math.round(+raw||100)));
+ dynoApply(ctx,pct>=100?'full':'pound',pct);
+}
+function dlDynoCsv(ctx){
+ let dy=null;
+ if(ctx==='x'&&window.LAST_EXIST)dy=window.LAST_EXIST.b.dyno;
+ else{const k=+(ctx.replace(/^[de]/,'')),o=(window.RES||[])[k];if(o)dy=(ctx[0]==='e'?o.e:o.r).dyno}
+ if(!dy)return;
+ const lines=['point,surf_pos_in,surf_load_lbf,pump_pos_in,pump_net_load_lbf,pump_total_load_lbf'];
+ const n=Math.min(dy.surf.length,dy.pump.length);
+ for(let i=0;i<n;i++)lines.push([i,dy.surf[i][0].toFixed(3),dy.surf[i][1].toFixed(1),dy.pump[i][0].toFixed(3),dy.pump[i][1].toFixed(1),(dy.pump[i][1]+dy.BL).toFixed(1)].join(','));
+ const bl=new Blob([lines.join('\n')],{type:'text/csv'}),a=document.createElement('a');
+ a.href=URL.createObjectURL(bl);a.download=(($('wname').value||'grod').trim()||'grod')+'-predicted-cards.csv';
+ document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),500);
+}
 function sfMatrixHtml(r,prt){
  const top=r.sec.find(s=>!s.sb)||r.sec[0];if(!top)return'';
  const sfs=[1,.9,.8,.7,.6,.5],grades=[['C / K (90 ksi)',90000],['D (115 ksi)',115000],['High Str. E (140 ksi)',140000]];
@@ -638,7 +842,18 @@ function buildReport(mode){
    +pts.filter((p,i)=>i%2==0).map(p=>`<tr${p.N===N?' class="rpt-hl"':''}><td>${p.N}</td><td>${f0(p.q)}</td><td>${f0(p.PPRL)}</td><td class="${rptCls(p.gd)}">${pc(p.gd)}</td><td class="${rptCls(p.PT/u[1])}">${pc(p.PT/u[1])}</td></tr>`).join('')
    +`</table></div>`;
  }
- const html=`
+  const dyRpt=r.dyno||waveDyno(w,r.ss,S,N,r,window.DYNO_MODE||'full');
+  let dyHtml='';
+  if(dyRpt){
+   const Cp=chartPal(true),fillPct=Math.round(dyRpt.fill*100);
+   const tbgNote=dyRpt.dLt>0.15?` (net ${dyRpt.Sp.toFixed(1)} in., tubing stretch ${dyRpt.dLt.toFixed(1)} in.)`:(dyRpt.mode==='pound'?` (net ${dyRpt.Sp.toFixed(1)} in.)`:'');
+   const sSvg=svgDynoCard(dyRpt.surf,{col:Cp.ac,maxX:dyRpt.S*1.04,xLab:'Polished Rod Position (in)',yLab:'Surface Load (lb)',refs:[{y:dyRpt.B0,lab:'Wrf '+f0(dyRpt.B0),col:Cp.wn},{y:dyRpt.B0+dyRpt.Fo,lab:'Wrf+Fo '+f0(dyRpt.B0+dyRpt.Fo),col:Cp.bad}]},true);
+   const pSvg=svgDynoCard(dyRpt.pump,{col:Cp.ok,maxX:Math.max(dyRpt.S,dyRpt.Sg)*1.04,xLab:'Plunger Position (in)',yLab:'Net Pump Load (lb)',refs:[{y:dyRpt.Fo,lab:'Fo '+f0(dyRpt.Fo)+' lb',col:Cp.bad},{y:0,lab:'0 lb',col:Cp.mu}]},true);
+   dyHtml=`<div class="rpt-sec"><div class="rpt-sec-h">Predicted Surface &amp; Downhole Dynamometer Cards &mdash; ${escH(DYNO_MODES[dyRpt.mode]||dyRpt.mode)} (${fillPct}% Fillage)</div>`
+    +`<div class="rpt-cols" style="margin-bottom:4px"><div><div class="rpt-note" style="font-weight:700;margin-bottom:3px;color:#0d2f5e">Predicted Surface Card</div>${sSvg}</div><div><div class="rpt-note" style="font-weight:700;margin-bottom:3px;color:#0d2f5e">Predicted Downhole Pump Card</div>${pSvg}</div></div>`
+    +`<p class="rpt-note"><b>Wave-Equation Summary:</b> Surface Stroke ${dyRpt.S.toFixed(1)} in. &middot; Plunger Gross Stroke ${dyRpt.Sg.toFixed(1)} in.${tbgNote} &middot; Fillage ${fillPct}% &middot; Wave PPRL ${f0(dyRpt.pprl)} lb &middot; Wave MPRL ${f0(dyRpt.mprl)} lb &middot; Wave PRHP ${dyRpt.prhp.toFixed(1)} hp (clockwise loops).</p></div>`;
+  }
+  const html=`
   <div class="rpt-hdr">
    <div class="rpt-hdr-left">
     ${hasGrLogo?`<img src="${escH(grLogo.getAttribute('src'))}" alt="GRod">`:''}
@@ -730,7 +945,8 @@ function buildReport(mode){
    </table>
    <p class="rpt-note">${customNote?customNote.replace(/<br\s*\/?>/gi,' '):''}Load = Smax / allowable Smax; Range = (Smax &minus; Smin) / (allowable Smax &minus; Smin).</p>
   </div>
-  <div class="rpt-cols">
+   ${dyHtml}
+   <div class="rpt-cols">
    <div class="rpt-sec" style="margin-bottom:0">
     <div class="rpt-sec-h">Axial Load vs. Measured Depth</div>
     ${svgAxialChart(r,w,true)}
@@ -783,6 +999,11 @@ function exportPdf(mode){
 addEventListener('beforeprint',()=>{if(!RPT_BUILT)buildReport()});
 addEventListener('afterprint',()=>{RPT_BUILT=false;HP=-1;hdrApply()});
 (function(){let tk=false;addEventListener('scroll',()=>{if(tk)return;tk=true;requestAnimationFrame(()=>{tk=false;hdrApply()})},{passive:true});addEventListener('resize',hdrMeasure);addEventListener('load',hdrMeasure);hdrMeasure()})();
+function isDarkTheme(){const t=document.documentElement.getAttribute('data-theme');return t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches}
+function themeBtnSync(){const b=$('themeBtn');if(!b)return;const d=isDarkTheme();b.textContent=d?'\u2600':'\u263E';b.title=d?'Switch to Light Mode':'Switch to Dark Mode'}
+function toggleTheme(){const nxt=isDarkTheme()?'light':'dark';document.documentElement.setAttribute('data-theme',nxt);try{localStorage.setItem('grod.theme',nxt)}catch(e){}themeBtnSync()}
+try{const svTheme=localStorage.getItem('grod.theme');if(svTheme)document.documentElement.setAttribute('data-theme',svTheme)}catch(e){}
+themeBtnSync();
 
 /* ---- License gate + calibration pack ---- */
 function applyPack(p){
