@@ -1,114 +1,74 @@
 [
-  {
-    "name": "C114D-119-100",
-    "torque_k": 114,
-    "pprl_lb": 11900,
-    "max_stroke_in": 100,
-    "strokes": [
-      {
-        "stroke_in": 74,
-        "tf_in": 37.37
-      },
-      {
-        "stroke_in": 88,
-        "tf_in": 44.93
-      },
-      {
-        "stroke_in": 100,
-        "tf_in": 52.98
-      }
-    ]
-  },
-  {
-    "name": "WFT-AMPSCOT114",
-    "torque_k": 114,
-    "pprl_lb": 11400,
-    "max_stroke_in": 100,
-    "strokes": [
-      {
-        "stroke_in": 74,
-        "tf_in": 35.9
-      },
-      {
-        "stroke_in": 88,
-        "tf_in": 43.55
-      },
-      {
-        "stroke_in": 100,
-        "tf_in": 51.83
-      }
-    ]
-  },
-  {
-    "name": "C640-365-192TH",
-    "torque_k": 640,
-    "pprl_lb": 36500,
-    "max_stroke_in": 192,
-    "strokes": [
-      {
-        "stroke_in": 106,
-        "tf_in": 57.63
-      },
-      {
-        "stroke_in": 134,
-        "tf_in": 70.76
-      },
-      {
-        "stroke_in": 162,
-        "tf_in": 84.51
-      },
-      {
-        "stroke_in": 192,
-        "tf_in": 99.09
-      }
-    ]
-  },
-  {
-    "name": "C912D-365-192",
-    "torque_k": 912,
-    "pprl_lb": 36500,
-    "max_stroke_in": 192,
-    "strokes": [
-      {
-        "stroke_in": 110,
-        "tf_in": 57.63
-      },
-      {
-        "stroke_in": 136,
-        "tf_in": 70.76
-      },
-      {
-        "stroke_in": 164,
-        "tf_in": 84.51
-      },
-      {
-        "stroke_in": 192,
-        "tf_in": 99.09
-      }
-    ]
-  },
-  {
-    "name": "C1280-427-192",
-    "torque_k": 1280,
-    "pprl_lb": 42700,
-    "max_stroke_in": 192,
-    "strokes": [
-      {
-        "stroke_in": 110,
-        "tf_in": 57.57
-      },
-      {
-        "stroke_in": 136,
-        "tf_in": 70.67
-      },
-      {
-        "stroke_in": 164,
-        "tf_in": 84.39
-      },
-      {
-        "stroke_in": 192,
-        "tf_in": 98.91
-      }
-    ]
-  }
+ {
+  "name": "C-456D-256-120",
+  "torque_k": 456,
+  "pprl_lb": 25600,
+  "max_stroke_in": 120,
+  "strokes": [
+   {
+    "stroke_in": 66,
+    "tf_in": 34.19
+   },
+   {
+    "stroke_in": 84,
+    "tf_in": 43.11
+   },
+   {
+    "stroke_in": 102,
+    "tf_in": 52.29
+   },
+   {
+    "stroke_in": 120,
+    "tf_in": 62.2
+   }
+  ]
+ },
+ {
+  "name": "C-640D-305-144",
+  "torque_k": 640,
+  "pprl_lb": 30500,
+  "max_stroke_in": 145.9,
+  "strokes": [
+   {
+    "stroke_in": 88,
+    "tf_in": 43.74
+   },
+   {
+    "stroke_in": 106.8,
+    "tf_in": 54.21
+   },
+   {
+    "stroke_in": 126.1,
+    "tf_in": 64.25
+   },
+   {
+    "stroke_in": 145.9,
+    "tf_in": 75.03
+   }
+  ]
+ },
+ {
+  "name": "C-912D-365-168",
+  "torque_k": 912,
+  "pprl_lb": 36500,
+  "max_stroke_in": 169.4,
+  "strokes": [
+   {
+    "stroke_in": 102.4,
+    "tf_in": 50.83
+   },
+   {
+    "stroke_in": 124.2,
+    "tf_in": 63.21
+   },
+   {
+    "stroke_in": 146.5,
+    "tf_in": 75.17
+   },
+   {
+    "stroke_in": 169.4,
+    "tf_in": 87.79
+   }
+  ]
+ }
 ]
