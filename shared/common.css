@@ -49,11 +49,14 @@ a { color: var(--accent); }
     border-radius: 22%; flex: none; background: var(--navy-2);
 }
 .hdr .company-logo {
-    height: calc(54px - 20px * var(--p)); width: auto; max-width: 140px;
-    object-fit: contain; background: #fff; border-radius: 8px; padding: 3px 6px; flex: none;
+    height: calc(54px - 18px * var(--p)); width: auto; max-width: 150px;
+    object-fit: contain; background: rgba(255, 255, 255, .97);
+    border-radius: 10px; padding: calc(4px - 1px * var(--p)) calc(8px - 2px * var(--p));
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .24), inset 0 0 0 1px rgba(15, 42, 77, .08);
+    flex: none;
 }
 @media (max-width: 480px) {
-    .hdr .company-logo { max-width: 96px; height: calc(44px - 14px * var(--p)); }
+    .hdr .company-logo { max-width: 104px; height: calc(44px - 12px * var(--p)); padding: 3px 5px; border-radius: 8px; }
 }
 .hdr .titles { flex: 1; min-width: 0; }
 .hdr h1 { font-size: calc(26px - 7px * var(--p)); font-weight: 800; line-height: 1.1; letter-spacing: .2px; }

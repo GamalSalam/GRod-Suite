@@ -41,8 +41,8 @@ tr[onclick]:hover td{background:color-mix(in srgb,var(--ac) 14%,transparent)}
 h1{margin:0;font-weight:700;letter-spacing:.2px;font-size:calc((19 - 4*var(--p))*1px);line-height:1.15}
 .hdr .tg{font-weight:700;letter-spacing:1.2px;text-transform:uppercase;font-size:12.5px;margin:4px 0 2px;opacity:calc(1 - 1.6*var(--p));max-height:calc(22px*(1 - var(--p)));overflow:hidden}
 .hdr .sub{font-size:12px;line-height:1.35;opacity:calc(1 - 1.6*var(--p));max-height:calc(60px*(1 - var(--p)));overflow:hidden}
-.hdr .hp{height:calc((var(--lf) - (var(--lf) - 42)*var(--p))*1px);width:auto;max-width:44%;object-fit:contain;background:#fff;border-radius:10px;padding:4px 8px;flex:none}
-.hdr .clogo{max-width:24%}
+.hdr .hp{height:calc((var(--lf) - (var(--lf) - 42)*var(--p))*1px);width:auto;max-width:44%;object-fit:contain;background:#fff;border-radius:10px;padding:4px 8px;box-shadow:0 2px 8px rgba(0,0,0,.22);flex:none}
+.hdr .clogo{max-width:26%;background:rgba(255,255,255,.97);padding:4px 8px;box-shadow:0 2px 8px rgba(0,0,0,.24),inset 0 0 0 1px rgba(15,42,77,.08)}
 .res-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}.res-head h2{margin:0}
 .print-btn{width:auto;padding:6px 14px;border-radius:8px;font-size:12.5px}
 #printReport{display:none;color:#111827;font:10pt/1.35 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
@@ -52,7 +52,7 @@ h1{margin:0;font-weight:700;letter-spacing:.2px;font-size:calc((19 - 4*var(--p))
 .rpt-title{font-size:13pt;font-weight:800;color:#0d2f5e;line-height:1.2}
 .rpt-sub{font-size:8.5pt;color:#475569;margin-top:2px}
 .rpt-hdr-right{display:flex;align-items:center;gap:10px;flex:none}
-.rpt-hdr-right img{height:42px;width:auto;max-width:130px;object-fit:contain}
+.rpt-hdr-right img{max-height:44px;width:auto;max-width:150px;object-fit:contain;background:#fff;border:1px solid #e2e8f0;border-radius:6px;padding:3px 6px}
 .rpt-meta{display:grid;grid-template-columns:1fr 1fr;gap:3px 18px;border:1px solid #cbd5e1;background:#f8fafc;border-radius:6px;padding:7px 10px;margin-bottom:10px;font-size:9pt}
 .rpt-meta-row{display:flex;gap:6px;min-width:0}
 .rpt-meta-row b{color:#334155;min-width:96px;font-size:8pt;text-transform:uppercase;letter-spacing:.4px}

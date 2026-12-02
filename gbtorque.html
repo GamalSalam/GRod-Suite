@@ -172,7 +172,7 @@
         .rpt-title { font-size: 13pt; font-weight: 800; color: #0d2f5e; line-height: 1.2; }
         .rpt-sub { font-size: 8.5pt; color: #475569; margin-top: 2px; }
         .rpt-hdr-right { display: flex; align-items: center; gap: 10px; flex: none; }
-        .rpt-hdr-right img { height: 42px; width: auto; max-width: 130px; object-fit: contain; }
+        .rpt-hdr-right img { max-height: 44px; width: auto; max-width: 150px; object-fit: contain; background: #fff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 3px 6px; }
         .rpt-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 18px; border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 6px; padding: 7px 10px; margin-bottom: 10px; font-size: 9pt; }
         .rpt-meta-row { display: flex; gap: 6px; min-width: 0; }
         .rpt-meta-row b { color: #334155; min-width: 104px; font-size: 8pt; text-transform: uppercase; letter-spacing: .4px; }
@@ -237,13 +237,21 @@
             height: 40px;
         }
         .app-company-logo {
-            height: 100px;
+            height: 68px;
             width: auto;
+            max-width: 170px;
+            object-fit: contain;
             flex-shrink: 0;
-            transition: height 0.25s ease;
+            background: rgba(255, 255, 255, 0.96);
+            border-radius: 10px;
+            padding: 5px 9px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.18);
+            transition: height 0.25s ease, padding 0.25s ease;
         }
         .app-header.is-scrolled .app-company-logo {
             height: 40px;
+            padding: 3px 6px;
+            border-radius: 8px;
         }
         .app-title-text {
             font-size: 1.7rem;
@@ -274,7 +282,7 @@
             .app-header-center { flex-wrap: wrap; justify-content: center; }
             .app-header-right { flex: 0 0 100%; justify-content: center; order: 3; }
             .app-logo { height: 58px; }
-            .app-company-logo { height: 70px; }
+            .app-company-logo { height: 50px; max-width: 140px; padding: 4px 7px; }
             .app-title-text { font-size: 1.2rem; white-space: normal; text-align: center; }
         }
 

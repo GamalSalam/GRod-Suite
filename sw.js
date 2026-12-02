@@ -1,13 +1,13 @@
 /* GRod Suite service worker: network-first for pages, cache-first for assets.
  * Bump CACHE_VERSION on every deploy. */
-const CACHE_VERSION = 'grod-suite-v2.0.0';
+const CACHE_VERSION = 'grod-suite-v2.0.1';
 const PRECACHE = [
     // main app (root)
     './', 'index.html', 'grod.html', 'gbtorque.html', 'rodbook.html', 'manifest.json',
     'shared/common.css', 'shared/license.js',
     'icon.png', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'favicon.png',
     // company logos
-    'company-logos/KPC-logo.png', 'company-logos/CMS-logo.png', 'company-logos/PV-logo.jpg',
+    'company-logos/KPC-logo.png', 'company-logos/CMS-logo.png', 'company-logos/PV-logo.png',
     // GRod
     'grod/assets/icon.png', 'grod/assets/title.jpg', 'grod/data/data.json',
     // GBTorque
